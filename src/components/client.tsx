@@ -1,5 +1,6 @@
 "use client";
 
+import { LayoutDashboard, ChartLine, ShieldCheck, Trophy, Hand, Plus, Radio, Waypoints, MessageSquare, FlaskConical, Bot, Workflow, Contact, Sheet, Activity, Siren, Stethoscope, Bell, Settings, Users, BookOpen, CreditCard, Gift, User, LifeBuoy, Star, Shield, Monitor, Sun, Moon, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
@@ -80,13 +81,16 @@ export function ThemeToggle() {
   };
   return (
     <button type="button" className="btn btn-ghost btn-sm" onClick={cycle} aria-label={`Theme: ${theme}. Click to change`}>
-      <span aria-hidden>{theme === "dark" ? "🌙" : theme === "light" ? "☀️" : "🖥️"}</span>
+      {theme === "dark" ? <Moon size={16} strokeWidth={1.5} aria-hidden /> : theme === "light" ? <Sun size={16} strokeWidth={1.5} aria-hidden /> : <Monitor size={16} strokeWidth={1.5} aria-hidden />}
       <span className="tt-label">{theme === "dark" ? "Dark" : theme === "light" ? "Light" : "System"}</span>
     </button>
   );
 }
 
-export interface NavItem { href: string; label: string; icon: string; badge?: number; badgeTone?: "bad" | "brand" }
+const NAV_ICONS = { LayoutDashboard, ChartLine, ShieldCheck, Trophy, Hand, Plus, Radio, Waypoints, MessageSquare, FlaskConical, Bot, Workflow, Contact, Sheet, Activity, Siren, Stethoscope, Bell, Settings, Users, BookOpen, CreditCard, Gift, User, LifeBuoy, Star, Shield } satisfies Record<string, LucideIcon>;
+export type NavIcon = keyof typeof NAV_ICONS;
+
+export interface NavItem { href: string; label: string; icon: NavIcon; badge?: number; badgeTone?: "bad" | "brand" }
 
 export function NavLinks({ items }: { items: NavItem[] }) {
   const path = usePathname();
@@ -94,9 +98,10 @@ export function NavLinks({ items }: { items: NavItem[] }) {
     <>
       {items.map((it) => {
         const active = path === it.href || (it.href.split("/").length > 4 && path.startsWith(`${it.href}/`));
+        const Icon = NAV_ICONS[it.icon];
         return (
           <Link key={it.href} href={it.href} className={`nav-link ${active ? "active" : ""}`}>
-            <span className="nav-icon" aria-hidden>{it.icon}</span>
+            <Icon className="nav-icon" size={16} strokeWidth={1.5} aria-hidden />
             <span>{it.label}</span>
             {it.badge ? <span className={`badge badge-${it.badgeTone ?? "bad"}`} style={{ marginLeft: "auto" }} title={it.badgeTone === "brand" ? "New suggestions" : undefined}>{it.badge}</span> : null}
           </Link>

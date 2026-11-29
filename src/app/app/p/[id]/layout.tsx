@@ -17,34 +17,34 @@ export default async function ProjectLayout({ children, params }: { children: Re
   const open = get<{ n: number }>("SELECT COUNT(*) AS n FROM incidents WHERE project_id = ? AND resolved = 0", project.id)?.n ?? 0;
 
   const monitor: NavItem[] = [
-    { href: base, label: "Overview", icon: "📊" },
-    { href: `${base}/analytics`, label: "Analytics", icon: "📈" },
-    { href: `${base}/trust`, label: "Trust report", icon: "🛡️" },
-    { href: `${base}/value`, label: "Proof of value", icon: "🏆" },
-    { href: `${base}/approvals`, label: "Approvals", icon: "✋", badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM approvals WHERE project_id = ? AND status = 'pending'", project.id)?.n ?? 0, badgeTone: "brand" },
-    ...(role === "viewer" ? [] : [{ href: `${base}/connect`, label: "Connect", icon: "➕" }]),
-    { href: `${base}/live`, label: "Live tracking", icon: "📡" },
-    { href: `${base}/traces`, label: "Traces", icon: "🔗" },
-    { href: `${base}/chatbot`, label: "Chatbot audits", icon: "💬" },
-    { href: `${base}/tests`, label: "Chatbot tests", icon: "🧪", badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM test_suggestions WHERE project_id = ?", project.id)?.n ?? 0, badgeTone: "brand" },
-    { href: `${base}/agents`, label: "AI agents", icon: "🤖" },
-    { href: `${base}/workflows`, label: "n8n & Make", icon: "⚙️" },
-    { href: `${base}/crm`, label: "CRM", icon: "🗂️", badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM incidents WHERE project_id = ? AND resolved = 0 AND code LIKE 'CRM_%'", project.id)?.n ?? 0 },
-    { href: `${base}/sheets`, label: "Google Sheets", icon: "📗", badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM sheet_watches WHERE project_id = ? AND status IN ('problem', 'error')", project.id)?.n ?? 0 },
-    { href: `${base}/uptime`, label: "Uptime", icon: "🟢", badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM uptime_monitors WHERE project_id = ? AND status = 'down'", project.id)?.n ?? 0 },
-    { href: `${base}/incidents`, label: "Incidents", icon: "🚨", badge: open },
-    { href: `${base}/checks`, label: "Check health", icon: "🩺", badge: get<{ ok: number }>("SELECT ok FROM self_tests WHERE project_id = ? ORDER BY id DESC LIMIT 1", project.id)?.ok === 0 ? 1 : 0 },
+    { href: base, label: "Overview", icon: "LayoutDashboard" as const },
+    { href: `${base}/analytics`, label: "Analytics", icon: "ChartLine" as const },
+    { href: `${base}/trust`, label: "Trust report", icon: "ShieldCheck" as const },
+    { href: `${base}/value`, label: "Proof of value", icon: "Trophy" as const },
+    { href: `${base}/approvals`, label: "Approvals", icon: "Hand" as const, badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM approvals WHERE project_id = ? AND status = 'pending'", project.id)?.n ?? 0, badgeTone: "brand" },
+    ...(role === "viewer" ? [] : [{ href: `${base}/connect`, label: "Connect", icon: "Plus" as const }]),
+    { href: `${base}/live`, label: "Live tracking", icon: "Radio" as const },
+    { href: `${base}/traces`, label: "Traces", icon: "Waypoints" as const },
+    { href: `${base}/chatbot`, label: "Chatbot audits", icon: "MessageSquare" as const },
+    { href: `${base}/tests`, label: "Chatbot tests", icon: "FlaskConical" as const, badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM test_suggestions WHERE project_id = ?", project.id)?.n ?? 0, badgeTone: "brand" },
+    { href: `${base}/agents`, label: "AI agents", icon: "Bot" as const },
+    { href: `${base}/workflows`, label: "n8n & Make", icon: "Workflow" as const },
+    { href: `${base}/crm`, label: "CRM", icon: "Contact" as const, badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM incidents WHERE project_id = ? AND resolved = 0 AND code LIKE 'CRM_%'", project.id)?.n ?? 0 },
+    { href: `${base}/sheets`, label: "Google Sheets", icon: "Sheet" as const, badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM sheet_watches WHERE project_id = ? AND status IN ('problem', 'error')", project.id)?.n ?? 0 },
+    { href: `${base}/uptime`, label: "Uptime", icon: "Activity" as const, badge: get<{ n: number }>("SELECT COUNT(*) AS n FROM uptime_monitors WHERE project_id = ? AND status = 'down'", project.id)?.n ?? 0 },
+    { href: `${base}/incidents`, label: "Incidents", icon: "Siren" as const, badge: open },
+    { href: `${base}/checks`, label: "Check health", icon: "Stethoscope" as const, badge: get<{ ok: number }>("SELECT ok FROM self_tests WHERE project_id = ? ORDER BY id DESC LIMIT 1", project.id)?.ok === 0 ? 1 : 0 },
   ];
   const manage: NavItem[] = [
-    ...(role === "owner" ? [{ href: `${base}/alerts`, label: "Alerts", icon: "🔔" }, { href: `${base}/settings`, label: "Settings & AI model", icon: "🛠️" }] : []),
-    { href: `${base}/team`, label: "Team", icon: "👥" },
-    { href: `${base}/guide`, label: "Setup guide", icon: "📘" },
-    { href: "/app/billing", label: "Plan & billing", icon: "💳" },
-    { href: "/app/referrals", label: "Invite & earn", icon: "🎁" },
-    { href: "/app/account", label: "Account", icon: "👤" },
-    { href: "/app/support", label: "Help & support", icon: "🛟" },
-    { href: "/app/feedback", label: "Share feedback", icon: "⭐" },
-    ...(isAdmin(user.email) ? [{ href: "/app/admin", label: "Admin", icon: "🛡️" }] : []),
+    ...(role === "owner" ? [{ href: `${base}/alerts`, label: "Alerts", icon: "Bell" as const }, { href: `${base}/settings`, label: "Settings & AI model", icon: "Settings" as const }] : []),
+    { href: `${base}/team`, label: "Team", icon: "Users" as const },
+    { href: `${base}/guide`, label: "Setup guide", icon: "BookOpen" as const },
+    { href: "/app/billing", label: "Plan & billing", icon: "CreditCard" as const },
+    { href: "/app/referrals", label: "Invite & earn", icon: "Gift" as const },
+    { href: "/app/account", label: "Account", icon: "User" as const },
+    { href: "/app/support", label: "Help & support", icon: "LifeBuoy" as const },
+    { href: "/app/feedback", label: "Share feedback", icon: "Star" as const },
+    ...(isAdmin(user.email) ? [{ href: "/app/admin", label: "Admin", icon: "Shield" as const }] : []),
   ];
 
   return (
@@ -70,14 +70,14 @@ export default async function ProjectLayout({ children, params }: { children: Re
           <VerifyBanner userId={user.id} email={user.email} />
           {project.is_demo ? (
             <div className="alert alert-info verify-banner" role="status">
-              <span>✨ <strong>This is a demo project with sample data</strong> for a made-up shop. Click around: audits, safety checks, Fix with AI, agents, workflows and uptime are all filled in. It doesn&apos;t count towards your plan.</span>
+              <span><strong>This is a demo project with sample data</strong> for a made-up shop. Click around: audits, safety checks, Fix with AI, agents, workflows and uptime are all filled in. It doesn&apos;t count towards your plan.</span>
               <span className="row" style={{ gap: 8 }}>
-                <Link href="/app?new=1" className="btn btn-sm">Connect my own AI →</Link>
+                <Link href="/app?new=1" className="btn btn-sm">Connect my own AI</Link>
                 <form action={deleteDemoAction}><SubmitButton className="btn btn-ghost btn-sm" pendingText="Deleting…" confirm="Delete the demo project?">Delete demo</SubmitButton></form>
               </span>
             </div>
           ) : null}
-          {role !== "owner" ? <div className="alert alert-info role-banner">{role === "viewer" ? "👁️ View-only access: you can see everything but not change it." : "✏️ Editor access: you can connect tools and run checks. Settings and team are managed by the owner."}</div> : null}
+          {role !== "owner" ? <div className="alert alert-info role-banner">{role === "viewer" ? "View-only access: you can see everything but not change it." : "Editor access: you can connect tools and run checks. Settings and team are managed by the owner."}</div> : null}
           {children}
         </div>
       </div>

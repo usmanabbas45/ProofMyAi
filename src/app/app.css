@@ -1,0 +1,122 @@
+/*
+ * App, sign-in and shared tokens, redesigned with the unslop method by Damir Sokolovsky
+ * (@heydamir, CC BY 4.0, https://github.com/heydamir/unslop).
+ *
+ * The dashboard uses a graphite ramp (a tool people look at for hours) and the same single
+ * teal accent as the public website. The public pages (.lp-page) keep their own ink ramp
+ * from marketing.css, which loads after this file.
+ */
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --border: rgba(23, 23, 23, 0.09);
+  --text: #171717;
+  --muted: #525252;
+  --faint: #737373;
+  --brand: #0e7490;
+  --brand-2: #0e7490;
+  --brand-soft: #e6f2f5;
+  --ok: #16a34a; --ok-soft: #e9f7ee;
+  --warn: #b45309; --warn-soft: #fdf3e3;
+  --bad: #dc2626; --bad-soft: #fdeded;
+  --info: #0e7490; --info-soft: #e6f2f5;
+  --aurora-1: transparent; --aurora-2: transparent; --aurora-3: transparent;
+  --orb-a: transparent; --orb-b: transparent; --orb-c: transparent;
+  --grid-dot: transparent; --grid-line: transparent; --band: transparent;
+  --card-border: rgba(23, 23, 23, 0.09);
+  --hover-glow: none;
+  --heading-grad: none;
+  --page-base: #fafafa;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --primary-fill: #171717;
+  --primary-ink: #ffffff;
+  --sidebar-bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141415; --surface: #19191b; --surface-2: #232325;
+    --border: rgba(237, 237, 237, 0.08);
+    --text: #ededed; --muted: #a1a1a6; --faint: #85858b;
+    --brand: #3fb6c9; --brand-2: #3fb6c9; --brand-soft: #12272c;
+    --ok: #4cc38a; --ok-soft: #12261c; --warn: #e0a24a; --warn-soft: #2a2113; --bad: #e5484d; --bad-soft: #2b1617;
+    --info: #3fb6c9; --info-soft: #12272c;
+    --card-border: rgba(237, 237, 237, 0.08); --page-base: #141415;
+    --shadow: none; --primary-fill: #ededed; --primary-ink: #141415; --sidebar-bg: #0f0f10;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141415; --surface: #19191b; --surface-2: #232325;
+  --border: rgba(237, 237, 237, 0.08);
+  --text: #ededed; --muted: #a1a1a6; --faint: #85858b;
+  --brand: #3fb6c9; --brand-2: #3fb6c9; --brand-soft: #12272c;
+  --ok: #4cc38a; --ok-soft: #12261c; --warn: #e0a24a; --warn-soft: #2a2113; --bad: #e5484d; --bad-soft: #2b1617;
+  --info: #3fb6c9; --info-soft: #12272c;
+  --card-border: rgba(237, 237, 237, 0.08); --page-base: #141415;
+  --shadow: none; --primary-fill: #ededed; --primary-ink: #141415; --sidebar-bg: #0f0f10;
+}
+
+body { background: var(--bg); }
+h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.01em; }
+h1 { letter-spacing: -0.02em; }
+
+/* Buttons: ink primary, quiet secondary, color change on hover, tiny press */
+.btn { background: var(--primary-fill); color: var(--primary-ink); font-weight: 500; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease); }
+.btn:hover { filter: none; background: color-mix(in srgb, var(--primary-fill) 86%, var(--bg)); }
+.btn:active { transform: scale(0.98); }
+.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: none; }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-danger { background: var(--bad); color: #fff; }
+.btn-danger:hover { background: color-mix(in srgb, var(--bad) 88%, #000); }
+.btn-shimmer::before, .btn-shimmer::after, .btn-glow::before, .btn-glow::after { content: none !important; }
+
+/* Sidebar */
+.sidebar { background: var(--sidebar-bg); padding: 16px 12px; gap: 2px; }
+.logo { font-weight: 600; font-size: 16px; }
+.logo-mark { width: 24px; height: 24px; border-radius: 6px; font-size: 13px; background: var(--primary-fill); color: var(--primary-ink); }
+.nav-label { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; padding: 20px 10px 6px; }
+.nav-link { height: 34px; padding: 0 10px; gap: 10px; border-radius: 8px; font-weight: 450; font-size: 14px;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease); }
+.nav-link.active { background: var(--surface-2); color: var(--text); font-weight: 500; }
+.nav-link .nav-icon { width: 16px; height: 16px; flex: none; color: var(--faint); }
+.nav-link:hover .nav-icon, .nav-link.active .nav-icon { color: var(--text); }
+.mobile-nav .nav-link { height: 32px; }
+
+/* Counts and badges: quiet text, not glowing pills */
+.badge { border-radius: 6px; font-weight: 500; font-variant-numeric: tabular-nums; padding: 1px 7px; }
+.nav-link .badge { background: transparent; padding: 0; font: 500 12px/16px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.nav-link .badge-bad { color: var(--bad); }
+.nav-link .badge-brand { color: var(--brand); }
+
+/* Surfaces */
+.card { border-radius: 12px; box-shadow: var(--shadow); }
+th { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; }
+tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+.stat-label { font-weight: 500; }
+.stat-value { font-weight: 500; font-variant-numeric: tabular-nums; }
+.alert { border-radius: 10px; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+.progress > span, .funnel-bar span { background: var(--brand) !important; }
+.gradient-text { background: none !important; color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+
+/* Empty states: no emoji tile */
+.empty-icon, .cx-card-icon:empty, .alert-tile-icon:empty { display: none; }
+.empty h3 { font-weight: 500; }
+
+/* First-run panel and connect cards */
+.cx-hero { background: var(--surface) !important; border: 1px solid var(--border) !important; box-shadow: var(--shadow) !important; }
+.cx-hero::before, .cx-hero::after { content: none !important; }
+.cx-card { transition: border-color 160ms var(--ease) !important; }
+.cx-card:hover { transform: none !important; box-shadow: none !important; border-color: color-mix(in srgb, var(--text) 22%, transparent) !important; }
+.cx-status-item.on { background: var(--surface); }
+.cx-status-item.on .cx-dot { box-shadow: none; }
+.cx-time { font-weight: 500; }
+
+/* Sign-in pages: plain page, no wash */
+.auth-wrap { background: var(--bg) !important; }
+.auth-card::before, .auth-card::after { content: none !important; animation: none !important; }
+.cx-hero-card:hover { transform: none; border-color: color-mix(in srgb, var(--text) 22%, transparent); }
+.cx-hero-card > span:empty { display: none; }

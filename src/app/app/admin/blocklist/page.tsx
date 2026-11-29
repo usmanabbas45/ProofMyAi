@@ -16,7 +16,7 @@ export default async function BlocklistPage({ searchParams }: { searchParams: Pr
   return (
     <AdminShell>
       <p className="sub"><Link href="/app/admin">← Admin dashboard</Link></p>
-      <h1>🚫 Blocklist</h1>
+      <h1>Blocklist</h1>
       <p className="sub">Blocked emails and domains can&apos;t create an account. Blocking also suspends matching existing accounts: they are logged out, can&apos;t log in, and their API keys stop working. Admin accounts can never be blocked.</p>
       <Flash ok={sp.ok} error={sp.error} />
       <form action={addBlockAction} className="card">
@@ -26,7 +26,7 @@ export default async function BlocklistPage({ searchParams }: { searchParams: Pr
           <div className="field"><label htmlFor="b-reason">Reason <span className="hint">(only you see this)</span></label><input id="b-reason" name="reason" maxLength={300} placeholder="e.g. abuse, fake sign-ups, chargeback" /></div>
         </div>
         <p className="faint">A domain like <code>@example.com</code> also blocks its subdomains (<code>@mail.example.com</code>).</p>
-        <SubmitButton className="btn btn-danger" pendingText="Blocking…" confirm="Block this email/domain and suspend matching accounts?">🚫 Block</SubmitButton>
+        <SubmitButton className="btn btn-danger" pendingText="Blocking…" confirm="Block this email/domain and suspend matching accounts?">Block</SubmitButton>
       </form>
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Blocked ({blocks.length})</h2>

@@ -14,30 +14,30 @@ type Group = Exclude<Source, "sheets" | "crm">; // Sheets are set up on their ow
 interface Method { id: string; group: Group; icon: string; title: string; text: string; time: string; code?: boolean; page?: string }
 
 const METHODS: Method[] = [
-  { id: "upload", group: "chatbot", icon: "📤", title: "Upload chat history", text: "Export chats from Intercom, Zendesk, Tidio, Crisp or any bot and upload the file.", time: "3 min · no code" },
-  { id: "intercom", group: "chatbot", icon: "🔵", title: "Intercom (Fin)", text: "Paste an Intercom access token. Every Fin / bot reply is checked automatically.", time: "3 min · no code" },
-  { id: "nocode-chat", group: "chatbot", icon: "🔗", title: "Zendesk, Crisp, Tidio, Chatbase & others", text: "Live checking of every answer using one HTTP step in n8n, Make or Zapier.", time: "5 min · no code" },
-  { id: "whatsapp", group: "chatbot", icon: "📱", title: "WhatsApp bot (WAHA)", text: "Paste one webhook URL in WAHA. Every message is checked live.", time: "2 min · no code" },
-  { id: "twilio", group: "chatbot", icon: "☎️", title: "WhatsApp or SMS via Twilio", text: "Read-only: we read your Twilio message log every 15 minutes.", time: "3 min · no code" },
-  { id: "website", group: "chatbot", icon: "💻", title: "My own chatbot (code)", text: "Custom GPT backend, website widget or any bot you built. One HTTP call.", time: "5 min · developer", code: true },
-  { id: "grok", group: "chatbot", icon: "✖️", title: "Grok (xAI) chatbot", text: "A bot built on Grok? Add one call after each reply. Works the same for ChatGPT, Claude, Gemini or Llama bots.", time: "5 min · developer", code: true },
-  { id: "endpoint", group: "chatbot", icon: "🧪", title: "Test my bot every night", text: "We ask your bot real questions daily and alert you when answers get worse.", time: "5 min · needs a bot URL" },
-  { id: "agent", group: "agents", icon: "🤖", title: "AI agent in code", text: "LangChain, OpenAI Agents, Claude, CrewAI or your own. Send each run when it finishes, or point your OpenTelemetry exporter here.", time: "5 min · developer", code: true },
-  { id: "agent-nocode", group: "agents", icon: "🧩", title: "AI agent in n8n or Make", text: "Add one HTTP Request step at the end of your agent workflow.", time: "3 min · no code" },
-  { id: "approvals", group: "agents", icon: "✋", title: "Human approval for agent actions", text: "Your agent asks before refunds, payments or emails to customers. You approve with one click.", time: "5 min · one HTTP step", page: "approvals" },
-  { id: "n8n", group: "workflows", icon: "🟠", title: "n8n", text: "Paste your n8n URL and API key. We check every workflow every 15 minutes.", time: "2 min · no code" },
-  { id: "make", group: "workflows", icon: "🟣", title: "Make", text: "Paste a Make API token and your scenario IDs.", time: "2 min · no code" },
-  { id: "webhook", group: "workflows", icon: "⚡", title: "Zapier or anything else", text: "Send a webhook when a workflow runs or fails.", time: "3 min" },
-  { id: "crm", group: "workflows", icon: "🗂️", title: "CRM (HubSpot, Salesforce, Pipedrive, Zoho, GoHighLevel…)", text: "Read-only. Alerts when leads stop arriving, come in without an email or owner, get duplicated or changed in bulk, or nobody follows them up.", time: "3 min · no code", page: "crm" },
-  { id: "sheets", group: "workflows", icon: "📗", title: "Google Sheets", text: "Paste a sheet link. Alerts when it stops updating, shows #REF! errors or a key column comes in empty.", time: "1 min · no code", page: "sheets" },
-  { id: "heartbeat", group: "workflows", icon: "💓", title: "Heartbeat for any scheduled job", text: "Cron jobs, scripts, Zapier or webhook flows call a URL when they finish. Alert if one never runs.", time: "1 min · no code", page: "workflows#heartbeats" },
-  { id: "uptime", group: "workflows", icon: "🟢", title: "Uptime & speed", text: "Paste any URL (chatbot, website, API). Alerts when it goes down or gets slow.", time: "1 min · no code", page: "uptime" },
+  { id: "upload", group: "chatbot", icon: "", title: "Upload chat history", text: "Export chats from Intercom, Zendesk, Tidio, Crisp or any bot and upload the file.", time: "3 min · no code" },
+  { id: "intercom", group: "chatbot", icon: "", title: "Intercom (Fin)", text: "Paste an Intercom access token. Every Fin / bot reply is checked automatically.", time: "3 min · no code" },
+  { id: "nocode-chat", group: "chatbot", icon: "", title: "Zendesk, Crisp, Tidio, Chatbase & others", text: "Live checking of every answer using one HTTP step in n8n, Make or Zapier.", time: "5 min · no code" },
+  { id: "whatsapp", group: "chatbot", icon: "", title: "WhatsApp bot (WAHA)", text: "Paste one webhook URL in WAHA. Every message is checked live.", time: "2 min · no code" },
+  { id: "twilio", group: "chatbot", icon: "", title: "WhatsApp or SMS via Twilio", text: "Read-only: we read your Twilio message log every 15 minutes.", time: "3 min · no code" },
+  { id: "website", group: "chatbot", icon: "", title: "My own chatbot (code)", text: "Custom GPT backend, website widget or any bot you built. One HTTP call.", time: "5 min · developer", code: true },
+  { id: "grok", group: "chatbot", icon: "", title: "Grok (xAI) chatbot", text: "A bot built on Grok? Add one call after each reply. Works the same for ChatGPT, Claude, Gemini or Llama bots.", time: "5 min · developer", code: true },
+  { id: "endpoint", group: "chatbot", icon: "", title: "Test my bot every night", text: "We ask your bot real questions daily and alert you when answers get worse.", time: "5 min · needs a bot URL" },
+  { id: "agent", group: "agents", icon: "", title: "AI agent in code", text: "LangChain, OpenAI Agents, Claude, CrewAI or your own. Send each run when it finishes, or point your OpenTelemetry exporter here.", time: "5 min · developer", code: true },
+  { id: "agent-nocode", group: "agents", icon: "", title: "AI agent in n8n or Make", text: "Add one HTTP Request step at the end of your agent workflow.", time: "3 min · no code" },
+  { id: "approvals", group: "agents", icon: "", title: "Human approval for agent actions", text: "Your agent asks before refunds, payments or emails to customers. You approve with one click.", time: "5 min · one HTTP step", page: "approvals" },
+  { id: "n8n", group: "workflows", icon: "", title: "n8n", text: "Paste your n8n URL and API key. We check every workflow every 15 minutes.", time: "2 min · no code" },
+  { id: "make", group: "workflows", icon: "", title: "Make", text: "Paste a Make API token and your scenario IDs.", time: "2 min · no code" },
+  { id: "webhook", group: "workflows", icon: "", title: "Zapier or anything else", text: "Send a webhook when a workflow runs or fails.", time: "3 min" },
+  { id: "crm", group: "workflows", icon: "", title: "CRM (HubSpot, Salesforce, Pipedrive, Zoho, GoHighLevel…)", text: "Read-only. Alerts when leads stop arriving, come in without an email or owner, get duplicated or changed in bulk, or nobody follows them up.", time: "3 min · no code", page: "crm" },
+  { id: "sheets", group: "workflows", icon: "", title: "Google Sheets", text: "Paste a sheet link. Alerts when it stops updating, shows #REF! errors or a key column comes in empty.", time: "1 min · no code", page: "sheets" },
+  { id: "heartbeat", group: "workflows", icon: "", title: "Heartbeat for any scheduled job", text: "Cron jobs, scripts, Zapier or webhook flows call a URL when they finish. Alert if one never runs.", time: "1 min · no code", page: "workflows#heartbeats" },
+  { id: "uptime", group: "workflows", icon: "", title: "Uptime & speed", text: "Paste any URL (chatbot, website, API). Alerts when it goes down or gets slow.", time: "1 min · no code", page: "uptime" },
 ];
 
 const GROUPS: { id: Group; icon: string; title: string; sub: string }[] = [
-  { id: "chatbot", icon: "💬", title: "Chatbots", sub: "Check every answer your bot gives customers" },
-  { id: "agents", icon: "🤖", title: "AI agents", sub: "Catch loops, tool errors, high costs and bad results" },
-  { id: "workflows", icon: "⚙️", title: "Workflows", sub: "Get alerted when automations fail or go quiet" },
+  { id: "chatbot", icon: "", title: "Chatbots", sub: "Check every answer your bot gives customers" },
+  { id: "agents", icon: "", title: "AI agents", sub: "Catch loops, tool errors, high costs and bad results" },
+  { id: "workflows", icon: "", title: "Workflows", sub: "Get alerted when automations fail or go quiet" },
 ];
 
 function Step({ n, title, children }: { n: number; title: React.ReactNode; children?: React.ReactNode }) {
@@ -105,8 +105,8 @@ export default async function ConnectPage({ params, searchParams }: { params: Pr
 
   const header = (
     <PageHeader
-      title={method ? `${method.icon} Connect: ${method.title}` : "Connect your AI"}
-      subtitle={method ? method.text : "Pick what you use. Each option takes 2 to 5 minutes and shows ✅ the moment your first data arrives."}
+      title={method ? `Connect: ${method.title}` : "Connect your AI"}
+      subtitle={method ? method.text : "Pick what you use. Each option takes 2 to 5 minutes and shows the moment your first data arrives."}
       actions={method ? <Link href={`${base}/connect`} className="btn btn-ghost btn-sm">← All options</Link> : undefined}
     />
   );
@@ -120,20 +120,19 @@ export default async function ConnectPage({ params, searchParams }: { params: Pr
           {GROUPS.map((g) => (
             <div key={g.id} className={`cx-status-item ${connected(g.id) ? "on" : ""}`}>
               <span className="cx-dot" aria-hidden />
-              <span><strong>{g.icon} {g.title}</strong><small>{connected(g.id) ? (lastSeen(g.id) ? `Connected · last data ${timeAgo(new Date(lastSeen(g.id)!).toISOString())}` : "Connected") : "Not connected yet"}</small></span>
+              <span><strong>{g.title}</strong><small>{connected(g.id) ? (lastSeen(g.id) ? `Connected · last data ${timeAgo(new Date(lastSeen(g.id)!).toISOString())}` : "Connected") : "Not connected yet"}</small></span>
             </div>
           ))}
         </div>
         {GROUPS.map((g) => (
           <section key={g.id} className="cx-group" id={g.id}>
-            <h2>{g.icon} {g.title} <span className="sub">{g.sub}</span></h2>
+            <h2>{g.title} <span className="sub">{g.sub}</span></h2>
             <div className="cx-grid">
               {METHODS.filter((m) => m.group === g.id).map((m) => (
                 <Link key={m.id} href={m.page ? `${base}/${m.page}` : `${base}/connect?with=${m.id}`} className="cx-card">
-                  <span className="cx-card-icon" aria-hidden>{m.icon}</span>
                   <strong>{m.title}</strong>
                   <span className="sub">{m.text}</span>
-                  <span className={`cx-time ${m.code ? "dev" : ""}`}>⏱ {m.time}</span>
+                  <span className={`cx-time ${m.code ? "dev" : ""}`}>{m.time}</span>
                 </Link>
               ))}
             </div>
@@ -141,11 +140,11 @@ export default async function ConnectPage({ params, searchParams }: { params: Pr
         ))}
         <div className="card cx-help">
           <div>
-            <strong>🙋 Not sure which to pick, or stuck?</strong>
+            <strong>Not sure which to pick, or stuck?</strong>
             <p className="sub" style={{ margin: "4px 0 0" }}>Tell us what you use and we&apos;ll reply with the exact steps, or set it up with you.</p>
           </div>
           <div className="row">
-            <Link href={`${base}/guide`} className="btn btn-ghost btn-sm">📘 Setup guide</Link>
+            <Link href={`${base}/guide`} className="btn btn-ghost btn-sm">Setup guide</Link>
             <Link href="/app/support" className="btn btn-sm">Ask for help</Link>
           </div>
         </div>
@@ -437,12 +436,12 @@ export default async function ConnectPage({ params, searchParams }: { params: Pr
         <aside className="cx-side">
           {status}
           <div className="card">
-            <strong>🔑 Your project API key</strong>
+            <strong>Your project API key</strong>
             <p className="sub" style={{ margin: "4px 0 8px" }}>Already filled into the steps. Keep it private.</p>
             <CopyField label="Key" value={p.api_key} display={`${p.api_key.slice(0, 14)}…`} />
           </div>
           <div className="card">
-            <strong>🙋 Stuck?</strong>
+            <strong>Stuck?</strong>
             <p className="sub" style={{ margin: "4px 0 8px" }}>Send us a message and we&apos;ll help you connect it.</p>
             <Link href="/app/support" className="btn btn-ghost btn-sm">Ask for help</Link>
           </div>

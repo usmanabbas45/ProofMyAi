@@ -27,7 +27,7 @@ export default async function AdminSupportPage({ searchParams }: { searchParams:
           </Link>
         ))}
       </div>
-      {tickets.length === 0 ? <div className="card empty">No {status === "all" ? "" : status} tickets. 🎉</div> : null}
+      {tickets.length === 0 ? <div className="card empty">No {status === "all" ? "" : status} tickets.</div> : null}
       <div className="stack">
         {tickets.map((t) => (
           <div key={t.id} id={`t${t.id}`} className="card">
@@ -51,7 +51,7 @@ export default async function AdminSupportPage({ searchParams }: { searchParams:
               </div>
             </form>
             <div className="row" style={{ marginTop: 10 }}>
-              <a className="btn btn-ghost btn-sm" href={whatsappLink(`Hi${t.name ? ` ${t.name}` : ""}, about your ProofMyAI ticket ${ticketCode(t.id)} (“${t.subject}”):`).replace(/wa\.me\/\d+/, "wa.me/")} target="_blank" rel="noopener">💬 Open WhatsApp with this ticket</a>
+              <a className="btn btn-ghost btn-sm" href={whatsappLink(`Hi${t.name ? ` ${t.name}` : ""}, about your ProofMyAI ticket ${ticketCode(t.id)} (“${t.subject}”):`).replace(/wa\.me\/\d+/, "wa.me/")} target="_blank" rel="noopener">Open WhatsApp with this ticket</a>
               {(["open", "closed"] as const).filter((s) => s !== t.status).map((s) => (
                 <form key={s} action={ticketStatusAction}><input type="hidden" name="ticketId" value={t.id} /><input type="hidden" name="status" value={s} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="…">{s === "open" ? "Reopen" : "Close"}</SubmitButton></form>
               ))}

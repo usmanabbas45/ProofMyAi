@@ -51,7 +51,7 @@ fetch("${feedbackUrl}", {
       } />
 
       {k.replies === 0 ? (
-        <Empty icon="📈" title={`No chatbot conversations in the last ${days} days`}>
+        <Empty icon="" title={`No chatbot conversations in the last ${days} days`}>
           Connect your chatbot or upload chats and this page fills in automatically: topics, accuracy, resolution rate, response times and customer satisfaction.
           <div className="row" style={{ justifyContent: "center", marginTop: 12, gap: 8 }}><Link className="btn btn-sm" href={`${base}/connect#chatbot`}>Connect a chatbot</Link></div>
         </Empty>
@@ -61,7 +61,7 @@ fetch("${feedbackUrl}", {
             <Tile label="Conversations" value={k.conversations.toLocaleString("en-US")} foot={<Delta now={k.conversations} before={b.conversations} />} />
             <Tile label="Answer accuracy" value={pctText(k.accuracy)} foot={<Delta now={k.accuracy} before={b.accuracy} points />} />
             <Tile label="Resolution rate" value={pctText(k.resolution)} foot={<>Conversations with only correct answers and no repeats · <Delta now={k.resolution} before={b.resolution} points /></>} />
-            <Tile label="Customer satisfaction" value={k.ratings ? pctText(k.satisfaction) : "–"} foot={k.ratings ? `${k.ratings} rating${k.ratings === 1 ? "" : "s"} 👍👎` : <a href="#collect-feedback">Start collecting 👍/👎 ratings</a>} />
+            <Tile label="Customer satisfaction" value={k.ratings ? pctText(k.satisfaction) : "–"} foot={k.ratings ? `${k.ratings} rating${k.ratings === 1 ? "" : "s"}` : <a href="#collect-feedback">Start collecting /ratings</a>} />
             <Tile label="Needed a human" value={pctText(k.escalation)} foot={<Delta now={k.escalation} before={b.escalation} points lowerIsBetter />} />
             <Tile label="Response time" value={ms(k.latencyAvg)} foot={k.latencyP95 != null ? `average · 95% under ${ms(k.latencyP95)}` : "Send latency_ms with live events to see this"} />
           </div>
@@ -88,7 +88,7 @@ fetch("${feedbackUrl}", {
           </details>
 
           <div className="card" style={{ marginTop: 16 }}>
-            <div className="card-head"><div><h3>🗂️ What customers ask about</h3><span className="sub">Topics found in your bot&apos;s conversations, with how well it handles each one</span></div></div>
+            <div className="card-head"><div><h3>What customers ask about</h3><span className="sub">Topics found in your bot&apos;s conversations, with how well it handles each one</span></div></div>
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Topic</th><th style={{ width: "34%" }}>Share of questions</th><th>Accuracy</th><th>Satisfaction</th><th>Problems</th></tr></thead>
@@ -98,7 +98,7 @@ fetch("${feedbackUrl}", {
                       <td><strong>{t.topic}</strong><div className="faint" style={{ fontSize: 12 }}>{t.conversations} conversation{t.conversations === 1 ? "" : "s"}</div></td>
                       <td><div className="an-share"><span style={{ width: `${(t.share / maxShare) * 100}%` }} /></div><span className="faint" style={{ fontSize: 12 }}>{t.share}% · {t.replies} replies</span></td>
                       <td><span className={`badge ${t.accuracy == null ? "" : t.accuracy >= 90 ? "badge-ok" : t.accuracy >= 70 ? "badge-warn" : "badge-bad"}`}>{t.accuracy == null ? "–" : `${t.accuracy >= 90 ? "✓" : t.accuracy >= 70 ? "!" : "✕"} ${t.accuracy}%`}</span></td>
-                      <td>{t.ratings ? `${t.satisfaction}% 👍` : <span className="faint">–</span>}</td>
+                      <td>{t.ratings ? `${t.satisfaction}% positive` : <span className="faint">–</span>}</td>
                       <td>{t.problems ? <Link href={`${base}/chatbot`}>{t.problems} to fix →</Link> : <span className="faint">none</span>}</td>
                     </tr>
                   ))}
@@ -108,20 +108,20 @@ fetch("${feedbackUrl}", {
           </div>
 
           <div className="card" style={{ marginTop: 16 }}>
-            <div className="card-head"><div><h3>❓ Questions your help docs don&apos;t answer</h3><span className="sub">Customers asked these and your bot had nothing in your docs to answer from</span></div>
-              {latestAudit ? <Link className="btn btn-sm" href={`${base}/chatbot/audit/${latestAudit}#fixes`}>✨ Fix with AI</Link> : null}
+            <div className="card-head"><div><h3>Questions your help docs don&apos;t answer</h3><span className="sub">Customers asked these and your bot had nothing in your docs to answer from</span></div>
+              {latestAudit ? <Link className="btn btn-sm" href={`${base}/chatbot/audit/${latestAudit}#fixes`}>Fix with AI</Link> : null}
             </div>
             {a.gaps.length ? (
               <ul className="an-gaps">
                 {a.gaps.map((g) => <li key={g.question}><span className="badge">{g.topic}</span> <strong>“{g.question}”</strong>{g.count > 1 ? <span className="faint"> · asked {g.count}×</span> : null}<div className="sub" style={{ margin: "2px 0 0" }}>{g.reason}</div></li>)}
               </ul>
-            ) : <p className="sub" style={{ margin: 0 }}>🎉 None in this period. Your help docs cover what customers asked.</p>}
+            ) : <p className="sub" style={{ margin: 0 }}>None in this period. Your help docs cover what customers asked.</p>}
           </div>
         </>
       )}
 
       <div className="card" id="collect-feedback" style={{ marginTop: 16 }}>
-        <div className="card-head"><div><h3>👍👎 Collect customer feedback</h3><span className="sub">Add thumbs up/down (or 1–5 stars) under your bot&apos;s replies and send each click here. You&apos;ll see satisfaction overall and per topic, and which conversations customers disliked.</span></div></div>
+        <div className="card-head"><div><h3>Collect customer feedback</h3><span className="sub">Add thumbs up/down (or 1–5 stars) under your bot&apos;s replies and send each click here. You&apos;ll see satisfaction overall and per topic, and which conversations customers disliked.</span></div></div>
         <pre>{jsSnippet}</pre>
         <div className="row" style={{ gap: 8 }}><CopyButton text={jsSnippet} label="Copy code" /><span className="faint" style={{ fontSize: 12 }}>Works from your website, n8n/Make (HTTP Request node) or any backend. Don&apos;t put the API key in public browser code; send it from your server.</span></div>
       </div>

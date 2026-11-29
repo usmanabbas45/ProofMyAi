@@ -46,13 +46,13 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       <div className="analytics">
       <p className="sub"><Link href="/app/admin">← Admin dashboard</Link></p>
       <div className="row between" style={{ flexWrap: "wrap" }}>
-        <h1 style={{ margin: 0 }}>📊 Advanced analytics</h1>
+        <h1 style={{ margin: 0 }}>Advanced analytics</h1>
         <div className="tabs" style={{ margin: 0 }}>
           {(Object.keys(RANGES) as (keyof typeof RANGES)[]).map((k) => <Link key={k} href={`/app/admin/analytics?range=${k}`} className={`tab ${k === range ? "active" : ""}`}>{RANGES[k]}</Link>)}
         </div>
       </div>
 
-      <h2>💵 Revenue</h2>
+      <h2>Revenue</h2>
       <div className="grid grid-4">
         <div className="card stat"><span className="stat-label">MRR</span><span className="stat-value">{usd(rev.mrr)}</span><span className="stat-foot">ARR {usd(rev.arr)}</span></div>
         <div className="card stat"><span className="stat-label">Paying customers</span><span className="stat-value">{rev.paying}</span><span className="stat-foot">ARPU {usd(rev.arpu)} / month</span></div>
@@ -62,11 +62,11 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
 
       <div className="grid grid-2" style={{ marginTop: 16 }}>
         <div className="card">
-          <h3>📈 MRR history (90 days)</h3>
+          <h3>MRR history (90 days)</h3>
           {history.length > 1 ? <Bars data={history.map((h) => ({ day: h.day, value: h.mrr }))} format={usd} label="MRR per day" /> : <p className="sub">History builds up from today: one snapshot a day.</p>}
         </div>
         <div className="card">
-          <h3>🧾 Revenue by plan</h3>
+          <h3>Revenue by plan</h3>
           <table><tbody>
             {rev.byPlan.map((p) => (
               <tr key={p.plan}><td>{p.name} <span className="faint">{usd(PLANS[p.plan as PlanId].price)}</span></td><td style={{ textAlign: "right" }}>{p.paying} paying</td><td style={{ textAlign: "right" }}><strong>{usd(p.mrr)}</strong></td>
@@ -76,7 +76,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         </div>
       </div>
 
-      <h2>🪜 Conversion funnel <span className="faint" style={{ fontSize: 14 }}>({RANGES[range].toLowerCase()} sign-ups)</span></h2>
+      <h2>Conversion funnel <span className="faint" style={{ fontSize: 14 }}>({RANGES[range].toLowerCase()} sign-ups)</span></h2>
       <div className="card">
         {steps.map((s, i) => {
           const prev = i ? steps[i - 1].count : s.count;
@@ -91,7 +91,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <p className="faint" style={{ marginTop: 10 }}>The biggest drop between two steps is where to improve first (onboarding emails, setup guide, pricing page).</p>
       </div>
 
-      <h2>📣 Sign-ups by channel <span className="faint" style={{ fontSize: 14 }}>(which marketing works)</span></h2>
+      <h2>Sign-ups by channel <span className="faint" style={{ fontSize: 14 }}>(which marketing works)</span></h2>
       <div className="card" style={{ overflowX: "auto" }}>
         {byChannel.length === 0 ? <p className="sub" style={{ margin: 0 }}>No sign-ups or leads in this period yet.</p> : (
           <table>
@@ -115,7 +115,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         </p>
       </div>
 
-      <h2>🔁 Weekly retention</h2>
+      <h2>Weekly retention</h2>
       <div className="card">
         <p className="sub">Share of each week&apos;s sign-ups who came back and used the app in the following weeks. Activity is recorded when a logged-in user opens the dashboard.</p>
         <div className="table-wrap">
@@ -135,7 +135,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
 
       <div className="grid grid-2" style={{ marginTop: 16 }}>
         <div className="card">
-          <h3>🧩 Feature adoption</h3>
+          <h3>Feature adoption</h3>
           <p className="sub">Share of all users who have used each feature.</p>
           {features.map((f) => (
             <div key={f.feature} style={{ marginBottom: 10 }}>
@@ -153,17 +153,17 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
 
       <div className="grid grid-2" style={{ marginTop: 16 }}>
         <div className="card">
-          <h3>⚠️ Customers at risk ({risk.length})</h3>
+          <h3>Customers at risk ({risk.length})</h3>
           {risk.length ? (
             <div className="table-wrap"><table>
               <thead><tr><th>Customer</th><th>Plan</th><th>Why</th><th>Last active</th></tr></thead>
               <tbody>{risk.map((c) => <tr key={c.id}><td><Link href={`/app/admin/users/${c.id}`}>{c.email}</Link></td><td>{PLANS[c.plan as PlanId]?.name ?? c.plan}</td><td>{c.reason}</td><td>{ago(c.last_seen_at)}</td></tr>)}</tbody>
             </table></div>
-          ) : <p className="sub">No paying customers look at risk right now. 🎉</p>}
+          ) : <p className="sub">No paying customers look at risk right now.</p>}
           <p className="faint">Reach out personally (WhatsApp or email) before they cancel.</p>
         </div>
         <div className="card">
-          <h3>🏆 Most active customers (this month)</h3>
+          <h3>Most active customers (this month)</h3>
           <div className="table-wrap"><table>
             <thead><tr><th>Customer</th><th>Plan</th><th>Conversations</th><th>Runs</th></tr></thead>
             <tbody>{top.length === 0 ? <tr><td colSpan={4} className="faint">No usage yet this month.</td></tr> : null}{top.map((c) => <tr key={c.id}><td><Link href={`/app/admin/users/${c.id}`}>{c.email}</Link></td><td>{PLANS[c.plan as PlanId]?.name ?? c.plan}</td><td>{c.conversations}</td><td>{c.runs}</td></tr>)}</tbody>

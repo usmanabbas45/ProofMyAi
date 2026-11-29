@@ -33,15 +33,15 @@ export default async function UptimePage({ params, searchParams }: { params: Pro
 
       {monitors.length ? (
         <div className={`alert ${down ? "alert-bad" : failing ? "alert-warn" : "alert-ok"}`} role="status">
-          {down ? `🔴 ${down} of ${monitors.length} monitor${monitors.length === 1 ? " is" : "s are"} down. Alerts have been sent to your channels.`
-            : failing ? `🟠 ${failing} monitor${failing === 1 ? " failed its" : "s failed their"} last check. You'll get an alert if the next check fails too.`
-            : up === monitors.length ? (monitors.length === 1 ? "🟢 Your monitor is up." : `🟢 All ${monitors.length} monitors are up.`) : "⏳ Waiting for the first checks…"}
+          {down ? `${down} of ${monitors.length} monitor${monitors.length === 1 ? " is" : "s are"} down. Alerts have been sent to your channels.`
+            : failing ? `${failing} monitor${failing === 1 ? " failed its" : "s failed their"} last check. You'll get an alert if the next check fails too.`
+            : up === monitors.length ? (monitors.length === 1 ? "Your monitor is up." : `All ${monitors.length} monitors are up.`) : "Waiting for the first checks…"}
         </div>
       ) : null}
 
       <div className="stack">
         {monitors.length === 0 ? (
-          <Empty icon="🟢" title="No monitors yet">Add your chatbot&apos;s URL, your website or an API endpoint below. ProofMyAI checks it every few minutes and alerts you on Slack, email or WhatsApp if it goes down or gets slow.</Empty>
+          <Empty icon="" title="No monitors yet">Add your chatbot&apos;s URL, your website or an API endpoint below. ProofMyAI checks it every few minutes and alerts you on Slack, email or WhatsApp if it goes down or gets slow.</Empty>
         ) : monitors.map((m) => {
           const st = monitorStats(m.id);
           const s = STATUS[stateOf(m)];
@@ -59,7 +59,7 @@ export default async function UptimePage({ params, searchParams }: { params: Pro
                     Every {m.interval_min} min{m.keyword ? ` · must contain “${m.keyword}”` : ""} · checked {timeAgo(m.last_checked_at)}
                     {m.status === "down" && m.down_since ? ` · down since ${timeAgo(m.down_since)}` : ""}
                   </div>
-                  {m.last_error ? <div style={{ color: "var(--bad)", fontSize: 13 }}>⚠ {m.last_error}</div> : null}
+                  {m.last_error ? <div style={{ color: "var(--bad)", fontSize: 13 }}>{m.last_error}</div> : null}
                 </div>
                 <div className="row">
                   <form action={checkMonitorNowAction}>{pid}<input type="hidden" name="monitorId" value={m.id} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="Checking…">Check now</SubmitButton></form>
@@ -81,7 +81,7 @@ export default async function UptimePage({ params, searchParams }: { params: Pro
       </div>
 
       <div className="card" style={{ marginTop: 16 }}>
-        <div className="card-head"><div><h3>➕ Add a monitor</h3><span className="sub">Your chatbot page, widget script, API health URL or website. Alerts after 2 failed checks in a row, and again when it&apos;s back.</span></div></div>
+        <div className="card-head"><div><h3>Add a monitor</h3><span className="sub">Your chatbot page, widget script, API health URL or website. Alerts after 2 failed checks in a row, and again when it&apos;s back.</span></div></div>
         <form action={addMonitorAction}>
           {pid}
           <div className="grid grid-2">

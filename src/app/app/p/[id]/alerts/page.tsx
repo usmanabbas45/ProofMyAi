@@ -9,7 +9,7 @@ import { AlertPicker, RuleFields } from "./AlertPicker";
 
 export const metadata = { title: "Alerts" };
 
-const ICON: Record<string, string> = { email: "✉️", wa: "🟢", slack: "💬", teams: "🟣", discord: "🎮", google_chat: "🟩", telegram: "✈️", sms: "📱", whatsapp: "📲", webhook: "🔗" };
+const ICON: Record<string, string> = { email: "", wa: "", slack: "", teams: "", discord: "", google_chat: "", telegram: "", sms: "", whatsapp: "", webhook: "" };
 const SEV: Record<string, string> = { high: "Only urgent problems", medium: "Important problems", low: "Everything" };
 
 function shownTarget(c: Channel): string {
@@ -40,13 +40,13 @@ export default async function AlertsPage({ params, searchParams }: { params: Pro
     <div>
       <Flash ok={sp.ok} error={sp.error} />
       <PageHeader
-        title="🔔 Alerts"
+        title="Alerts"
         subtitle="Choose how you hear about problems: wrong chatbot answers, failed workflows, agent errors and downtime."
         actions={active ? <form action={testAlertAction}>{pid}<SubmitButton className="btn btn-ghost" pendingText="Sending…">Send test to all</SubmitButton></form> : undefined}
       />
 
       {channels.length === 0 ? (
-        <div className="alert alert-warn">⚠️ No alert channels yet, so nobody is told when something breaks. Pick one below.</div>
+        <div className="alert alert-warn">No alert channels yet, so nobody is told when something breaks. Pick one below.</div>
       ) : null}
 
       {channels.length ? (
@@ -57,7 +57,6 @@ export default async function AlertsPage({ params, searchParams }: { params: Pro
             return (
               <div key={c.id} id={`ch-${c.id}`} className={`card alert-ch ${paused ? "paused" : ""}`}>
                 <div className="alert-ch-head">
-                  <span className="alert-tile-icon" aria-hidden>{ICON[c.type] ?? "🔔"}</span>
                   <div className="alert-ch-main">
                     <strong>{c.label || (CHANNEL_TYPES[c.type]?.label ?? c.type)}</strong>
                     <div className="faint mono">{c.label ? `${CHANNEL_TYPES[c.type]?.label} · ` : ""}{shownTarget(c)}</div>
@@ -67,7 +66,7 @@ export default async function AlertsPage({ params, searchParams }: { params: Pro
                   </div>
                   <div className="alert-ch-status">
                     {pending ? <Badge tone="warn">Waiting for code</Badge> : paused ? <Badge tone="muted">Paused</Badge>
-                      : c.last_status ? (c.last_status === "ok" ? <Badge tone="ok">✓ Delivered {timeAgo(c.last_sent_at!)}</Badge> : <span style={{ color: "var(--bad)" }} title={c.last_status}>⚠ {c.last_status.slice(0, 70)}</span>)
+                      : c.last_status ? (c.last_status === "ok" ? <Badge tone="ok">✓ Delivered {timeAgo(c.last_sent_at!)}</Badge> : <span style={{ color: "var(--bad)" }} title={c.last_status}>{c.last_status.slice(0, 70)}</span>)
                       : <Badge tone="info">Active</Badge>}
                   </div>
                 </div>
@@ -85,9 +84,9 @@ export default async function AlertsPage({ params, searchParams }: { params: Pro
                 ) : (
                   <div className="row alert-ch-actions">
                     <form action={testAlertAction}>{pid}<input type="hidden" name="channelId" value={c.id} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="…">Send test</SubmitButton></form>
-                    <form action={toggleChannelAction}>{pid}<input type="hidden" name="channelId" value={c.id} /><input type="hidden" name="enabled" value={paused ? "1" : "0"} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="…">{paused ? "▶ Resume" : "⏸ Pause"}</SubmitButton></form>
+                    <form action={toggleChannelAction}>{pid}<input type="hidden" name="channelId" value={c.id} /><input type="hidden" name="enabled" value={paused ? "1" : "0"} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="…">{paused ? "▶ Resume" : "Pause"}</SubmitButton></form>
                     <details className="alert-edit">
-                      <summary className="btn btn-ghost btn-sm">✏️ Edit rules</summary>
+                      <summary className="btn btn-ghost btn-sm">Edit rules</summary>
                       <form action={updateChannelAction}>
                         {pid}<input type="hidden" name="channelId" value={c.id} />
                         <RuleFields severity={c.min_severity} modules={c.modules} resolved={Boolean(c.notify_resolved)} label={c.label ?? ""} />

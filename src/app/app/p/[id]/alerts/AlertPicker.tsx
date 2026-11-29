@@ -16,25 +16,25 @@ interface Option {
 }
 
 const OPTIONS: Option[] = [
-  { type: "email", icon: "✉️", name: "Email", hint: "Instant · no setup", target: { label: "Email address", placeholder: "you@company.com", inputType: "email" },
+  { type: "email", icon: "", name: "Email", hint: "Instant · no setup", target: { label: "Email address", placeholder: "you@company.com", inputType: "email" },
     steps: ["Type the address that should get alerts. Add more email channels for teammates."] },
-  { type: "wa", icon: "🟢", name: "WhatsApp", hint: "Just your number", target: { label: "Your WhatsApp number", placeholder: "+923001234567", inputType: "tel" },
+  { type: "wa", icon: "", name: "WhatsApp", hint: "Just your number", target: { label: "Your WhatsApp number", placeholder: "+923001234567", inputType: "tel" },
     steps: ["Type your number with + and country code.", "We send a 6-digit code on WhatsApp to confirm it's yours.", "Enter the code and alerts start right away."], severity: "high" },
-  { type: "slack", icon: "💬", name: "Slack", hint: "2 minutes", target: { label: "Slack incoming webhook URL", placeholder: "https://hooks.slack.com/services/…", inputType: "url" },
+  { type: "slack", icon: "", name: "Slack", hint: "2 minutes", target: { label: "Slack incoming webhook URL", placeholder: "https://hooks.slack.com/services/…", inputType: "url" },
     steps: ["Open api.slack.com/apps → Create New App → From scratch.", "Click Incoming Webhooks → turn it On → Add New Webhook to Workspace.", "Pick the channel, click Allow, and copy the webhook URL here."] },
-  { type: "teams", icon: "🟣", name: "Microsoft Teams", hint: "2 minutes", target: { label: "Teams workflow webhook URL", placeholder: "https://…webhook.office.com/…", inputType: "url" },
+  { type: "teams", icon: "", name: "Microsoft Teams", hint: "2 minutes", target: { label: "Teams workflow webhook URL", placeholder: "https://…webhook.office.com/…", inputType: "url" },
     steps: ["In the Teams channel click ⋯ → Workflows.", "Choose “Post to a channel when a webhook request is received”.", "Finish the steps and copy the URL here."] },
-  { type: "discord", icon: "🎮", name: "Discord", hint: "1 minute", target: { label: "Discord webhook URL", placeholder: "https://discord.com/api/webhooks/…", inputType: "url" },
+  { type: "discord", icon: "", name: "Discord", hint: "1 minute", target: { label: "Discord webhook URL", placeholder: "https://discord.com/api/webhooks/…", inputType: "url" },
     steps: ["Server Settings → Integrations → Webhooks → New Webhook.", "Choose the channel and click Copy Webhook URL."] },
-  { type: "google_chat", icon: "🟩", name: "Google Chat", hint: "1 minute", target: { label: "Space webhook URL", placeholder: "https://chat.googleapis.com/v1/spaces/…", inputType: "url" },
+  { type: "google_chat", icon: "", name: "Google Chat", hint: "1 minute", target: { label: "Space webhook URL", placeholder: "https://chat.googleapis.com/v1/spaces/…", inputType: "url" },
     steps: ["Open the space → Apps & integrations → Webhooks.", "Add a webhook named ProofMyAI and copy its URL."] },
-  { type: "telegram", icon: "✈️", name: "Telegram", hint: "3 minutes", target: { label: "Your chat ID", placeholder: "123456789" }, extra: ["token"],
+  { type: "telegram", icon: "", name: "Telegram", hint: "3 minutes", target: { label: "Your chat ID", placeholder: "123456789" }, extra: ["token"],
     steps: ["In Telegram message @BotFather → /newbot, and copy the bot token.", "Send your new bot any message.", "Open https://api.telegram.org/bot<token>/getUpdates and copy the number after \"chat\":{\"id\":"] },
-  { type: "sms", icon: "📱", name: "SMS", hint: "Your Twilio account", target: { label: "Your mobile number", placeholder: "+447700900123", inputType: "tel" }, extra: ["sid", "token", "from"], severity: "high",
+  { type: "sms", icon: "", name: "SMS", hint: "Your Twilio account", target: { label: "Your mobile number", placeholder: "+447700900123", inputType: "tel" }, extra: ["sid", "token", "from"], severity: "high",
     steps: ["Uses your own Twilio account (about $0.01–0.08 per message).", "Copy the Account SID and Auth token from console.twilio.com.", "Add the Twilio number to send from."] },
-  { type: "whatsapp", icon: "📲", name: "WhatsApp via Twilio", hint: "Your Twilio account", target: { label: "Your WhatsApp number", placeholder: "+447700900123", inputType: "tel" }, extra: ["sid", "token", "from"], severity: "high",
+  { type: "whatsapp", icon: "", name: "WhatsApp via Twilio", hint: "Your Twilio account", target: { label: "Your WhatsApp number", placeholder: "+447700900123", inputType: "tel" }, extra: ["sid", "token", "from"], severity: "high",
     steps: ["Uses your own Twilio account and a WhatsApp-enabled Twilio number (or the Twilio sandbox after you join it).", "Copy the Account SID and Auth token from console.twilio.com."] },
-  { type: "webhook", icon: "🔗", name: "Webhook / Zapier / n8n", hint: "For automations", target: { label: "URL that receives JSON", placeholder: "https://hooks.zapier.com/…", inputType: "url" },
+  { type: "webhook", icon: "", name: "Webhook / Zapier / n8n", hint: "For automations", target: { label: "URL that receives JSON", placeholder: "https://hooks.zapier.com/…", inputType: "url" },
     steps: ["We POST JSON: text, event, severity, module, code, title, detail, project, link.", "Use it to open tickets, page on-call or log to a sheet."] },
 ];
 
@@ -48,9 +48,9 @@ export function RuleFields({ severity = "medium", modules = "", resolved = false
         <div className="field">
           <label>Send me</label>
           <select name="min_severity" defaultValue={severity}>
-            <option value="high">🔴 Only urgent problems (high)</option>
-            <option value="medium">🟠 Important problems (medium + high)</option>
-            <option value="low">🔵 Everything, including small issues</option>
+            <option value="high">Only urgent problems (high)</option>
+            <option value="medium">Important problems (medium + high)</option>
+            <option value="low">Everything, including small issues</option>
           </select>
         </div>
         <div className="field">
@@ -66,7 +66,7 @@ export function RuleFields({ severity = "medium", modules = "", resolved = false
           ))}
         </div>
       </div>
-      <label className="check"><input type="checkbox" name="notify_resolved" defaultChecked={resolved} /> ✅ Also tell me when a problem is fixed</label>
+      <label className="check"><input type="checkbox" name="notify_resolved" defaultChecked={resolved} />Also tell me when a problem is fixed</label>
     </>
   );
 }
@@ -82,7 +82,6 @@ export function AlertPicker({ action, projectId, managedWhatsApp, ownerEmail }: 
       <div className="alert-tiles" role="radiogroup" aria-label="Choose how to get alerts">
         {options.map((x) => (
           <button key={x.type} type="button" role="radio" aria-checked={type === x.type} className={`alert-tile ${type === x.type ? "on" : ""}`} onClick={() => setType(x.type)}>
-            <span className="alert-tile-icon" aria-hidden>{x.icon}</span>
             <strong>{x.name}</strong>
             <span className="faint">{x.hint}</span>
           </button>
@@ -92,7 +91,7 @@ export function AlertPicker({ action, projectId, managedWhatsApp, ownerEmail }: 
         <form action={action} className="alert-setup" key={o.type}>
           <input type="hidden" name="projectId" value={projectId} />
           <input type="hidden" name="type" value={o.type} />
-          <h4>{o.icon} Set up {o.name}</h4>
+          <h4>Set up {o.name}</h4>
           <ol className="alert-steps">{o.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           <div className="grid grid-2">
             <div className="field">
@@ -109,7 +108,7 @@ export function AlertPicker({ action, projectId, managedWhatsApp, ownerEmail }: 
             <button type="button" className="btn btn-ghost" onClick={() => setType(null)}>Cancel</button>
           </div>
         </form>
-      ) : <p className="sub" style={{ marginTop: 12 }}>👆 Pick how you want to hear about problems. You can add as many as you like, each with its own rules.</p>}
+      ) : <p className="sub" style={{ marginTop: 12 }}>Pick how you want to hear about problems. You can add as many as you like, each with its own rules.</p>}
     </div>
   );
 }

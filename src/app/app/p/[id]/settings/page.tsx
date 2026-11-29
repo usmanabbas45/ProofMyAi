@@ -48,7 +48,7 @@ export default async function SettingsPage({ params, searchParams }: { params: P
             <label htmlFor="em">Weekly report email {process.env.RESEND_API_KEY || !isAdmin(user.email) ? null : <span className="hint">(admin: needs RESEND_API_KEY on the server)</span>}</label>
             <input id="em" name="alert_email" type="email" defaultValue={p.alert_email ?? ""} placeholder="you@company.com" />
           </div>
-          <p className="sub" style={{ marginTop: -4 }}>Where problems are sent (email, WhatsApp, Slack…) is chosen on the <a href={`/app/p/${p.id}/alerts`}>🔔 Alerts</a> page.</p>
+          <p className="sub" style={{ marginTop: -4 }}>Where problems are sent (email, WhatsApp, Slack…) is chosen on the <a href={`/app/p/${p.id}/alerts`}>Alerts</a> page.</p>
           <div className="field">
             <label htmlFor="rt">Alert when the chatbot hasn&apos;t replied within <span className="hint">(seconds; 0 = off. Checked every minute for live tracking, every 15 minutes for Twilio)</span></label>
             <input id="rt" name="reply_timeout_sec" type="number" min="0" max="86400" defaultValue={p.reply_timeout_sec} />
@@ -65,7 +65,7 @@ export default async function SettingsPage({ params, searchParams }: { params: P
           </div>
           <label className="check"><input type="checkbox" name="agent_ai_review" defaultChecked={Boolean(p.agent_ai_review)} /> AI review of agent outputs (goal achieved? grounded in tool results?)</label>
           <h3 style={{ marginTop: 18 }}>Reports</h3>
-          <label className="check"><input type="checkbox" name="weekly_digest" defaultChecked={Boolean(p.weekly_digest)} /> 📬 Send a weekly summary to the weekly report email</label>
+          <label className="check"><input type="checkbox" name="weekly_digest" defaultChecked={Boolean(p.weekly_digest)} />Send a weekly summary to the weekly report email</label>
           <div className="field" style={{ marginTop: 12 }}>
             <label htmlFor="brand">Report brand name <span className="hint">(agencies: your agency name on shared client reports; empty = ProofMyAI)</span></label>
             <input id="brand" name="report_brand" type="text" defaultValue={p.report_brand ?? ""} maxLength={80} placeholder="Your Agency Ltd" />
@@ -75,7 +75,7 @@ export default async function SettingsPage({ params, searchParams }: { params: P
 
         <div className="stack">
           <div className="card">
-            <h3>🔔 Alerts</h3>
+            <h3>Alerts</h3>
             <p className="sub">Choose email, WhatsApp, Slack, Teams, SMS, Telegram and more, each with its own rules.</p>
             <a className="btn btn-ghost" href={`/app/p/${p.id}/alerts`}>Manage alerts ({channels.length})</a>
           </div>
@@ -94,7 +94,7 @@ export default async function SettingsPage({ params, searchParams }: { params: P
       <form action={updatePrivacyAction} className="card" id="privacy">
         {pid}
         <div className="card-head">
-          <div><h3>🔒 Data & privacy</h3><span className="sub">Control what ProofMyAI masks, stores and sends to an AI provider for this project. See the <a href="/security" target="_blank">Trust Center</a> and <a href="/dpa" target="_blank">DPA</a>.</span></div>
+          <div><h3>Data & privacy</h3><span className="sub">Control what ProofMyAI masks, stores and sends to an AI provider for this project. See the <a href="/security" target="_blank">Trust Center</a> and <a href="/dpa" target="_blank">DPA</a>.</span></div>
         </div>
         <div className="grid grid-2">
           <div>
@@ -125,7 +125,7 @@ export default async function SettingsPage({ params, searchParams }: { params: P
 
       <div className="card">
         <div className="card-head">
-          <div><h3>🧠 Your neural risk model</h3><span className="sub">A deep neural network (2 hidden layers, Adam optimiser, early stopping) trained only on this project&apos;s reviewed answers. It learns which answers <em>your</em> business considers wrong and ranks them first.</span></div>
+          <div><h3>Your neural risk model</h3><span className="sub">A deep neural network (2 hidden layers, Adam optimiser, early stopping) trained only on this project&apos;s reviewed answers. It learns which answers <em>your</em> business considers wrong and ranks them first.</span></div>
           <Badge tone={model ? "ok" : "muted"}>{model ? "Trained" : "Not trained yet"}</Badge>
         </div>
         <div className="grid grid-4">

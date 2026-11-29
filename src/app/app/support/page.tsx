@@ -34,10 +34,10 @@ export default async function AppSupportPage() {
         <h1>Help &amp; support</h1>
         <div className="grid grid-3 support-options">
           <a className="card support-card" href={whatsappLink(`Hi! I'm ${user.email} on ProofMyAI and need help.`)} target="_blank" rel="noopener">
-            <span className="support-icon">💬</span><strong>WhatsApp</strong><span className="sub">{WHATSAPP_DISPLAY}</span>
+            <span className="support-icon"></span><strong>WhatsApp</strong><span className="sub">{WHATSAPP_DISPLAY}</span>
           </a>
-          <a className="card support-card" href="#ticket"><span className="support-icon">🎫</span><strong>Submit a ticket</strong><span className="sub">Errors, bugs, billing, setup</span></a>
-          <a className="card support-card" href={DEVELOPER_URL} target="_blank" rel="noopener"><span className="support-icon">👨‍💻</span><strong>Hire the developer</strong><span className="sub">{DEVELOPER_NAME}</span></a>
+          <a className="card support-card" href="#ticket"><span className="support-icon"></span><strong>Submit a ticket</strong><span className="sub">Errors, bugs, billing, setup</span></a>
+          <a className="card support-card" href={DEVELOPER_URL} target="_blank" rel="noopener"><span className="support-icon">‍</span><strong>Hire the developer</strong><span className="sub">{DEVELOPER_NAME}</span></a>
         </div>
 
         {tickets.length ? (

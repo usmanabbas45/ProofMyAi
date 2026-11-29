@@ -12,7 +12,7 @@ export function TwoFactorConfirm() {
     const text = state.codes.join("\n");
     return (
       <div className="alert alert-ok" role="status">
-        <strong>✅ Two-factor authentication is on.</strong>
+        <strong>Two-factor authentication is on.</strong>
         <p style={{ margin: "8px 0" }}>Save these <strong>recovery codes</strong> somewhere safe (a password manager or printed). Each works once if you lose your phone. <strong>They won&apos;t be shown again.</strong></p>
         <pre className="recovery-codes">{text}</pre>
         <div className="row">
