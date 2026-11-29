@@ -4,11 +4,20 @@
  */
 import { ScoreRing } from "@/components/ui";
 
+/** Bell, drawn like lucide's (16px, 1.5 stroke). */
+function BellIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+    </svg>
+  );
+}
+
 /** Hero: a browser window with the ProofMyAI dashboard, plus a floating alert. */
 export function HeroMockup() {
-  const feed = [
+  const feed: { ok: boolean; src: string; text: string; quote?: string }[] = [
     { ok: true, src: "Chatbot", text: "“Can I return opened items?” Answer matches Returns policy" },
-    { ok: false, src: "Chatbot", text: "“Shipping to Leeds?” Said free shipping. Docs say £3.95 under £40" },
+    { ok: false, src: "Chatbot", text: "“Shipping to Leeds?” Said shipping is free", quote: "Standard UK delivery is £3.95, free on orders over £40" },
     { ok: true, src: "n8n", text: "Order sync: 128 orders processed in 4.2 s" },
     { ok: false, src: "Agent", text: "Refund agent looped 9 times on the same tool" },
     { ok: true, src: "Make", text: "Lead capture: 14 leads added to CRM" },
@@ -36,19 +45,19 @@ export function HeroMockup() {
                 <span className="mock-mark">{f.ok ? "✓" : "✕"}</span>
                 <span className="mock-src">{f.src}</span>
                 <span className="mock-text">{f.text}</span>
+                {f.quote ? <span className="evidence mock-evidence"><span className="evidence-label">from your docs</span>{f.quote}</span> : null}
               </li>
             ))}
           </ul>
         </div>
       </div>
       <div className="mock-toast" aria-hidden>
-        <div className="mock-toast-icon">🔔</div>
+        <div className="mock-toast-icon"><BellIcon /></div>
         <div>
           <strong>Alert sent to Slack</strong>
           <div>Order sync returned 0 orders 3 runs in a row</div>
         </div>
       </div>
-      <div className="mock-chip" aria-hidden>🛡️ Personal data masked</div>
     </figure>
   );
 }
@@ -58,10 +67,10 @@ export function CatchDemo() {
   return (
     <div className="catch" role="img" aria-label="Example: a customer asks about shipping, the chatbot wrongly says it is free, and ProofMyAI flags it as made up with the fix">
       <div className="catch-chat" aria-hidden>
-        <div className="catch-head"><span className="catch-avatar">🤖</span> Store assistant <span className="catch-online">online</span></div>
-        <div className="bubble user">Hi! How much is delivery to Leeds for a £25 order?</div>
-        <div className="bubble bot flagged">Great news, delivery is free on all UK orders! 🎉</div>
-        <div className="bubble user">Perfect, ordering now 🙌</div>
+        <div className="catch-head"><span className="catch-avatar">A</span> Store assistant <span className="catch-online">online</span></div>
+        <div className="bubble user">Hi, how much is delivery to Leeds for a £25 order?</div>
+        <div className="bubble bot flagged">Great news, delivery is free on all UK orders!</div>
+        <div className="bubble user">Perfect, ordering now</div>
       </div>
       <div className="catch-arrow" aria-hidden>→</div>
       <div className="catch-verdict" aria-hidden>
@@ -69,9 +78,9 @@ export function CatchDemo() {
           <span className="badge badge-bad">✕ Made up</span>
           <span className="badge">Risk: high</span>
         </div>
-        <p className="catch-why"><strong>Your docs say:</strong> “Standard UK delivery is £3.95. Free on orders over £40.”</p>
+        <p className="catch-why evidence"><span className="evidence-label">from your docs</span>“Standard UK delivery is £3.95. Free on orders over £40.”</p>
         <div className="catch-fix">
-          <div className="catch-fix-title">💡 Suggested fix</div>
+          <div className="catch-fix-title">Suggested fix</div>
           Add the delivery price table to the <em>Shipping rates</em> article. It caused 22 of 31 wrong answers this week.
         </div>
         <div className="catch-foot">Emailed to you · Posted in #support-ai</div>
@@ -88,7 +97,7 @@ export function StepArt({ step }: { step: 1 | 2 | 3 }) {
         <div className="step-tiles">
           {["Intercom", "Tidio", "n8n", "Make", "API"].map((t) => <span key={t}>{t}</span>)}
         </div>
-        <div className="step-plug">🔌 Connected</div>
+        <div className="step-plug">Connected</div>
       </div>
     );
   }
@@ -139,31 +148,14 @@ const MORE_INTEGRATIONS: [string, string][] = [
   ["Any HTTP bot", "#5b4bf5"], ["Website widgets", "#0ea5e9"], ["Uptime checks", "#16a34a"],
 ];
 
-function MarqueeRow({ items, reverse }: { items: [string, string][]; reverse?: boolean }) {
-  // The list is rendered twice so the -50% scroll loops without a gap; the copy is hidden from screen readers.
-  return (
-    <div className={`marquee-row ${reverse ? "reverse" : ""}`}>
-      {[0, 1].map((copy) => (
-        <div className="marquee-track" key={copy} aria-hidden={copy === 1}>
-          {items.map(([name, color]) => (
-            <span key={name} className="integration">
-              <span className="integration-mark" style={{ background: color }} aria-hidden>{name[0]}</span>
-              {name}
-            </span>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** Two rows of integrations drifting in opposite directions (pauses on hover, static with reduced motion). */
+/** The integrations as one quiet, static list. */
 export function IntegrationMarquee() {
   return (
-    <div className="marquee">
-      <MarqueeRow items={INTEGRATIONS.slice(0, 7)} />
-      <MarqueeRow items={[...INTEGRATIONS.slice(7), ...MORE_INTEGRATIONS]} reverse />
-    </div>
+    <ul className="integrations-list">
+      {[...INTEGRATIONS, ...MORE_INTEGRATIONS].map(([name]) => (
+        <li key={name} className="integration">{name}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -216,7 +208,7 @@ export function BeamDiagram() {
       </svg>
       {BEAM_IN.map((n, i) => (
         <div key={n.name} className="beam-node" style={{ left: pct(110, W), top: pct(inY[i], H) }}>
-          <span className="beam-ic" style={{ background: n.color }}>{n.icon}</span><span className="beam-label">{n.name}</span>
+          <span className="beam-ic" aria-hidden /><span className="beam-label">{n.name}</span>
         </div>
       ))}
       <div className="beam-hub" style={{ left: pct(hub.x, W), top: pct(hub.y, H) }}>
@@ -224,7 +216,7 @@ export function BeamDiagram() {
       </div>
       {BEAM_OUT.map((n, i) => (
         <div key={n.name} className="beam-node out" style={{ left: pct(790, W), top: pct(outY[i], H) }}>
-          <span className="beam-ic light">{n.icon}</span><span className="beam-label">{n.name}</span>
+          <span className="beam-ic light" aria-hidden /><span className="beam-label">{n.name}</span>
         </div>
       ))}
     </figure>

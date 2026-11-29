@@ -1,0 +1,262 @@
+/*
+ * Public website (everything inside .lp-page), redesigned with the unslop method by Damir Sokolovsky
+ * (@heydamir, CC BY 4.0, https://github.com/heydamir/unslop).
+ *
+ * Direction
+ *   Product    ProofMyAI checks the answers of AI chatbots, voice bots and agents, and the automations around
+ *              them, and alerts small businesses and agencies when something goes wrong.
+ *   Character  watchful, exact, plain-spoken
+ *   World      a night-shift operations desk: logs, instruments, ink on paper
+ *   Moments    the live feed that catches a wrong answer, and the caught-answer demo
+ *   Signature  the evidence quote: a mono "from your docs" label on a thin accent rule
+ *
+ * The app (dashboard) keeps its own styles; nothing here applies outside .lp-page.
+ */
+
+/* ---------- Tokens: ink ramp, one accent ---------- */
+.lp-page {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #eceff4;
+  --border: rgba(17, 24, 39, 0.09);
+  --text: #111827;
+  --muted: #4b5565;
+  --faint: #6b7487;
+  --brand: #0e7490;
+  --brand-2: #0e7490;
+  --brand-soft: #e6f2f5;
+  --ok: #16a34a;
+  --ok-soft: #e7f6ec;
+  --bad: #dc2626;
+  --bad-soft: #fdecec;
+  --warn: #b45309;
+  --warn-soft: #fdf3e3;
+  --aurora-1: transparent; --aurora-2: transparent; --aurora-3: transparent;
+  --orb-a: transparent; --orb-b: transparent; --orb-c: transparent;
+  --grid-dot: transparent; --grid-line: transparent; --band: transparent;
+  --card-border: rgba(17, 24, 39, 0.09);
+  --hover-glow: none;
+  --heading-grad: none;
+  --page-base: #f5f7fa;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --primary-fill: #111827;
+  --primary-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --float: 0 8px 24px rgba(0, 0, 0, 0.06);
+  background: var(--bg);
+  color: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lp-page {
+    --bg: #0b0d14; --surface: #11141c; --surface-2: #1a1e28;
+    --border: rgba(238, 240, 245, 0.08);
+    --text: #eef0f5; --muted: #a3a9b8; --faint: #7a8296;
+    --brand: #3fb6c9; --brand-2: #3fb6c9; --brand-soft: #10242a;
+    --ok: #4cc38a; --ok-soft: #10261b; --bad: #e5484d; --bad-soft: #2a1416; --warn: #e0a24a; --warn-soft: #2a2012;
+    --card-border: rgba(238, 240, 245, 0.08); --page-base: #0b0d14;
+    --primary-fill: #eef0f5; --primary-ink: #0b0d14;
+    --shadow: none; --float: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme="dark"] .lp-page {
+  --bg: #0b0d14; --surface: #11141c; --surface-2: #1a1e28;
+  --border: rgba(238, 240, 245, 0.08);
+  --text: #eef0f5; --muted: #a3a9b8; --faint: #7a8296;
+  --brand: #3fb6c9; --brand-2: #3fb6c9; --brand-soft: #10242a;
+  --ok: #4cc38a; --ok-soft: #10261b; --bad: #e5484d; --bad-soft: #2a1416; --warn: #e0a24a; --warn-soft: #2a2012;
+  --card-border: rgba(238, 240, 245, 0.08); --page-base: #0b0d14;
+  --primary-fill: #eef0f5; --primary-ink: #0b0d14;
+  --shadow: none; --float: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Remove decoration: washes, orbs, grids, glows, loops ---------- */
+.lp-page::before, .lp-page::after,
+.lp-page .lp-band::before, .lp-page .lp-band::after, .lp-page .lp-band-alt::before,
+.lp-page .mock::before, .lp-page .hero-spotlight, .lp-page .meteors,
+.scroll-progress { display: none !important; background: none !important; animation: none !important; }
+.lp-page .spot::before, .lp-page .spot::after, .lp-page .card::before, .lp-page .card::after { content: none !important; }
+.lp-page .reveal { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+.lp-page *, .lp-page *::before, .lp-page *::after { animation-iteration-count: 1 !important; }
+.lp-page .live-dot, .lp-page .mock-toast, .lp-page .mock-chip, .lp-page .beam-flow,
+.lp-page .marquee-track, .lp-page .stats-track, .lp-page .tour-progress { animation: none !important; }
+.lp-page .gradient-text, .lp-page .gradient-anim, .lp-page .shiny-text,
+.lp-page .lp-section > h2, .lp-page .lp-section h2#catch-title, .lp-page h1, .lp-page h2,
+.lp-page .plan.featured .price {
+  background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: var(--text) !important; -webkit-text-fill-color: currentColor !important;
+}
+
+/* ---------- Type ---------- */
+.lp-page h1, .lp-page h2, .lp-page h3 { font-weight: 500; }
+.lp-page h1 { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance; }
+.lp-page .lp-section h2, .lp-page .lp-section > h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.15; letter-spacing: -0.02em; text-align: left; margin: 0 0 12px; text-wrap: balance; }
+.lp-page h3 { font-size: 16px; letter-spacing: 0; }
+.lp-page .lp-lead { text-align: left; margin: 0 0 32px; max-width: 36rem; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.lp-page .sub, .lp-page p { letter-spacing: 0; }
+.lp-page .price, .lp-page .mock-stats strong, .lp-page .score-ring, .lp-page .tabular { font-variant-numeric: tabular-nums; }
+.lp-page .lp-works-title, .lp-page .mock-feed-head, .lp-page .foot-h { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ---------- Layout and spacing (4px grid) ---------- */
+.lp-page .lp-section { max-width: 1200px; padding: 64px 24px; }
+.lp-page .lp-hero.lp-hero-split { max-width: 1200px; padding: 96px 24px 64px; gap: 64px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; text-align: left; }
+.lp-page .lp-hero-split p { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 34rem; margin: 0 0 32px; }
+.lp-page .lp-hero-ctas { gap: 12px; }
+.lp-page .hero-alt { font-size: 14px; margin: 20px 0 0 !important; }
+.lp-page .lp-trust { margin: 16px 0 0; gap: 4px 20px; font-size: 14px; color: var(--faint); }
+.lp-page .lp-trust { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 4px 12px; }
+.lp-page .lp-trust li { display: inline-flex; gap: 12px; }
+.lp-page .lp-trust li::before, .lp-page .lp-trust li::after { content: none !important; }
+.lp-page .lp-trust li + li::before { content: "·" !important; color: var(--faint); }
+.lp-page .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px !important; font: 500 13px/20px var(--mono); color: var(--muted); }
+.lp-page .hero-eyebrow .status-dot, .lp-page .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: none; flex: none; }
+@media (max-width: 900px) {
+  .lp-page .lp-hero.lp-hero-split { grid-template-columns: 1fr; padding: 56px 16px 40px; gap: 40px; }
+  .lp-page h1 { font-size: 40px; }
+  .lp-page .lp-section { padding: 48px 16px; }
+}
+
+/* ---------- Surfaces, cards, buttons ---------- */
+.lp-page .card, .lp-page .card:not(.founding) {
+  background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: 14px; box-shadow: var(--shadow) !important;
+  transition: border-color 160ms var(--ease) !important; transform: none !important;
+}
+.lp-page .card:hover, .lp-page .card:not(.founding):hover { transform: none !important; box-shadow: var(--shadow) !important; border-color: color-mix(in srgb, var(--text) 18%, transparent) !important; }
+.lp-page .lp-band .card { background: var(--surface) !important; }
+
+.lp-page .btn { border-radius: 10px; font-weight: 500; box-shadow: none; filter: none; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease); }
+.lp-page .btn:not(.btn-ghost):not(.btn-outline-white):not(.btn-white),
+.lp-page .plan.featured .btn:not(.btn-ghost) {
+  background: var(--primary-fill) !important; color: var(--primary-ink) !important; border: 1px solid var(--primary-fill) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+.lp-page .btn:not(.btn-ghost):not(.btn-outline-white):not(.btn-white):hover { background: color-mix(in srgb, var(--primary-fill) 88%, var(--bg)) !important; filter: none; }
+.lp-page .btn:active { transform: scale(0.98); }
+.lp-page .btn-ghost { background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important; }
+.lp-page .btn-ghost:hover { background: var(--surface-2) !important; }
+.lp-page .btn-lg { height: 48px; padding: 0 20px; font-size: 15px; display: inline-flex; align-items: center; }
+.lp-page .btn-shimmer::before, .lp-page .btn-shimmer::after, .lp-page .btn-glow::before, .lp-page .btn-glow::after { content: none !important; }
+.lp-page kbd, .lp-page .kbd { font: 500 11px/16px var(--mono); border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 4px; padding: 0 4px; background: transparent; box-shadow: none; }
+
+/* Header and footer */
+.lp-page .site-header { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--border); }
+.lp-page .lp-nav { max-width: 1200px; padding: 12px 24px; }
+.lp-page .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.lp-page .logo-mark { width: 24px; height: 24px; border-radius: 6px; font-size: 13px; background: var(--primary-fill) !important; color: var(--primary-ink); box-shadow: none; }
+.lp-page .site-links { gap: 24px; font-weight: 500; font-size: 14px; }
+.lp-page .site-header .btn { height: 36px; padding: 0 16px; font-size: 14px; display: inline-flex; align-items: center; }
+.lp-page .site-footer { background: transparent; border-top: 1px solid var(--border); padding: 48px 24px 32px; }
+.lp-page .site-footer-grid { max-width: 1200px; }
+.lp-page .foot-h { font: 500 13px/20px var(--mono) !important; color: var(--faint) !important; }
+
+/* ---------- Signature: the evidence quote ---------- */
+.lp-page .evidence { display: block; border-left: 2px solid var(--brand); padding: 2px 0 2px 12px; color: var(--text); }
+.lp-page .evidence-label { display: block; font: 500 11px/16px var(--mono); color: var(--brand); margin-bottom: 2px; }
+
+/* ---------- Moment 1: the hero product view ---------- */
+.lp-page .mock-window::after { content: none !important; }
+.lp-page .mock-window { border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--float); transform: none; background: var(--surface); }
+.lp-page .mock-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+.lp-page .mock-bar > span { background: var(--surface-2) !important; width: 10px; height: 10px; }
+.lp-page .mock-url { background: var(--bg); border-color: var(--border); font-family: var(--mono); font-size: 11px; }
+.lp-page .mock-body { padding: 20px; }
+.lp-page .mock-stats > div { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.lp-page .mock-stats strong { font-weight: 500; font-size: 22px; }
+.lp-page .mock-stats small { font-size: 11px; color: var(--faint); }
+.lp-page .mock-feed-head { font: 500 12px/16px var(--mono) !important; color: var(--muted); margin: 20px 0 8px; }
+.lp-page .mock-feed { gap: 4px; }
+.lp-page .mock-feed li { flex-wrap: wrap; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; row-gap: 8px; }
+.lp-page .mock-feed li.bad { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 25%, transparent); }
+.lp-page .mock-mark { width: 16px; height: 16px; font-size: 9px; }
+.lp-page .mock-src { font: 500 11px/16px var(--mono); background: transparent !important; color: var(--faint); padding: 0; width: 52px; }
+.lp-page .mock-evidence { flex-basis: 100%; margin-left: 24px; font-size: 12px; white-space: normal; }
+.lp-page .mock-toast { right: -8px; bottom: -16px; border-radius: 12px; box-shadow: var(--float); border: 1px solid var(--border); background: var(--surface); }
+.lp-page .mock-toast-icon { background: var(--surface-2); color: var(--muted); border-radius: 8px; width: 32px; height: 32px; }
+
+/* ---------- Moment 2: the caught answer ---------- */
+.lp-page .catch-chat, .lp-page .catch-verdict { border-radius: 16px; box-shadow: var(--shadow); padding: 20px; }
+.lp-page .catch-verdict { border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.lp-page .catch-avatar { background: var(--surface-2); color: var(--muted); font: 500 12px/1 var(--mono); }
+.lp-page .bubble.user { background: var(--primary-fill); color: var(--primary-ink); }
+.lp-page .bubble.flagged { outline: 1px solid var(--bad); outline-offset: 4px; }
+.lp-page .bubble.flagged::after { width: 18px; height: 18px; font-size: 11px; right: -10px; top: -10px; }
+.lp-page .catch-arrow { color: var(--faint); font-weight: 400; }
+.lp-page .catch-fix { background: var(--bg); border: 1px solid var(--border); }
+.lp-page .catch-fix-title { font-weight: 500; }
+.lp-page .catch-foot { font: 400 12px/16px var(--mono); color: var(--faint); }
+
+/* ---------- Diagram, integrations, steps ---------- */
+.lp-page .beam-flow { stroke: var(--brand) !important; stroke-width: 1.5 !important; opacity: 0.5; stroke-dasharray: none !important; filter: none !important; }
+.lp-page .beam-track { stroke: var(--border) !important; }
+.lp-page .beam-ic { width: 8px !important; height: 8px !important; min-width: 8px; border-radius: 50%; background: var(--faint) !important; box-shadow: none !important; }
+.lp-page .beam-hub-mark { background: var(--primary-fill) !important; color: var(--primary-ink); box-shadow: none !important; }
+.lp-page .beam-node, .lp-page .beam-hub { box-shadow: var(--shadow) !important; border: 1px solid var(--border); background: var(--surface); }
+
+.lp-page .lp-works { background: none !important; padding-bottom: 48px; }
+.lp-page .integrations-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.lp-page .integration { background: transparent; border: 1px solid var(--border); box-shadow: none; font-size: 13px; color: var(--muted); border-radius: 8px; padding: 4px 12px; }
+.lp-page .integration-mark { display: none; }
+.lp-page .lp-works-title { text-align: left; font: 500 13px/20px var(--mono) !important; color: var(--faint); }
+.lp-page .lp-works .sub { text-align: left !important; }
+
+.lp-page .step-art { background: var(--bg) !important; border: 1px solid var(--border); border-radius: 10px; }
+.lp-page .step-num { background: transparent !important; color: var(--faint); border: 1px solid var(--border); font: 500 12px/1 var(--mono); width: 24px; height: 24px; }
+.lp-page .step-tiles span { font-weight: 500; }
+.lp-page .step-plug { color: var(--ok); font-weight: 500; }
+.lp-page .step-rows, .lp-page .step-alerts { font-weight: 400; }
+
+/* ---------- Features: four groups of plain rows ---------- */
+.lp-page .feature-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
+.lp-page .feature-group-name { font: 500 13px/20px var(--mono); color: var(--faint); margin: 0 0 8px; }
+.lp-page .feature-group dl { margin: 0; }
+.lp-page .feature-row { padding: 16px 0; border-top: 1px solid var(--border); }
+.lp-page .feature-row dt { font-weight: 500; margin-bottom: 4px; }
+.lp-page .feature-row dd { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+@media (max-width: 760px) { .lp-page .feature-groups { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Why ProofMyAI */
+.lp-page .why-grid { border: 0 !important; background: transparent !important; gap: 0 32px !important; }
+.lp-page .why-item { background: transparent !important; border: 0 !important; border-top: 1px solid var(--border) !important; padding: 16px 0 !important; box-shadow: none !important; }
+.lp-page .why-item h3 { font-weight: 500; margin: 0 0 4px; }
+.lp-page .why-item p { color: var(--muted); font-size: 14px; margin: 0; }
+.lp-page .why-icon { display: none; }
+
+/* Start tabs */
+.lp-page .start-tabs [role="tab"], .lp-page .tabs-list button { font-weight: 500; }
+.lp-page .tab.active, .lp-page [role="tab"][aria-selected="true"] { background: var(--surface) !important; color: var(--text) !important; box-shadow: inset 0 0 0 1px var(--border) !important; }
+
+/* Founding offer: a quiet card, no dashes */
+.lp-page .founding { border: 1px solid var(--border) !important; background: var(--surface) !important; text-align: left; padding: 32px; }
+.lp-page .founding .lp-lead { margin-left: 0; }
+.lp-page .founding .row { justify-content: flex-start !important; }
+
+/* Pricing */
+.lp-page .plan { border-radius: 16px; padding: 24px; }
+.lp-page .plan .price { font-size: 40px; font-weight: 500; letter-spacing: -0.02em; }
+.lp-page .plan.featured, .lp-page .plan.featured:hover { border: 1px solid var(--text) !important; animation: none !important; transform: none !important; box-shadow: var(--shadow) !important; }
+.lp-page .plan-tag { font: 500 12px/16px var(--mono); color: var(--faint); }
+.lp-page .plan.featured .plan-tag { color: var(--brand); }
+.lp-page .plan ul { padding-left: 16px; }
+.lp-page .period-toggle input:checked + label { background: var(--surface) !important; color: var(--text) !important; box-shadow: inset 0 0 0 1px var(--border); }
+
+/* FAQ */
+.lp-page .faq details { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; padding: 16px 0; box-shadow: none; }
+.lp-page .faq summary { font-size: 16px; font-weight: 500; }
+
+/* Final call to action: one dark ink panel */
+.lp-page .cta-banner { background: #111827 !important; border-radius: 20px; padding: 64px 32px; box-shadow: none; }
+.lp-page .cta-banner h2 { color: #f5f7fa !important; -webkit-text-fill-color: #f5f7fa !important; text-align: center !important; }
+.lp-page .cta-banner p { color: #a3a9b8; }
+.lp-page .btn-white { background: #f5f7fa !important; color: #111827 !important; border: 1px solid #f5f7fa !important; box-shadow: none !important; }
+.lp-page .btn-outline-white { background: transparent !important; color: #f5f7fa !important; border: 1px solid rgba(245, 247, 250, 0.25) !important; }
+:root[data-theme="dark"] .lp-page .cta-banner { background: var(--surface) !important; border: 1px solid var(--border); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lp-page .cta-banner { background: var(--surface) !important; border: 1px solid var(--border); } }
+
+/* Product tour */
+.lp-page .tour-progress { background: var(--brand); }
+
+/* Motion: one curve, short, nothing loops */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-page .lp-hero-copy, .lp-page .mock { animation: lp-enter 400ms var(--ease) both !important; }
+  .lp-page .mock { animation-delay: 60ms !important; }
+}
+@keyframes lp-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

@@ -4,37 +4,45 @@ import { planSignupHref } from "@/lib/next-path";
 import Link from "next/link";
 import { ScoreRing } from "@/components/ui";
 import { SiteFooter, SiteHeader } from "@/components/site";
-import { BeamDiagram, CatchDemo, HeroMockup, IntegrationMarquee, Meteors, StepArt } from "@/components/illustrations";
+import { BeamDiagram, CatchDemo, HeroMockup, IntegrationMarquee, StepArt } from "@/components/illustrations";
 import { YouTube } from "@/components/video";
-import { CopyBox, NumberTicker, ProductTour, ScrollVideo, ShortcutLink, StartTabs, WordRotate, type TourTab } from "@/components/landing";
+import { CopyBox, NumberTicker, ProductTour, ScrollVideo, ShortcutLink, StartTabs, type TourTab } from "@/components/landing";
 import { foundingSpotsLeft } from "@/lib/founding";
 import { FOUNDING_OFFER, publishedTestimonials, ratingSummary } from "@/lib/testimonials";
 import { LEGAL_NAME } from "@/lib/legal";
 import { DEVELOPER_URL } from "@/lib/support";
 import { FAQS, jsonLd, SAME_AS, SUPPORT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, VIDEOS, DEMO_VIDEO, demoVideoJsonLd, videoJsonLd } from "@/lib/seo";
 
-const FEATURES = [
-  { icon: "💬", title: "Chatbot audits", text: "Upload transcripts from Intercom, Tidio, Crisp, Zendesk or any bot. Every answer is graded against your help docs: correct, made up, not in docs, should have escalated, off-policy." },
-  { icon: "🧪", title: "Nightly bot tests", text: "AI writes test questions from your help docs and past mistakes, or add your own. ProofMyAI asks your bot every night and alerts you the moment an answer gets worse." },
-  { icon: "🤖", title: "AI agent monitoring", text: "Send each agent run with one HTTP call. Catch loops, tool errors, runaway costs, empty outputs and answers the tools never supported." },
-  { icon: "⚙️", title: "n8n & Make monitoring", text: "Connect n8n or Make in two minutes. Get alerted on failures, silent failures (success with zero output), stuck runs, workflows switched off or stopped, error spikes, sudden drops in output, and an expired API key." },
-  { icon: "🔔", title: "Watch for anything, in your own words", text: "Type what you care about, like \"tell me if the Order sync workflow runs fewer than 10 times a day\" or \"alert me for any refund over £200\". ProofMyAI shows how it understood you, how often it would have alerted last week, then watches and notifies you." },
-  { icon: "🔍", title: "Step-by-step traces", text: "Follow one request from chatbot reply to agent, workflow, approval and result check on one timeline, with the first step that broke marked. Simulate a failure in one click to test your alerts." },
-  { icon: "🎯", title: "Accuracy you can check", text: "Every verdict quotes the exact sentence it is based on. Our test cases and results are public on the benchmark page, so you can check the numbers yourself." },
-  { icon: "✨", title: "Fix with AI, not just a score", text: "Problems are grouped by the help article that caused them. One click writes the corrected article and a safe system prompt for your bot." },
-  { icon: "📈", title: "Chatbot analytics", text: "See what customers ask about, accuracy per topic, resolution and escalation rates, response times, 👍/👎 satisfaction and the questions your help docs don't answer yet." },
-  { icon: "📡", title: "Live tracking", text: "Chatbot answers, agent runs and webhook events are checked within seconds; n8n/Make, Google Sheets and CRMs are read every 15 minutes (or instantly with a webhook). Each connection shows when data last arrived and when the next check is due." },
-  { icon: "🔒", title: "Privacy built in", text: "Emails, phone numbers, card numbers and IBANs are masked before anything is stored or checked by AI. Your own rules (\"never say…\") are enforced on every answer." },
-  { icon: "🏆", title: "Proof of value for clients", text: "Show clients their own numbers: wrong replies blocked before reaching a customer, risky actions stopped, silent failures caught and how fast they were fixed, compared with last month. Emailed to your client automatically every week or month, with your agency's name on it." },
-  { icon: "🛡️", title: "Safety & security checks", text: "Catch prompt-injection and jailbreak attempts, leaked system prompts, exposed card numbers, rude replies and answers in the wrong language." },
-  { icon: "🛡️", title: "AI trust report", text: "See, topic by topic, where your AI can decide on its own and where a person should still check, backed by proven accuracy. Plus a pre-send check that blocks a made-up answer before a customer sees it." },
-  { icon: "✋", title: "Human approval for agents", text: "Agents prepare refunds, emails and payments; you approve the ones that matter with one click. Rejected actions stay blocked on retry, decisions become rules, every decision is logged." },
-  { icon: "💓", title: "Heartbeats & result checks", text: "Know when a scheduled job never ran, and when an agent says \"done\" but the CRM record isn't there. Plus alerts when quality drops after a model or prompt change." },
-  { icon: "🗂️", title: "CRM monitoring", text: "HubSpot, Salesforce, Pipedrive, Zoho, GoHighLevel and more, read-only. Know when leads stop arriving, come in without an email or owner, get duplicated, change in bulk or never get a follow-up." },
-  { icon: "📗", title: "Google Sheets watch", text: "Get an alert when a sheet your automations fill stops updating, shows #REF! or #N/A errors, or a key column comes in empty." },
-  { icon: "🟢", title: "Uptime & speed", text: "Monitor your chatbot, website or API every minute. Get an alert when it goes down or slows down, and when it's back." },
-  { icon: "👥", title: "Team & client access", text: "Invite teammates or clients as viewers or editors. Perfect for agencies sharing results without sharing passwords." },
-  { icon: "🧠", title: "Learns your business", text: "Mark any verdict right or wrong. A neural network trained on your own feedback re-ranks risk so the answers that matter rise to the top." },
+const FEATURE_GROUPS: { name: string; items: { title: string; text: string }[] }[] = [
+  { name: "Chatbots and voice bots", items: [
+    { title: "Chatbot audits", text: "Upload transcripts from Intercom, Tidio, Crisp, Zendesk or any bot. Every answer is graded against your help docs: correct, made up, not in docs, should have escalated, off-policy." },
+    { title: "Nightly bot tests", text: "AI writes test questions from your help docs and past mistakes, or add your own. ProofMyAI asks your bot every night and alerts you the moment an answer gets worse." },
+    { title: "Fix with AI, not just a score", text: "Problems are grouped by the help article that caused them. One click writes the corrected article and a safe system prompt for your bot." },
+    { title: "Chatbot analytics", text: "See what customers ask about, accuracy per topic, resolution and escalation rates, response times, 👍/👎 satisfaction and the questions your help docs don't answer yet." },
+    { title: "Safety & security checks", text: "Catch prompt-injection and jailbreak attempts, leaked system prompts, exposed card numbers, rude replies and answers in the wrong language." },
+    { title: "Accuracy you can check", text: "Every verdict quotes the exact sentence it is based on. Our test cases and results are public on the benchmark page, so you can check the numbers yourself." },
+  ] },
+  { name: "AI agents", items: [
+    { title: "AI agent monitoring", text: "Send each agent run with one HTTP call. Catch loops, tool errors, runaway costs, empty outputs and answers the tools never supported." },
+    { title: "Human approval for agents", text: "Agents prepare refunds, emails and payments; you approve the ones that matter with one click. Rejected actions stay blocked on retry, decisions become rules, every decision is logged." },
+    { title: "AI trust report", text: "See, topic by topic, where your AI can decide on its own and where a person should still check, backed by proven accuracy. Plus a pre-send check that blocks a made-up answer before a customer sees it." },
+    { title: "Step-by-step traces", text: "Follow one request from chatbot reply to agent, workflow, approval and result check on one timeline, with the first step that broke marked. Simulate a failure in one click to test your alerts." },
+    { title: "Learns your business", text: "Mark any verdict right or wrong. A neural network trained on your own feedback re-ranks risk so the answers that matter rise to the top." },
+  ] },
+  { name: "Automations and data", items: [
+    { title: "n8n & Make monitoring", text: "Connect n8n or Make in two minutes. Get alerted on failures, silent failures (success with zero output), stuck runs, workflows switched off or stopped, error spikes, sudden drops in output, and an expired API key." },
+    { title: "Heartbeats & result checks", text: "Know when a scheduled job never ran, and when an agent says \"done\" but the CRM record isn't there. Plus alerts when quality drops after a model or prompt change." },
+    { title: "CRM monitoring", text: "HubSpot, Salesforce, Pipedrive, Zoho, GoHighLevel and more, read-only. Know when leads stop arriving, come in without an email or owner, get duplicated, change in bulk or never get a follow-up." },
+    { title: "Google Sheets watch", text: "Get an alert when a sheet your automations fill stops updating, shows #REF! or #N/A errors, or a key column comes in empty." },
+    { title: "Uptime & speed", text: "Monitor your chatbot, website or API every minute. Get an alert when it goes down or slows down, and when it's back." },
+    { title: "Watch for anything, in your own words", text: "Type what you care about, like \"tell me if the Order sync workflow runs fewer than 10 times a day\" or \"alert me for any refund over £200\". ProofMyAI shows how it understood you, how often it would have alerted last week, then watches and notifies you." },
+  ] },
+  { name: "Reports and control", items: [
+    { title: "Live tracking", text: "Chatbot answers, agent runs and webhook events are checked within seconds; n8n/Make, Google Sheets and CRMs are read every 15 minutes (or instantly with a webhook). Each connection shows when data last arrived and when the next check is due." },
+    { title: "Proof of value for clients", text: "Show clients their own numbers: wrong replies blocked before reaching a customer, risky actions stopped, silent failures caught and how fast they were fixed, compared with last month. Emailed to your client automatically every week or month, with your agency's name on it." },
+    { title: "Privacy built in", text: "Emails, phone numbers, card numbers and IBANs are masked before anything is stored or checked by AI. Your own rules (\"never say…\") are enforced on every answer." },
+    { title: "Team & client access", text: "Invite teammates or clients as viewers or editors. Perfect for agencies sharing results without sharing passwords." },
+  ] },
 ];
 
 const TOUR: TourTab[] = [
@@ -53,15 +61,15 @@ const TOUR: TourTab[] = [
 ];
 
 const WHY = [
-  { icon: "⚖️", title: "Independent auditor", text: "Works with every bot platform, so you are not trusting the vendor to mark its own homework." },
-  { icon: "✨", title: "Fixes, not just scores", text: "You get the corrected help article and a safer bot prompt, ready to paste." },
-  { icon: "🧩", title: "One place for all your AI", text: "Chatbots, AI agents and n8n/Make workflows checked side by side." },
-  { icon: "⏱️", title: "No code, minutes to start", text: "Upload a chat export or connect Intercom, WhatsApp or n8n in 2 to 5 minutes." },
-  { icon: "🔒", title: "Privacy first", text: "Emails, phone and card numbers are masked before storage. Results-only mode, auto-delete and self-hosting available." },
-  { icon: "🔔", title: "Alerts where you work", text: "Slack, Teams, Discord, Telegram, Google Chat, WhatsApp, email or any webhook." },
-  { icon: "🧠", title: "Learns your business", text: "Mark a verdict right or wrong and the risk ranking adapts to what matters to you." },
-  { icon: "📄", title: "Agency ready", text: "Branded client reports, read-only share links and viewer access for clients." },
-  { icon: "🤝", title: "A real person behind it", text: "Talk directly to the developer on WhatsApp. New improvements ship every week." },
+  { title: "Independent auditor", text: "Works with every bot platform, so you are not trusting the vendor to mark its own homework." },
+  { title: "Fixes, not just scores", text: "You get the corrected help article and a safer bot prompt, ready to paste." },
+  { title: "One place for all your AI", text: "Chatbots, AI agents and n8n/Make workflows checked side by side." },
+  { title: "No code, minutes to start", text: "Upload a chat export or connect Intercom, WhatsApp or n8n in 2 to 5 minutes." },
+  { title: "Privacy first", text: "Emails, phone and card numbers are masked before storage. Results-only mode, auto-delete and self-hosting available." },
+  { title: "Alerts where you work", text: "Slack, Teams, Discord, Telegram, Google Chat, WhatsApp, email or any webhook." },
+  { title: "Learns your business", text: "Mark a verdict right or wrong and the risk ranking adapts to what matters to you." },
+  { title: "Agency ready", text: "Branded client reports, read-only share links and viewer access for clients." },
+  { title: "A real person behind it", text: "Talk directly to the developer on WhatsApp. New improvements ship every week." },
 ];
 
 const AGENT_PROMPT = `Add ProofMyAI monitoring to this app (docs: ${SITE_URL}/docs).
@@ -77,30 +85,13 @@ const CURL_SNIPPET = `curl -X POST ${SITE_URL}/api/v1/chat-events \\
        "question": "How much is shipping to Germany?",
        "answer": "Shipping to Germany is free on all orders."}'`;
 
-function StatsStrip() {
-  const left = foundingSpotsLeft();
-  const items = [
-    <>Every answer checked against <b>your own docs</b></>,
-    <><b>15+ integrations</b>, no code needed</>,
-    <>Set up in <b>2 minutes</b></>,
-    <><b>Free</b> for 50 conversations a month</>,
-    ...(left > 0 ? [<>🔥 <b>{left} of {FOUNDING_OFFER.spots}</b> founding spots left</>] : []),
-  ];
-  const row = (copy: number) => (
-    <div className="stats-track" key={copy} aria-hidden={copy === 1}>
-      {items.map((it, i) => <span key={i} className="stat-item">{it}<span className="stat-dot" aria-hidden>•</span></span>)}
-    </div>
-  );
-  return <div className="stats-strip">{row(0)}{row(1)}</div>;
-}
-
 function GetStarted() {
   return (
     <section className="lp-section reveal" id="get-started" aria-labelledby="start-title">
       <h2 id="start-title">Get started in minutes</h2>
       <p className="lp-lead">Pick the way that suits you. Your first results arrive the moment data does.</p>
       <StartTabs tabs={[
-        { id: "nocode", label: "🧩 No code", body: (
+        { id: "nocode", label: "No code", body: (
           <ol className="start-steps">
             <li><b>Create a free account</b>, no install needed.</li>
             <li><b>Connect your AI</b>: upload a chat export, paste an Intercom token, add the WhatsApp webhook or connect n8n/Make.</li>
@@ -108,14 +99,14 @@ function GetStarted() {
             <li><b>Get your audit</b> and fix list in minutes, then turn on alerts.</li>
           </ol>
         ) },
-        { id: "api", label: "💻 Developer API", body: (
+        { id: "api", label: "Developer API", body: (
           <>
             <p className="sub">Send each conversation with one HTTP call. Agents and workflows work the same way.</p>
             <CopyBox label="cURL example" text={CURL_SNIPPET} />
             <p className="faint" style={{ marginTop: 8 }}>Full reference: <Link href="/docs#chat-events">chat events</Link> · <Link href="/docs#agent-runs">agent runs</Link> · <Link href="/docs#workflow-runs">workflow runs</Link></p>
           </>
         ) },
-        { id: "agent", label: "✨ Set up with AI", body: (
+        { id: "agent", label: "Set up with AI", body: (
           <>
             <p className="sub">Using Cursor, Claude Code or Copilot? Paste this prompt into your coding agent and it adds ProofMyAI for you.</p>
             <CopyBox label="coding agent prompt" text={AGENT_PROMPT} />
@@ -123,7 +114,7 @@ function GetStarted() {
         ) },
       ]} />
       <div className="row" style={{ justifyContent: "center", marginTop: 22 }}>
-        <Link href="/signup" className="btn btn-lg">Create free account →</Link>
+        <Link href="/signup" className="btn btn-lg">Create free account</Link>
         <Link href="/docs" className="btn btn-ghost btn-lg">Read the docs</Link>
       </div>
     </section>
@@ -137,8 +128,7 @@ function WhyProofMyAI() {
       <p className="lp-lead">Built for teams that rely on AI to talk to customers but don&apos;t have time to read every chat.</p>
       <div className="why-grid">
         {WHY.map((w) => (
-          <div className="why-item spot" key={w.title}>
-            <span className="why-icon" aria-hidden>{w.icon}</span>
+          <div className="why-item" key={w.title}>
             <div><h3>{w.title}</h3><p>{w.text}</p></div>
           </div>
         ))}
@@ -159,7 +149,7 @@ const PLANS: { id: PlanId; name: string; price: number; featured: boolean; items
  * 14-day trial checkout for the chosen billing period; Compliance is sold by talking to us.
  */
 function PlanButton({ p, yearly }: { p: (typeof PLANS)[number]; yearly: boolean }) {
-  const cls = `btn ${p.featured ? "btn-shimmer" : "btn-ghost"}`;
+  const cls = `btn ${p.featured ? "" : "btn-ghost"}`;
   if (p.id === "compliance") return <Link href="/contact" className={cls} style={{ width: "100%" }}>Talk to us</Link>;
   if (p.id === "starter") {
     return (
@@ -220,16 +210,15 @@ function FoundingOffer() {
   return (
     <section className="lp-section" id="founding">
       <div className="card founding">
-        <div className="founding-icon" aria-hidden>🚀</div>
         <h2>Become a founding customer</h2>
         <p className="lp-lead" style={{ marginTop: 8 }}>
           ProofMyAI is new, so our first {FOUNDING_OFFER.spots} businesses running AI chatbots, agents or n8n/Make automations get
           <strong> {FOUNDING_OFFER.reward}</strong> and direct WhatsApp access to the developer. No automatic charge. We ask for {FOUNDING_OFFER.ask}.
         </p>
         <div className="row" style={{ justifyContent: "center", marginTop: 16, flexWrap: "wrap" }}>
-          <Link href="/signup?founding=1" className="btn">🎉 Claim a founding spot</Link>
+          <Link href="/signup?founding=1" className="btn">Claim a founding spot</Link>
         </div>
-        <p className="faint" style={{ marginTop: 10 }}>{left} of {FOUNDING_OFFER.spots} spots left · activates instantly</p>
+        <p className="faint" style={{ marginTop: 10 }}>Activates instantly, no card needed</p>
       </div>
     </section>
   );
@@ -242,7 +231,7 @@ function SocialProof() {
   return (
     <>
       <section className="lp-section" id="customers" aria-labelledby="customers-title">
-        <h2 id="customers-title">💬 What customers say</h2>
+        <h2 id="customers-title">What customers say</h2>
         <p className="lp-lead">
           Real feedback from ProofMyAI users, shown with their permission.
           {rating ? <> Average rating <strong>{rating.avg.toFixed(1)} / 5</strong> from {rating.count} customers.</> : null}
@@ -252,7 +241,7 @@ function SocialProof() {
             <figure key={t.id} className="card testimonial">
               <div className="stars" aria-label={`${t.rating} out of 5`}>{"★".repeat(t.rating)}{"☆".repeat(5 - t.rating)}</div>
               <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-              {t.result ? <div className="result">✓ {t.result}</div> : null}
+              {t.result ? <div className="result">{t.result}</div> : null}
               <figcaption>
                 <strong>{t.name}</strong>
                 <div className="faint">
@@ -275,22 +264,20 @@ export default function Landing() {
       <SiteHeader />
 
       <main>
-      <StatsStrip />
       <section className="lp-hero lp-hero-split">
-        <div className="hero-spotlight" aria-hidden />
         <div className="lp-hero-copy">
-          <Link href="/changelog" className="shiny-pill"><span className="shiny-pill-new">New</span><span className="shiny-text">CRM monitoring, one-click approvals &amp; Grok support</span> →</Link>
-          <h1 style={{ marginTop: 18 }}>Your AI talks to customers 24/7.<br /><span className="gradient-text gradient-anim">Know when it</span> <WordRotate words={["gets things wrong.", "makes things up.", "breaks your policy.", "leaks card data.", "misses a hand-over."]} /></h1>
-          <p>ProofMyAI checks your chatbot&apos;s answers, your AI agents, your n8n/Make workflows, Google Sheets and CRM, then shows what broke with the evidence, how to fix it, and tells you when the problem has stopped, before your customers notice.</p>
+          <p className="hero-eyebrow"><span className="status-dot" aria-hidden />Watching chatbots, agents and automations</p>
+          <h1>Your AI talks to customers all day. Know when it gets something wrong</h1>
+          <p>ProofMyAI checks every answer your chatbot gives against your own help docs, and watches your AI agents, n8n and Make workflows, Google Sheets and CRM. When something breaks, you get the evidence, the fix and an alert, before a customer notices.</p>
           <div className="row lp-hero-ctas">
-            <ShortcutLink href="/signup" k="s" className="btn btn-lg btn-shimmer" event="hero_start">Get your free AI audit →</ShortcutLink>
-            <ShortcutLink href="#tour" k="d" className="btn btn-ghost btn-lg" event="hero_demo">▶ See it in action</ShortcutLink>
+            <ShortcutLink href="/signup" k="s" className="btn btn-lg" event="hero_start">Get your free AI audit</ShortcutLink>
+            <ShortcutLink href="#tour" k="d" className="btn btn-ghost btn-lg" event="hero_demo">See it in action</ShortcutLink>
           </div>
           <p className="hero-alt">Not ready to sign up? <Link href="/tools/n8n-workflow-checker">Scan an n8n workflow free</Link>, <Link href="/tools/ai-chatbot-checker">check one chatbot answer</Link> or <Link href="/free-audit">get a done-for-you audit</Link>.</p>
           <ul className="lp-trust">
-            <li>✓ Free for 50 conversations a month</li>
-            <li>✓ Cancel any time</li>
-            <li>✓ Set up in 5 minutes</li>
+            <li>Free for 50 conversations a month</li>
+            <li>No card needed</li>
+            <li>Set up in 5 minutes</li>
           </ul>
         </div>
         <HeroMockup />
@@ -305,11 +292,11 @@ export default function Landing() {
       <section className="lp-section lp-works" aria-label="Works with">
         <p className="lp-works-title">Works with the tools you already use</p>
         <IntegrationMarquee />
-        <p className="sub" style={{ textAlign: "center", marginTop: 10 }}>Works with any AI model: Grok, ChatGPT, Claude, Gemini, Llama, Mistral or DeepSeek. <Link href="/solutions/grok-chatbot-monitoring">Using Grok? →</Link></p>
+        <p className="sub" style={{ marginTop: 12 }}>Works with any AI model: Grok, ChatGPT, Claude, Gemini, Llama, Mistral or DeepSeek. <Link href="/solutions/grok-chatbot-monitoring">Using Grok?</Link></p>
       </section>
 
       <section className="lp-section reveal" id="flow" aria-labelledby="flow-title">
-        <h2 id="flow-title">Plug in once. Every answer gets checked.</h2>
+        <h2 id="flow-title">Plug in once and every answer gets checked</h2>
         <p className="lp-lead">Your chatbots, WhatsApp, help desk, automations and agents stream into ProofMyAI. You get alerts, a fix list and reports.</p>
         <BeamDiagram />
       </section>
@@ -326,7 +313,7 @@ export default function Landing() {
         <div className="video-wrap">
           <ScrollVideo src={DEMO_VIDEO.src} webm={DEMO_VIDEO.webm} poster={DEMO_VIDEO.poster} title={DEMO_VIDEO.title} />
           <p className="sub" style={{ textAlign: "center", marginTop: 14 }}>
-            <a href={`https://www.youtube.com/watch?v=${VIDEOS.marketing.id}`} target="_blank" rel="noopener">Watch on YouTube ↗</a> · Ready to set it up? <a href={`https://www.youtube.com/watch?v=${VIDEOS.tutorial.id}`} target="_blank" rel="noopener">Watch the 3-minute setup tutorial ↗</a>
+            <a href={`https://www.youtube.com/watch?v=${VIDEOS.marketing.id}`} target="_blank" rel="noopener">Watch on YouTube</a> · Ready to set it up? <a href={`https://www.youtube.com/watch?v=${VIDEOS.tutorial.id}`} target="_blank" rel="noopener">Watch the 3-minute setup tutorial</a>
           </p>
         </div>
       </section>
@@ -357,13 +344,16 @@ export default function Landing() {
 
       <section className="lp-section lp-band lp-band-alt reveal" id="features">
         <h2>Everything your AI does, checked in one place</h2>
-        <p className="lp-lead">Customers are losing trust in support bots, and most bot platforms have no built-in quality control. ProofMyAI is the independent auditor that works with all of them.</p>
-        <div className="grid grid-3">
-          {FEATURES.map((f) => (
-            <div className="card feature-card spot" key={f.title}>
-              <div className="feature-icon" aria-hidden>{f.icon}</div>
-              <h3>{f.title}</h3>
-              <p className="sub" style={{ margin: 0 }}>{f.text}</p>
+        <p className="lp-lead">Most bot platforms have no quality control of their own. ProofMyAI is the independent check that works with all of them.</p>
+        <div className="feature-groups">
+          {FEATURE_GROUPS.map((g) => (
+            <div className="feature-group" key={g.name}>
+              <h3 className="feature-group-name">{g.name}</h3>
+              <dl>
+                {g.items.map((f) => (
+                  <div className="feature-row" key={f.title}><dt>{f.title}</dt><dd>{f.text}</dd></div>
+                ))}
+              </dl>
             </div>
           ))}
         </div>
@@ -376,9 +366,9 @@ export default function Landing() {
           {([
             [1, "Connect", "Upload a chat export, paste your bot's URL, add an n8n/Make key, or add one HTTP call to your agent."],
             [2, "Check", "AI grades every answer and run against your own docs and limits. Results in minutes."],
-            [3, "Fix & relax", "Follow the fix list. Nightly tests and live monitoring alert you on Slack or email if anything breaks again."],
+            [3, "Fix", "Follow the fix list. Nightly tests and live monitoring alert you on Slack or email if anything breaks again."],
           ] as const).map(([n, t, d]) => (
-            <div className="card step-card spot" key={n}>
+            <div className="card step-card" key={n}>
               <StepArt step={n} />
               <div className="row" style={{ gap: 10, marginTop: 16 }}><span className="step-num">{n}</span><h3 style={{ margin: 0 }}>{t}</h3></div>
               <p className="sub" style={{ margin: "8px 0 0" }}>{d}</p>
@@ -394,7 +384,7 @@ export default function Landing() {
       <SocialProof />
 
       <section className="lp-section lp-band reveal" id="pricing">
-        <h2>Simple pricing</h2>
+        <h2>Pricing</h2>
         <p className="lp-lead"><strong>Free forever for 50 conversations a month</strong>. Every paid plan includes a 14-day free trial and a 14-day money-back guarantee.</p>
         {yearlyAvailable() ? (
           <div className="period-toggle lp-period" role="radiogroup" aria-label="Billing period">
@@ -409,7 +399,7 @@ export default function Landing() {
             <div className={`card plan ${p.featured ? "featured" : ""}`} key={p.name}>
               <div className="row between">
                 <h3>{p.name}</h3>
-                {p.featured ? <span className="badge badge-brand">Most popular</span> : p.name === "Compliance" ? <span className="badge badge-info">Regulated</span> : null}
+                {p.featured ? <span className="plan-tag">Most popular</span> : p.name === "Compliance" ? <span className="plan-tag">For regulated teams</span> : null}
               </div>
               <div className="price">${p.price}<small>/month</small></div>
               {yearlyAvailable() && priceId(p.id, "year") ? (
@@ -444,11 +434,10 @@ export default function Landing() {
 
       <section className="lp-section">
         <div className="cta-banner">
-          <Meteors />
           <h2>Is your AI telling customers the truth?</h2>
           <p>Find out in 5 minutes with a free AI audit.</p>
           <div className="row" style={{ justifyContent: "center" }}>
-            <Link href="/signup" className="btn btn-lg btn-white btn-glow">Get your free AI audit →</Link>
+            <Link href="/signup" className="btn btn-lg btn-white">Get your free AI audit</Link>
             <a href="#pricing" className="btn btn-lg btn-outline-white">See pricing</a>
           </div>
         </div>
