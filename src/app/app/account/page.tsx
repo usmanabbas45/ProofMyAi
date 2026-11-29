@@ -63,7 +63,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </form>
 
         <div className="card" id="twofactor">
-          <h2>🛡️ Two-factor authentication {tfaOn ? <span className="badge badge-ok">On</span> : <span className="badge badge-warn">Off</span>}</h2>
+          <h2>Two-factor authentication {tfaOn ? <span className="badge badge-ok">On</span> : <span className="badge badge-warn">Off</span>}</h2>
           {tfaOn ? (
             <>
               <p className="sub">On since {tfaSince?.slice(0, 10)}. When you log in, you also enter a code from your authenticator app. Recovery codes left: <strong>{recoveryCodesLeft(user.id)}</strong> of 10.</p>
@@ -96,7 +96,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </div>
 
         <div className="card">
-          <h2>💻 Devices that signed in</h2>
+          <h2>Devices that signed in</h2>
           {devices.length ? (
             <div className="table-wrap"><table>
               <thead><tr><th>Device</th><th>First sign-in</th><th>Last active</th></tr></thead>
@@ -109,7 +109,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <div className="card">
           <h2>Data processing agreement</h2>
           {dpa?.at ? (
-            <p className="sub" style={{ margin: 0 }}>✅ Accepted for <strong>{dpa.company}</strong> on {dpa.at.slice(0, 10)}. <Link href="/dpa">View DPA</Link> · <Link href="/security">Trust Center</Link></p>
+            <p className="sub" style={{ margin: 0 }}>Accepted for <strong>{dpa.company}</strong> on {dpa.at.slice(0, 10)}. <Link href="/dpa">View DPA</Link> · <Link href="/security">Trust Center</Link></p>
           ) : (
             <p className="sub" style={{ margin: 0 }}>Processing your customers&apos; conversations under GDPR / UK GDPR? <Link href="/dpa#accept">Accept our DPA online</Link> in one click. Privacy controls for each project are in Settings → Data &amp; privacy.</p>
           )}

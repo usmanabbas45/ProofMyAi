@@ -60,7 +60,7 @@ export default async function ValuePage({ params, searchParams }: { params: Prom
         <div className="card">
           <div className="card-head">
             <div>
-              <h3>📬 Send this report to your client automatically</h3>
+              <h3>Send this report to your client automatically</h3>
               <span className="sub">No need to check anything or remember to send it. ProofMyAI emails the report to your client, with {brand === "ProofMyAI" ? "your brand (set it in Settings)" : brand} on it. Replies come to you.</span>
             </div>
             <span className={auto.freq ? "badge badge-ok" : "badge"}>{auto.freq === "weekly" ? "Every Monday" : auto.freq === "monthly" ? "1st of every month" : "Off"}</span>

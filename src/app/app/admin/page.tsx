@@ -42,15 +42,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <p className="sub">Everything about your customers in one place. Revenue here is calculated from active plans; Paddle is the source of truth for payouts.</p>
       <Flash ok={sp.ok} error={sp.error} />
       <p className="row" style={{ flexWrap: "wrap" }}>
-        <Link className="btn btn-ghost btn-sm" href="/app/admin/support">🎫 Support tickets ({ticketCounts().open} open)</Link>
-        <Link className="btn btn-ghost btn-sm" href="/app/admin/testimonials">⭐ Feedback &amp; testimonials ({testimonialCounts().pending} new)</Link>
-        <Link className="btn btn-ghost btn-sm" href="/app/admin/leads">📥 Leads ({leadCounts().new} new)</Link>
-        <Link className="btn btn-sm" href="/app/admin/analytics">📊 Advanced analytics</Link>
-        <Link className="btn btn-ghost btn-sm" href="/app/admin/blocklist">🚫 Blocklist</Link>
-        <Link className="btn btn-ghost btn-sm" href="/app/admin/costs">💰 AI costs</Link>
-        <Link className="btn btn-ghost btn-sm" href="/status">🟢 Status page</Link>
-        <form action={indexNowAction}><button className="btn btn-ghost btn-sm" title="Ask Bing (and ChatGPT search, Copilot) to re-crawl every public page now">📣 Notify search engines</button></form>
-        <form action={runBenchmarkAction}><SubmitButton className="btn btn-ghost btn-sm" pendingText="Running (about 1 minute)…">🧪 Run accuracy benchmark</SubmitButton></form>
+        <Link className="btn btn-ghost btn-sm" href="/app/admin/support">Support tickets ({ticketCounts().open} open)</Link>
+        <Link className="btn btn-ghost btn-sm" href="/app/admin/testimonials">Feedback &amp; testimonials ({testimonialCounts().pending} new)</Link>
+        <Link className="btn btn-ghost btn-sm" href="/app/admin/leads">Leads ({leadCounts().new} new)</Link>
+        <Link className="btn btn-sm" href="/app/admin/analytics">Advanced analytics</Link>
+        <Link className="btn btn-ghost btn-sm" href="/app/admin/blocklist">Blocklist</Link>
+        <Link className="btn btn-ghost btn-sm" href="/app/admin/costs">AI costs</Link>
+        <Link className="btn btn-ghost btn-sm" href="/status">Status page</Link>
+        <form action={indexNowAction}><button className="btn btn-ghost btn-sm" title="Ask Bing (and ChatGPT search, Copilot) to re-crawl every public page now">Notify search engines</button></form>
+        <form action={runBenchmarkAction}><SubmitButton className="btn btn-ghost btn-sm" pendingText="Running (about 1 minute)…">Run accuracy benchmark</SubmitButton></form>
       </p>
 
       <div className="grid grid-4 grid-5">
@@ -62,9 +62,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           const losses = customerCosts().filter((x) => x.flag === "loss").length;
           return (
             <Link href="/app/admin/costs" className="card stat" style={{ color: "inherit", textDecoration: "none" }}>
-              <span className="stat-label">💰 AI cost this month</span>
+              <span className="stat-label">AI cost this month</span>
               <span className="stat-value" style={{ color: losses ? "var(--bad)" : undefined }}>${c.cost.toFixed(2)}</span>
-              <span className="stat-foot">{losses ? `🚨 ${losses} unprofitable customer${losses === 1 ? "" : "s"}` : `${c.calls.toLocaleString()} AI checks · details →`}</span>
+              <span className="stat-foot">{losses ? `${losses} unprofitable customer${losses === 1 ? "" : "s"}` : `${c.calls.toLocaleString()} AI checks · details →`}</span>
             </Link>
           );
         })()}
@@ -193,9 +193,9 @@ function SystemHealth() {
   return (
     <div className="card" id="system" style={{ marginTop: 16 }}>
       <div className="row between" style={{ flexWrap: "wrap", gap: 10 }}>
-        <h2 style={{ margin: 0 }}>🩺 System health</h2>
+        <h2 style={{ margin: 0 }}>System health</h2>
         <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-          <form action={backupNowAction}><SubmitButton className="btn btn-ghost btn-sm" pendingText="Backing up…">🗄️ Back up &amp; email now</SubmitButton></form>
+          <form action={backupNowAction}><SubmitButton className="btn btn-ghost btn-sm" pendingText="Backing up…">Back up &amp; email now</SubmitButton></form>
           <a className="btn btn-ghost btn-sm" href="/app/admin/backup">⬇ Download database now</a>
         </div>
       </div>

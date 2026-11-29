@@ -40,7 +40,7 @@ export default async function AdminTestimonialsPage({ searchParams }: { searchPa
         {list.map((t) => (
           <div key={t.id} className="card">
             <div className="row between" style={{ flexWrap: "wrap" }}>
-              <div><span style={{ color: "var(--warn)" }}>{"★".repeat(t.rating)}{"☆".repeat(5 - t.rating)}</span> <strong>{t.name}</strong>{t.role || t.company ? <span className="faint"> · {[t.role, t.company].filter(Boolean).join(", ")}</span> : null}</div>
+              <div><span style={{ color: "var(--warn)" }}>{"".repeat(t.rating)}{"".repeat(5 - t.rating)}</span> <strong>{t.name}</strong>{t.role || t.company ? <span className="faint"> · {[t.role, t.company].filter(Boolean).join(", ")}</span> : null}</div>
               <span className="faint">{t.source === "manual" ? "added by admin" : t.user_id ? <Link href={`/app/admin/users/${t.user_id}`}>customer #{t.user_id}</Link> : "former customer"} · {ago(t.created_at)}</span>
             </div>
             <p style={{ whiteSpace: "pre-wrap", margin: "10px 0" }}>&ldquo;{t.quote}&rdquo;</p>
@@ -68,7 +68,7 @@ export default async function AdminTestimonialsPage({ searchParams }: { searchPa
             <div className="field"><label htmlFor="a-company">Company</label><input id="a-company" name="company" maxLength={80} /></div>
             <div className="field"><label htmlFor="a-web">Website</label><input id="a-web" name="website" type="url" maxLength={200} placeholder="https://" /></div>
           </div>
-          <div className="field"><label htmlFor="a-rating">Rating</label><select id="a-rating" name="rating" defaultValue="5">{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} ★</option>)}</select></div>
+          <div className="field"><label htmlFor="a-rating">Rating</label><select id="a-rating" name="rating" defaultValue="5">{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n}</option>)}</select></div>
           <label className="check"><input type="checkbox" name="consent" value="1" required /> The customer agreed in writing that we may publish this with their name.</label>
           <div style={{ marginTop: 12 }}><SubmitButton pendingText="Saving…">Add and publish</SubmitButton></div>
         </form>

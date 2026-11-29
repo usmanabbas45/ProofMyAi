@@ -7,7 +7,7 @@ import { runSelfTestAction } from "../actions";
 
 export const metadata = { title: "Check health" };
 
-const ICON = { pass: "✅", fail: "❌", skip: "⏭️" } as const;
+const ICON = { pass: "", fail: "", skip: "" } as const;
 const UNPROVEN_DAYS = 90;
 
 export default async function ChecksPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; error?: string }> }) {
@@ -27,7 +27,7 @@ export default async function ChecksPage({ params, searchParams }: { params: Pro
       <div className="card">
         <div className="card-head">
           <div>
-            <h3>🧪 Self-test</h3>
+            <h3>Self-test</h3>
             <span className="sub">Feeds each check a known-bad case: a made-up chatbot answer, a looping agent that drops a production table, and a test message to every alert channel. Runs automatically every 30 days. Costs nothing and stores no customer data.</span>
           </div>
           {last ? <Badge tone={last.ok ? "ok" : "bad"}>{last.ok ? "Passed" : "Failed"} {timeAgo(last.at)}</Badge> : <Badge tone="warn">Never run</Badge>}
@@ -54,7 +54,7 @@ export default async function ChecksPage({ params, searchParams }: { params: Pro
       <div className="card">
         <div className="card-head">
           <div>
-            <h3>🔔 When each check last caught something</h3>
+            <h3>When each check last caught something</h3>
             <span className="sub">If a connected check hasn&apos;t fired in {UNPROVEN_DAYS} days, either everything is perfect or the check isn&apos;t seeing your data. The self-test tells you which.</span>
           </div>
           {unproven.length ? <Badge tone="warn">{unproven.length} unproven</Badge> : null}

@@ -17,7 +17,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   return (
     <AdminShell>
       <p className="sub"><Link href="/app/admin">← Admin dashboard</Link></p>
-      <h1>📥 Leads</h1>
+      <h1>Leads</h1>
       <p className="sub">Free-audit requests from <Link href="/free-audit">/free-audit</Link>. Reply within 2 business days with the audit, then mark them. Hit &ldquo;Reply&rdquo; to answer from your email.</p>
       <Flash ok={sp.ok} error={sp.error} />
       <div className="tabs">

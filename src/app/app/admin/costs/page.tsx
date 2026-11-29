@@ -9,7 +9,7 @@ export const metadata = { title: "Admin · AI costs" };
 export const dynamic = "force-dynamic";
 
 const usd = (n: number) => (n < 1 && n > 0 ? `$${n.toFixed(3)}` : `$${n.toFixed(2)}`);
-const KIND_LABEL = { audit: "💬 Chatbot audits (uploads)", live: "📡 Live tracking", test: "🧪 Nightly bot tests", agent: "🤖 AI agent reviews", fix: "✨ Fix with AI", tool: "🔍 Free website checker" } as const;
+const KIND_LABEL = { audit: "Chatbot audits (uploads)", live: "Live tracking", test: "Nightly bot tests", agent: "AI agent reviews", fix: "Fix with AI", tool: "Free website checker" } as const;
 
 export default async function AdminCostsPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
   await requireAdmin();
@@ -36,7 +36,7 @@ export default async function AdminCostsPage({ searchParams }: { searchParams: P
     <AdminShell>
       <p className="sub"><Link href="/app/admin">← Admin dashboard</Link></p>
       <div className="row between" style={{ flexWrap: "wrap" }}>
-        <h1 style={{ margin: 0 }}>💰 AI costs · {monthName}</h1>
+        <h1 style={{ margin: 0 }}>AI costs · {monthName}</h1>
         <div className="tabs" style={{ margin: 0 }}>
           <Link href="/app/admin/costs" className={`tab ${!prev ? "active" : ""}`}>This month</Link>
           <Link href="/app/admin/costs?month=prev" className={`tab ${prev ? "active" : ""}`}>Last month</Link>
@@ -44,7 +44,7 @@ export default async function AdminCostsPage({ searchParams }: { searchParams: P
       </div>
       <p className="sub">What the AI checks cost you, per customer, against what they pay. Current AI: <strong>{judgeLabel()}</strong>. Amounts are calculated from token usage at list prices; your exact bill is in the <a href="https://platform.claude.com/usage" target="_blank" rel="noopener">Claude Console → Usage</a>.</p>
 
-      {losses ? <div className="alert alert-bad">🚨 <strong>{losses} customer{losses === 1 ? "" : "s"}</strong> cost{losses === 1 ? "s" : ""} more in AI than they pay this month. See the red rows below.</div> : null}
+      {losses ? <div className="alert alert-bad"><strong>{losses} customer{losses === 1 ? "" : "s"}</strong> cost{losses === 1 ? "s" : ""} more in AI than they pay this month. See the red rows below.</div> : null}
 
       <div className="grid grid-4">
         <div className="card stat"><span className="stat-label">AI cost {prev ? "last month" : "so far"}</span><span className="stat-value">{usd(s.cost)}</span><span className="stat-foot">{s.calls.toLocaleString()} AI checks</span></div>
@@ -55,7 +55,7 @@ export default async function AdminCostsPage({ searchParams }: { searchParams: P
 
       {s.daily.length ? (
         <div className="card">
-          <h2>📈 Daily AI cost</h2>
+          <h2>Daily AI cost</h2>
           <div className="cost-bars" role="img" aria-label="Daily AI cost">
             {s.daily.map((d) => (
               <div key={d.day} className="cost-bar" title={`${d.day}: ${usd(d.cost)}`}>
@@ -68,7 +68,7 @@ export default async function AdminCostsPage({ searchParams }: { searchParams: P
       ) : null}
 
       <div className="card">
-        <h2>👥 Cost per customer</h2>
+        <h2>Cost per customer</h2>
         {customers.length === 0 ? (
           <p className="sub">No AI checks yet {prev ? "last month" : "this month"}. Costs appear here as soon as customers run audits, live tracking, tests or agent reviews.</p>
         ) : (
@@ -84,8 +84,8 @@ export default async function AdminCostsPage({ searchParams }: { searchParams: P
                     <td><strong>{usd(c.cost)}</strong>{c.unpriced ? <span className="faint"> (+{c.unpriced} unpriced)</span> : null}</td>
                     <td>{c.calls.toLocaleString()}</td>
                     <td>
-                      {c.flag === "loss" ? <span className="badge badge-bad">🚨 Loss: {Math.round((c.share ?? 0) * 100)}%</span>
-                        : c.flag === "watch" ? <span className="badge badge-warn">⚠️ {c.share === null ? "Free user, high use" : `${Math.round(c.share * 100)}%`}</span>
+                      {c.flag === "loss" ? <span className="badge badge-bad">Loss: {Math.round((c.share ?? 0) * 100)}%</span>
+                        : c.flag === "watch" ? <span className="badge badge-warn">{c.share === null ? "Free user, high use" : `${Math.round(c.share * 100)}%`}</span>
                         : <span className="badge badge-ok">✓ {c.share === null ? "Low" : `${Math.round(c.share * 100)}%`}</span>}
                     </td>
                   </tr>
@@ -94,12 +94,12 @@ export default async function AdminCostsPage({ searchParams }: { searchParams: P
             </table>
           </div>
         )}
-        <p className="faint" style={{ marginTop: 10 }}>🚨 Loss = AI costs more than they pay. ⚠️ = AI is over 50% of what they pay, or a free/trial/founding user above $5. Trials, founding customers and free plans bring $0 revenue, so their cost is your marketing spend.</p>
+        <p className="faint" style={{ marginTop: 10 }}>Loss = AI costs more than they pay. = AI is over 50% of what they pay, or a free/trial/founding user above $5. Trials, founding customers and free plans bring $0 revenue, so their cost is your marketing spend.</p>
       </div>
 
       <div className="grid grid-2">
         <div className="card">
-          <h2>🧩 By feature</h2>
+          <h2>By feature</h2>
           <table>
             <tbody>
               {(Object.keys(KIND_LABEL) as (keyof typeof KIND_LABEL)[]).map((k) => (
@@ -109,7 +109,7 @@ export default async function AdminCostsPage({ searchParams }: { searchParams: P
           </table>
         </div>
         <div className="card">
-          <h2>🧠 By AI model</h2>
+          <h2>By AI model</h2>
           {s.byModel.length ? (
             <table><tbody>{s.byModel.map((m) => <tr key={m.model}><td className="mono">{m.model}</td><td style={{ textAlign: "right" }}>{usd(m.cost)}</td><td className="faint" style={{ textAlign: "right" }}>{m.calls.toLocaleString()} checks</td></tr>)}</tbody></table>
           ) : <p className="sub">No AI checks yet.</p>}
@@ -117,10 +117,10 @@ export default async function AdminCostsPage({ searchParams }: { searchParams: P
       </div>
 
       <div className="card">
-        <h2>💡 How to lower AI cost</h2>
+        <h2>How to lower AI cost</h2>
         <ul>
           {onOpus ? <li><strong>Switch to Claude Sonnet 5.5</strong> (about half the cost): Railway → Variables → set <code>JUDGE_MODEL</code> = <code>claude-sonnet-5-5</code> → Deploy.</li> : null}
-          <li><strong>Heavy free users:</strong> check the ⚠️ rows. Suspend abusive accounts or move them to a paid plan from their user page.</li>
+          <li><strong>Heavy free users:</strong> check the rows. Suspend abusive accounts or move them to a paid plan from their user page.</li>
           <li><strong>Plan limits:</strong> if a plan is often unprofitable, lower its monthly conversation limit or raise its price.</li>
           <li><strong>Safety net:</strong> set a monthly spend limit in the Claude Console (Settings → Limits).</li>
         </ul>

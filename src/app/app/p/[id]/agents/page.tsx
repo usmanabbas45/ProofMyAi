@@ -62,7 +62,7 @@ export default async function AgentsPage({ params, searchParams }: { params: Pro
       <div className="card">
         <div className="card-head"><h3>Recent runs</h3></div>
         {runs.length === 0 ? (
-          <Empty icon="🤖" title="No agent runs yet">Add one HTTP call at the end of your agent (code below). Runs appear here instantly.</Empty>
+          <Empty icon="" title="No agent runs yet">Add one HTTP call at the end of your agent (code below). Runs appear here instantly.</Empty>
         ) : runs.map((r) => {
           const issues = JSON.parse(r.issues_json) as Issue[];
           const steps = JSON.parse(r.steps_json) as AgentStep[];
@@ -84,7 +84,7 @@ export default async function AgentsPage({ params, searchParams }: { params: Pro
                 <div className="stack" style={{ marginBottom: 12 }}>
                   {issues.map((i, n) => <div key={n} className="row" style={{ flexWrap: "nowrap", alignItems: "flex-start" }}><SeverityBadge severity={i.code === "AI_REVIEW_PASSED" ? "none" : i.severity} /><span>{i.message}</span></div>)}
                 </div>
-              ) : <p className="sub">✅ No issues found.</p>}
+              ) : <p className="sub">No issues found.</p>}
               {steps.length ? (
                 <div className="table-wrap">
                   <table>

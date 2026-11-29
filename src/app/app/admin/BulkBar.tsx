@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
 
 const ACTIONS = [
-  ["suspend", "🚫 Suspend (block login + API)"],
-  ["unsuspend", "✅ Re-activate"],
-  ["signout", "🔒 Sign out everywhere"],
-  ["delete", "🗑️ Delete account + all data"],
-  ["block_delete", "⛔ Block email + delete account"],
+  ["suspend", "Suspend (block login + API)"],
+  ["unsuspend", "Re-activate"],
+  ["signout", "Sign out everywhere"],
+  ["delete", "Delete account + all data"],
+  ["block_delete", "Block email + delete account"],
 ] as const;
 
 function Apply({ count, action }: { count: number; action: string }) {

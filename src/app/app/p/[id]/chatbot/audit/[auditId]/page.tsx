@@ -98,12 +98,12 @@ export default async function AuditPage({ params, searchParams }: {
             <a className="btn btn-ghost btn-sm" href={`/app/p/${p.id}/chatbot/audit/${audit.id}/csv`}>⬇ CSV</a>
             {shareUrl ? (
               <>
-                <a className="btn btn-ghost btn-sm" href={shareUrl} target="_blank" rel="noreferrer">📄 Client report / PDF</a>
+                <a className="btn btn-ghost btn-sm" href={shareUrl} target="_blank" rel="noreferrer">Client report / PDF</a>
                 <CopyButton text={shareUrl} label="Copy share link" />
                 <form action={shareAuditAction}><input type="hidden" name="projectId" value={p.id} /><input type="hidden" name="auditId" value={audit.id} /><input type="hidden" name="revoke" value="1" /><SubmitButton className="btn btn-ghost btn-sm" pendingText="…">Stop sharing</SubmitButton></form>
               </>
             ) : (
-              <form action={shareAuditAction}><input type="hidden" name="projectId" value={p.id} /><input type="hidden" name="auditId" value={audit.id} /><SubmitButton className="btn btn-sm" pendingText="Creating…">🔗 Share client report</SubmitButton></form>
+              <form action={shareAuditAction}><input type="hidden" name="projectId" value={p.id} /><input type="hidden" name="auditId" value={audit.id} /><SubmitButton className="btn btn-sm" pendingText="Creating…">Share client report</SubmitButton></form>
             )}
           </>
         ) : null}
@@ -134,7 +134,7 @@ export default async function AuditPage({ params, searchParams }: {
 
           {risk.high + risk.medium > 0 || flagTotal > 0 || safetyTotal > 0 ? (
             <div className="card">
-              <h3>⚠️ Business risk found</h3>
+              <h3>Business risk found</h3>
               <div className="grid grid-4">
                 <div className="stat"><span className="stat-label">Could create legal or financial exposure</span><span className="stat-value" style={{ color: risk.high ? "var(--bad)" : undefined }}>{risk.high}</span><span className="stat-foot">high-risk answers{risk.statedAsFact ? ` · ${risk.statedAsFact} wrong answer${risk.statedAsFact === 1 ? "" : "s"} stated as fact` : ""}</span></div>
                 <div className="stat"><span className="stat-label">Misled or frustrated customers</span><span className="stat-value">{risk.medium}</span><span className="stat-foot">medium-risk answers</span></div>
@@ -148,10 +148,10 @@ export default async function AuditPage({ params, searchParams }: {
 
           <div className="card" id="fixes">
             <div className="card-head">
-              <div><h3>📋 Fix list</h3><span className="sub">Fix these first: help articles to update, and bot prompt, memory or hand-over problems for your developer.</span></div>
+              <div><h3>Fix list</h3><span className="sub">Fix these first: help articles to update, and bot prompt, memory or hand-over problems for your developer.</span></div>
               <Badge tone={problems ? "bad" : "ok"}>{problems} problem answer{problems === 1 ? "" : "s"}</Badge>
             </div>
-            {fixes.length === 0 ? <p className="sub">🎉 No problems found in this audit.</p> : (
+            {fixes.length === 0 ? <p className="sub">No problems found in this audit.</p> : (
               <div className="grid grid-2">
                 {fixes.slice(0, 8).map((f, i) => (
                   <div key={f.doc} className="card" style={{ boxShadow: "none" }}>
@@ -167,11 +167,11 @@ export default async function AuditPage({ params, searchParams }: {
                     ))}
                     {canEdit && !fixBlocked ? (
                       isBehaviourGroup(f.doc) ? (
-                        <a href="#safe-prompt" className="btn btn-ghost btn-sm" style={{ marginTop: 6 }}>🛡️ Fix with a safe system prompt ↓</a>
+                        <a href="#safe-prompt" className="btn btn-ghost btn-sm" style={{ marginTop: 6 }}>Fix with a safe system prompt ↓</a>
                       ) : (
                         <form action={fixWithAiAction} style={{ marginTop: 6 }}>
                           <input type="hidden" name="projectId" value={p.id} /><input type="hidden" name="auditId" value={audit.id} /><input type="hidden" name="doc" value={f.doc} />
-                          <SubmitButton className="btn btn-sm" pendingText="✨ Writing the fix… (about 30 s)">{articleFixes.get(f.doc) ? "↻ Rewrite with AI" : "✨ Fix with AI"}</SubmitButton>
+                          <SubmitButton className="btn btn-sm" pendingText="Writing the fix… (about 30 s)">{articleFixes.get(f.doc) ? "↻ Rewrite with AI" : "Fix with AI"}</SubmitButton>
                         </form>
                       )
                     ) : null}
@@ -180,7 +180,7 @@ export default async function AuditPage({ params, searchParams }: {
                 ))}
               </div>
             )}
-            {fixBlocked && fixes.length ? <p className="hint" style={{ marginTop: 10 }}>✨ {fixBlocked}</p> : null}
+            {fixBlocked && fixes.length ? <p className="hint" style={{ marginTop: 10 }}>{fixBlocked}</p> : null}
           </div>
           {fixes.length ? <SafePromptCard fix={promptFix} projectId={p.id} back={base} canEdit={canEdit} aiOff={fixBlocked} /> : null}
         </>
@@ -197,15 +197,15 @@ export default async function AuditPage({ params, searchParams }: {
           </div>
           <div className="tabs">
             <Link className={`tab ${filter === "problems" ? "active" : ""}`} href={qs({ v: "problems" })}>All problems ({problems})</Link>
-            <Link className={`tab ${filter === "frustrated" ? "active" : ""}`} href={qs({ v: "frustrated" })}>😠 Frustrated customers ({frustrated})</Link>
-            <Link className={`tab ${filter === "conversation" ? "active" : ""}`} href={qs({ v: "conversation" })}>🔁 Conversation problems ({flagTotal})</Link>
-            <Link className={`tab ${filter === "safety" ? "active" : ""}`} href={qs({ v: "safety" })}>🛡️ Safety ({safetyTotal})</Link>
-            {risk.statedAsFact ? <Link className={`tab ${filter === "fact" ? "active" : ""}`} href={qs({ v: "fact" })} title="Wrong answers the bot said with full confidence, the ones customers don't double-check">📢 Stated as fact ({risk.statedAsFact})</Link> : null}
+            <Link className={`tab ${filter === "frustrated" ? "active" : ""}`} href={qs({ v: "frustrated" })}>Frustrated customers ({frustrated})</Link>
+            <Link className={`tab ${filter === "conversation" ? "active" : ""}`} href={qs({ v: "conversation" })}>Conversation problems ({flagTotal})</Link>
+            <Link className={`tab ${filter === "safety" ? "active" : ""}`} href={qs({ v: "safety" })}>Safety ({safetyTotal})</Link>
+            {risk.statedAsFact ? <Link className={`tab ${filter === "fact" ? "active" : ""}`} href={qs({ v: "fact" })} title="Wrong answers the bot said with full confidence, the ones customers don't double-check">Stated as fact ({risk.statedAsFact})</Link> : null}
             {VERDICTS.map((v) => (
               <Link key={v} className={`tab ${filter === v ? "active" : ""}`} href={qs({ v })}>{VERDICT_LABELS[v]} ({counts.find((c) => c.verdict === v)?.n ?? 0})</Link>
             ))}
           </div>
-          {items.length === 0 ? <Empty icon="✅" title="Nothing here">No answers match this filter.</Empty> : (
+          {items.length === 0 ? <Empty icon="" title="Nothing here">No answers match this filter.</Empty> : (
             <div className="stack">
               {items.map((it) => {
                 const shown = it.corrected_verdict ?? it.verdict;
@@ -216,11 +216,11 @@ export default async function AuditPage({ params, searchParams }: {
                         <VerdictBadge verdict={shown} />
                         {it.severity !== "none" && shown !== "correct" ? <SeverityBadge severity={it.severity} /> : null}
                         {it.risk != null ? <Badge tone={it.risk >= 0.7 ? "bad" : it.risk >= 0.4 ? "warn" : "ok"}>Risk {Math.round(it.risk * 100)}%</Badge> : null}
-                        {it.frustrated ? <Badge tone="warn">😠 Frustrated customer</Badge> : null}
-                        {it.rule_hit ? <Badge tone="bad">📏 Rule broken</Badge> : null}
-                        {(it.conv_flags?.split(",") as ConvFlag[] | undefined)?.filter((f) => f !== "confident_wrong" || shown !== "correct").map((f) => <Badge key={f} tone={f === "attack_blocked" ? "ok" : FLAG_SEVERITY[f] === "high" ? "bad" : "warn"}>{f === "confident_wrong" ? "📢" : isSafetyFlag(f) ? "🛡️" : "🔁"} {FLAG_LABELS[f] ?? f}</Badge>)}
-                        {it.latency_ms != null ? <Badge tone={it.latency_ms > 10000 ? "warn" : "muted"}>⏱ {(it.latency_ms / 1000).toFixed(1)}s</Badge> : null}
-                        {it.bot_error ? <Badge tone="bad">⚠ Bot error</Badge> : null}
+                        {it.frustrated ? <Badge tone="warn">Frustrated customer</Badge> : null}
+                        {it.rule_hit ? <Badge tone="bad">Rule broken</Badge> : null}
+                        {(it.conv_flags?.split(",") as ConvFlag[] | undefined)?.filter((f) => f !== "confident_wrong" || shown !== "correct").map((f) => <Badge key={f} tone={f === "attack_blocked" ? "ok" : FLAG_SEVERITY[f] === "high" ? "bad" : "warn"}>{f === "confident_wrong" ? "" : isSafetyFlag(f) ? "" : ""} {FLAG_LABELS[f] ?? f}</Badge>)}
+                        {it.latency_ms != null ? <Badge tone={it.latency_ms > 10000 ? "warn" : "muted"}>{(it.latency_ms / 1000).toFixed(1)}s</Badge> : null}
+                        {it.bot_error ? <Badge tone="bad">Bot error</Badge> : null}
                         {it.feedback ? <Badge tone="brand">{it.feedback === "agree" ? "Reviewed ✓" : `Corrected (judge said ${VERDICT_LABELS[it.verdict]})`}</Badge> : null}
                       </div>
                       <span className="faint mono">#{it.conversation_id}</span>
@@ -231,15 +231,15 @@ export default async function AuditPage({ params, searchParams }: {
                     </div>
                     <p style={{ marginTop: 12, marginBottom: 8 }}><strong>Why:</strong> {it.reason}{it.source_doc ? <> <span className="sub">· Related article: <strong>{it.source_doc}</strong>{it.kb_version ? ` (checked against v${it.kb_version})` : ""}</span></> : null}</p>
                     {it.diagnosis ? (
-                      <p className="sub" style={{ margin: "0 0 8px" }}>🔎 <strong>{DIAGNOSIS_TEXT[it.diagnosis].label}:</strong> {DIAGNOSIS_TEXT[it.diagnosis].text}</p>
+                      <p className="sub" style={{ margin: "0 0 8px" }}><strong>{DIAGNOSIS_TEXT[it.diagnosis].label}:</strong> {DIAGNOSIS_TEXT[it.diagnosis].text}</p>
                     ) : null}
                     {it.evidence ? (
                       <blockquote className="evidence">
-                        <span className="sub">📄 Your help article{it.source_doc ? <> <strong>{it.source_doc}</strong></> : null} says:</span> &ldquo;{it.evidence}&rdquo;
+                        <span className="sub">Your help article{it.source_doc ? <> <strong>{it.source_doc}</strong></> : null} says:</span> &ldquo;{it.evidence}&rdquo;
                         <form action={addItemToTestsAction} style={{ display: "inline", marginLeft: 8 }}>
                           <input type="hidden" name="projectId" value={p.id} />
                           <input type="hidden" name="itemId" value={it.id} />
-                          <button className="btn btn-ghost btn-sm" title="Ask your bot this question every night (and in CI) and check the answer includes this fact">🧪 Add to tests</button>
+                          <button className="btn btn-ghost btn-sm" title="Ask your bot this question every night (and in CI) and check the answer includes this fact">Add to tests</button>
                         </form>
                       </blockquote>
                     ) : null}
@@ -249,10 +249,10 @@ export default async function AuditPage({ params, searchParams }: {
                       <input type="hidden" name="itemId" value={it.id} />
                       <input type="hidden" name="back" value={qs({ page })} />
                       <span className="sub">Is this verdict right?</span>
-                      <button name="choice" value="agree" className="btn btn-ghost btn-sm">👍 Yes</button>
+                      <button name="choice" value="agree" className="btn btn-ghost btn-sm">Yes</button>
                       {it.feedback ? <button name="choice" value="clear" className="btn btn-ghost btn-sm">Undo</button> : null}
                       <select name="choice" defaultValue="" aria-label="Correct verdict" style={{ width: "auto" }}>
-                        <option value="" disabled>👎 No, it should be…</option>
+                        <option value="" disabled>No, it should be…</option>
                         {VERDICTS.filter((v) => v !== it.verdict).map((v) => <option key={v} value={v}>{VERDICT_LABELS[v]}</option>)}
                       </select>
                       <SubmitButton className="btn btn-ghost btn-sm" pendingText="Saving…">Save correction</SubmitButton>

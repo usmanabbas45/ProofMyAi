@@ -60,10 +60,10 @@ export default async function WorkflowsPage({ params, searchParams }: { params: 
             <div key={s.id} className="card" style={{ boxShadow: "none", marginBottom: 12 }}>
               <div className="row between">
                 <div style={{ minWidth: 0 }}>
-                  <strong>{s.platform === "n8n" ? "🟠" : "🟣"} {s.name}</strong> <Badge>{s.platform}</Badge>
+                  <strong>{s.name}</strong> <Badge>{s.platform}</Badge>
                   <div className="faint mono">{s.base_url}</div>
                   <div className="faint">Checked {timeAgo(s.last_polled_at)}{s.expected_interval_min ? ` · alerts if silent for ${Math.round(s.expected_interval_min * 1.5)} min` : ""}</div>
-                  {s.last_error ? <div style={{ color: "var(--bad)" }}>⚠ {s.last_error}</div> : null}
+                  {s.last_error ? <div style={{ color: "var(--bad)" }}>{s.last_error}</div> : null}
                 </div>
                 <div className="row">
                   <form action={pollNowAction}>{pid}<input type="hidden" name="sourceId" value={s.id} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="Checking…">Check now</SubmitButton></form>
@@ -126,7 +126,7 @@ export default async function WorkflowsPage({ params, searchParams }: { params: 
       </div>
 
       <div className="card" id="heartbeats">
-        <div className="card-head"><div><h3>💓 Heartbeats</h3><span className="sub">For any scheduled job (cron, script, Zapier, a webhook-triggered n8n flow): it calls its URL when it finishes, and you get an alert if the call doesn&apos;t come. This catches the job that never started, which no error handler can.</span></div></div>
+        <div className="card-head"><div><h3>Heartbeats</h3><span className="sub">For any scheduled job (cron, script, Zapier, a webhook-triggered n8n flow): it calls its URL when it finishes, and you get an alert if the call doesn&apos;t come. This catches the job that never started, which no error handler can.</span></div></div>
         {beats.map((h) => (
           <div key={h.id} className="row between" style={{ padding: "10px 0", borderTop: "1px solid var(--border)", flexWrap: "wrap", gap: 8 }}>
             <div style={{ minWidth: 0 }}>
@@ -153,7 +153,7 @@ export default async function WorkflowsPage({ params, searchParams }: { params: 
 
       <div className="card">
         <h3>Workflows (7 days)</h3>
-        {perWorkflow.length === 0 ? <Empty icon="⚙️" title="No executions yet">Connect n8n or Make above, or send runs to the webhook.</Empty> : (
+        {perWorkflow.length === 0 ? <Empty icon="" title="No executions yet">Connect n8n or Make above, or send runs to the webhook.</Empty> : (
           <div className="table-wrap">
             <table>
               <thead><tr><th>Workflow</th><th>Platform</th><th>Runs</th><th>Success</th><th>Errors</th><th title="Runs that only succeeded after a retry: no error alert, but a flaky step">Needed retries</th><th>Avg time</th><th>Last run</th></tr></thead>

@@ -56,7 +56,7 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
           </div>
           <form action={importKbUrlAction} className="kb-import">
             <input type="hidden" name="projectId" value={p.id} />
-            <label htmlFor="kb-url"><strong>🌐 Import from your website</strong> <span className="hint">(fastest: your FAQ, help center, shipping or returns page)</span></label>
+            <label htmlFor="kb-url"><strong>Import from your website</strong> <span className="hint">(fastest: your FAQ, help center, shipping or returns page)</span></label>
             <div className="row" style={{ flexWrap: "nowrap", gap: 8, marginTop: 6 }}>
               <input id="kb-url" name="url" type="text" inputMode="url" required placeholder="yourshop.com/faq" style={{ flex: 1, minWidth: 0 }} />
               <SubmitButton pendingText="Importing… (up to a minute)">Import</SubmitButton>
@@ -90,13 +90,13 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
                   {docs.map((d) => (
                     <tr key={d.id} style={d.pending_content ? { background: "var(--warn-bg, #fdf3dc)" } : undefined}>
                       <td>
-                        📄 {d.title} <span className="faint">v{d.version}</span>
-                        {d.source_url ? <div className="faint" style={{ fontSize: 12 }} title={d.source_url}>🌐 {d.check_error ? `Couldn't re-read the page: ${d.check_error}` : `Checked against the website daily${d.checked_at ? ` · last ${timeAgo(d.checked_at)}` : ""}`}</div> : null}
+                        {d.title} <span className="faint">v{d.version}</span>
+                        {d.source_url ? <div className="faint" style={{ fontSize: 12 }} title={d.source_url}>{d.check_error ? `Couldn't re-read the page: ${d.check_error}` : `Checked against the website daily${d.checked_at ? ` · last ${timeAgo(d.checked_at)}` : ""}`}</div> : null}
                         {d.pending_content ? (() => {
                           const diff = policyDiff(d.content, d.pending_content);
                           return (
                             <div style={{ marginTop: 8 }}>
-                              <strong>🔔 Changed on the website {timeAgo(d.pending_since)}.</strong> Answers are still checked against v{d.version}.
+                              <strong>Changed on the website {timeAgo(d.pending_since)}.</strong> Answers are still checked against v{d.version}.
                               {diff.removed[0] ? <div className="sub">Was: &ldquo;{diff.removed[0].slice(0, 200)}&rdquo;</div> : null}
                               {diff.added[0] ? <div className="sub">Now: &ldquo;{diff.added[0].slice(0, 200)}&rdquo;</div> : null}
                               {Math.max(diff.removed.length, diff.added.length) > 1 ? <div className="faint">+{Math.max(diff.removed.length, diff.added.length) - 1} more changes</div> : null}
@@ -152,7 +152,7 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
               </p>
             </div>
             <details>
-              <summary>📥 How do I export my chats?</summary>
+              <summary>How do I export my chats?</summary>
               <ul className="export-help">
                 <li><strong>Intercom:</strong> no export needed. Use <a href={`/app/p/${p.id}/live`}>Live tracking → Connect Intercom</a> and every Fin reply is checked automatically.</li>
                 <li><strong>Tidio, Zendesk, Crisp, Chatbase and most others:</strong> open the conversations / inbox / chat logs area and look for <em>Export</em> or <em>Download</em> (CSV). Some plans only offer it to admins.</li>
@@ -176,7 +176,7 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
 
       <div className="card">
         <div className="card-head">
-          <div><h3>📏 Your rules</h3><span className="sub">Your own business rules, checked on every answer (uploads and live). A broken rule is always flagged as high risk.</span></div>
+          <div><h3>Your rules</h3><span className="sub">Your own business rules, checked on every answer (uploads and live). A broken rule is always flagged as high risk.</span></div>
           <Badge tone={rules.length ? "brand" : "muted"}>{rules.length} rule{rules.length === 1 ? "" : "s"}</Badge>
         </div>
         {rules.length > 0 ? (
@@ -184,7 +184,7 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
             {rules.map((r) => (
               <form key={r.id} action={deleteRuleAction} className="badge" style={{ padding: "4px 6px 4px 12px" }}>
                 <input type="hidden" name="projectId" value={p.id} /><input type="hidden" name="ruleId" value={r.id} />
-                {r.kind === "never_say" ? "🚫 Never say" : r.kind === "must_include" ? "✅ Must say" : r.kind === "ai_check" ? "🧠 AI check:" : "🙋 Hand over on"} “{r.pattern}”
+                {r.kind === "never_say" ? "Never say" : r.kind === "must_include" ? "Must say" : r.kind === "ai_check" ? "AI check:" : "Hand over on"} “{r.pattern}”
                 <button className="btn btn-ghost btn-sm" style={{ padding: "0 6px", marginLeft: 6 }} aria-label={`Remove rule ${r.pattern}`}>✕</button>
               </form>
             ))}
@@ -211,7 +211,7 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
       {trend.length >= 2 ? (
         <div className="card">
           <div className="card-head">
-            <div><h3>📈 Quality trend</h3><span className="sub">Accuracy score of your last {trend.length} audits (oldest → newest)</span></div>
+            <div><h3>Quality trend</h3><span className="sub">Accuracy score of your last {trend.length} audits (oldest → newest)</span></div>
             <ScoreBadge score={trend[trend.length - 1]} />
           </div>
           <Sparkline values={trend} color="var(--brand)" width={600} height={70} />
@@ -221,7 +221,7 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
       <div className="card">
         <div className="card-head"><h3>Audit history</h3></div>
         {audits.length === 0 ? (
-          <Empty icon="💬" title="No audits yet">Upload your first transcript export above. Results appear in about a minute.</Empty>
+          <Empty icon="" title="No audits yet">Upload your first transcript export above. Results appear in about a minute.</Empty>
         ) : (
           <div className="table-wrap">
             <table>

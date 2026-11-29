@@ -32,7 +32,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
 
       <div className="card">
         <div className="card-head">
-          <div><h3>👥 People with access</h3><span className="sub">{Number.isFinite(plan.seats) ? `${used} of ${plan.seats} team seats used on the ${plan.name} plan (across all your projects).` : "Unlimited team seats."}</span></div>
+          <div><h3>People with access</h3><span className="sub">{Number.isFinite(plan.seats) ? `${used} of ${plan.seats} team seats used on the ${plan.name} plan (across all your projects).` : "Unlimited team seats."}</span></div>
         </div>
         <div className="table-wrap">
           <table>
@@ -78,7 +78,7 @@ export default async function TeamPage({ params, searchParams }: { params: Promi
 
       {role === "owner" ? (
         <div className="card">
-          <div className="card-head"><div><h3>✉️ Invite someone</h3><span className="sub">They get an email with a link. They log in or create a free account with that email to join. Billing stays on your account.</span></div></div>
+          <div className="card-head"><div><h3>Invite someone</h3><span className="sub">They get an email with a link. They log in or create a free account with that email to join. Billing stays on your account.</span></div></div>
           <form action={inviteMemberAction}>
             {pid}
             <div className="grid grid-2">

@@ -28,7 +28,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
         <h1>Share your feedback</h1>
         {sp.sent ? (
           <div className="card">
-            <h2 style={{ marginTop: 0 }}>🙏 Thank you!</h2>
+            <h2 style={{ marginTop: 0 }}>Thank you!</h2>
             <p>Your feedback goes straight to the developer. Honest criticism helps just as much as praise. Something broken or missing? <Link href="/app/support">Open a ticket</Link> or <a href={whatsappLink("Hi! Some feedback on ProofMyAI:")} target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
           </div>
         ) : (
@@ -40,7 +40,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
                 <legend>How useful is ProofMyAI for you?</legend>
                 <div className="rating">
                   {[5, 4, 3, 2, 1].map((n) => (
-                    <label key={n}><input type="radio" name="rating" value={n} defaultChecked={n === 5} required /> {"★".repeat(n)}{"☆".repeat(5 - n)}</label>
+                    <label key={n}><input type="radio" name="rating" value={n} defaultChecked={n === 5} required /> {"".repeat(n)}{"".repeat(5 - n)}</label>
                   ))}
                 </div>
               </fieldset>

@@ -8,7 +8,7 @@ export function ArticleFix({ fix, projectId, auditId, canEdit }: { fix: AiFix; p
   return (
     <div className="fix-result" id={`fix-${fix.id}`}>
       <div className="row between" style={{ flexWrap: "wrap", gap: 8 }}>
-        <strong>✨ Corrected article: {fix.title}</strong>
+        <strong>Corrected article: {fix.title}</strong>
         <span className="faint" style={{ fontSize: 12 }}>written {timeAgo(fix.created_at)}</span>
       </div>
       <ul className="fix-notes">{fixNotes(fix).map((n, i) => <li key={i}>{n}</li>)}</ul>
@@ -19,7 +19,7 @@ export function ArticleFix({ fix, projectId, auditId, canEdit }: { fix: AiFix; p
           fix.applied_at ? <span className="badge badge-ok">✓ Saved to knowledge base</span> : (
             <form action={applyFixAction}>
               <input type="hidden" name="projectId" value={projectId} /><input type="hidden" name="auditId" value={auditId} /><input type="hidden" name="fixId" value={fix.id} />
-              <SubmitButton className="btn btn-sm" pendingText="Saving…">💾 Save to knowledge base</SubmitButton>
+              <SubmitButton className="btn btn-sm" pendingText="Saving…">Save to knowledge base</SubmitButton>
             </form>
           )
         ) : null}
@@ -35,13 +35,13 @@ export function SafePromptCard({ fix, projectId, back, canEdit, aiOff }: { fix: 
     <div className="card" id="safe-prompt">
       <div className="card-head">
         <div>
-          <h3>🛡️ Safe system prompt for your bot</h3>
+          <h3>Safe system prompt for your bot</h3>
           <span className="sub">A ready-to-paste system prompt built from your help articles, your rules and every problem ProofMyAI found: prompt-injection protection, no made-up prices, human hand-over, the customer&apos;s language.</span>
         </div>
         {canEdit && !aiOff ? (
           <form action={safePromptAction}>
             <input type="hidden" name="projectId" value={projectId} /><input type="hidden" name="back" value={back} />
-            <SubmitButton className={`btn btn-sm ${fix ? "btn-ghost" : ""}`} pendingText="Writing… (about 30 s)">{fix ? "↻ Write again" : "✨ Write my safe prompt"}</SubmitButton>
+            <SubmitButton className={`btn btn-sm ${fix ? "btn-ghost" : ""}`} pendingText="Writing… (about 30 s)">{fix ? "↻ Write again" : "Write my safe prompt"}</SubmitButton>
           </form>
         ) : null}
       </div>

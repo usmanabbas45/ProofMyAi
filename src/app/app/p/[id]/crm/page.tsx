@@ -36,7 +36,7 @@ export default async function CrmPage({ params, searchParams }: { params: Promis
 
       <div className="stack">
         {sources.length === 0 ? (
-          <Empty icon="🗂️" title="No CRM connected yet">Connect HubSpot, Salesforce, Pipedrive, Zoho, GoHighLevel and more below. Read-only: ProofMyAI never changes your CRM and stores no names, emails or phone numbers.</Empty>
+          <Empty icon="" title="No CRM connected yet">Connect HubSpot, Salesforce, Pipedrive, Zoho, GoHighLevel and more below. Read-only: ProofMyAI never changes your CRM and stores no names, emails or phone numbers.</Empty>
         ) : sources.map((s) => {
           const prov = providerById(s.provider);
           const total = n("SELECT COUNT(*) AS n FROM crm_records WHERE source_id = ?", s.id);
@@ -52,12 +52,12 @@ export default async function CrmPage({ params, searchParams }: { params: Promis
                 <div>
                   <div className="row" style={{ gap: 10 }}>
                     <span className={`up-dot ${s.last_error ? "down" : open ? "failing" : "up"}`} aria-hidden />
-                    <strong style={{ fontSize: 17 }}>{prov?.icon} {s.name}</strong>
+                    <strong style={{ fontSize: 17 }}>{s.name}</strong>
                     <Badge>{prov?.label ?? s.provider}</Badge>
                     {open ? <Badge tone="bad">{open} problem{open === 1 ? "" : "s"}</Badge> : <Badge tone="ok">Healthy</Badge>}
                   </div>
                   <div className="faint" style={{ fontSize: 13 }}>{s.provider === "push" ? `Records sent by your automation · last ${timeAgo(s.last_polled_at)}` : `Checked ${timeAgo(s.last_polled_at)} · every 15 minutes · read-only`}</div>
-                  {s.last_error ? <div style={{ color: "var(--bad)", fontSize: 13 }}>⚠ {s.last_error}</div> : null}
+                  {s.last_error ? <div style={{ color: "var(--bad)", fontSize: 13 }}>{s.last_error}</div> : null}
                 </div>
                 {canEdit ? (
                   <div className="row">
@@ -103,11 +103,11 @@ export default async function CrmPage({ params, searchParams }: { params: Promis
 
       {canEdit ? (
         <div className="card" style={{ marginTop: 16 }} id="connect">
-          <div className="card-head"><div><h3>➕ Connect a CRM</h3><span className="sub">Read-only. Pick yours and follow the steps (2–5 minutes).</span></div></div>
+          <div className="card-head"><div><h3>Connect a CRM</h3><span className="sub">Read-only. Pick yours and follow the steps (2–5 minutes).</span></div></div>
           <div className="stack">
             {PROVIDERS.map((prov) => (
               <details key={prov.id} className="card" style={{ boxShadow: "none" }}>
-                <summary style={{ cursor: "pointer", fontWeight: 700 }}>{prov.icon} {prov.label}</summary>
+                <summary style={{ cursor: "pointer", fontWeight: 700 }}>{prov.label}</summary>
                 <ol className="faint" style={{ margin: "10px 0", paddingLeft: 20, lineHeight: 1.7 }}>{prov.steps.map((s) => <li key={s}>{s}</li>)}</ol>
                 {prov.fetch ? (
                   <form action={addCrmAction}>

@@ -38,7 +38,7 @@ export default async function TestsPage({ params, searchParams }: { params: Prom
     <div>
       <Flash {...flash} />
       <PageHeader title="Chatbot tests" subtitle="Ask your bot the same important questions every night and get alerted when an answer breaks" />
-      <p className="sub" style={{ marginTop: -6 }}>🧪 Developers: run these tests on every pull request too, against a preview URL, and fail the build when an answer breaks. <a href="/docs#test-runs" target="_blank" rel="noopener">GitHub Actions example ↗</a></p>
+      <p className="sub" style={{ marginTop: -6 }}>Developers: run these tests on every pull request too, against a preview URL, and fail the build when an answer breaks. <a href="/docs#test-runs" target="_blank" rel="noopener">GitHub Actions example ↗</a></p>
 
       <div className="grid grid-2">
         <div className="card">
@@ -47,7 +47,7 @@ export default async function TestsPage({ params, searchParams }: { params: Prom
             <div key={t.id} className="card" style={{ boxShadow: "none", marginBottom: 12 }}>
               <div className="row between">
                 <div style={{ minWidth: 0 }}>
-                  <strong>🤖 {t.name}</strong>
+                  <strong>{t.name}</strong>
                   <div className="faint mono" style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{t.url}</div>
                   <div className="faint">Last run: {timeAgo(t.last_run_at)} · runs automatically every 24h</div>
                 </div>
@@ -120,11 +120,11 @@ export default async function TestsPage({ params, searchParams }: { params: Prom
       <div className="card" id="suggested">
         <div className="card-head">
           <div>
-            <h3>✨ Auto test generator</h3>
+            <h3>Auto test generator</h3>
             <span className="sub">AI writes test questions for you from your help articles, your rules and the questions your bot already got wrong, including prompt-injection and “talk to a human” checks. You review them before they run.</span>
           </div>
           {canEdit && aiOn ? (
-            <form action={generateTestsAction}>{pid}<SubmitButton className="btn btn-sm" pendingText="Writing tests… (about 30 s)">{suggestions.length ? "✨ Suggest more" : "✨ Generate test questions"}</SubmitButton></form>
+            <form action={generateTestsAction}>{pid}<SubmitButton className="btn btn-sm" pendingText="Writing tests… (about 30 s)">{suggestions.length ? "Suggest more" : "Generate test questions"}</SubmitButton></form>
           ) : null}
         </div>
         {!aiOn ? <p className="sub" style={{ margin: 0 }}>The generator needs AI checking switched on for this project (Settings → Data &amp; privacy).</p> : null}
@@ -167,7 +167,7 @@ export default async function TestsPage({ params, searchParams }: { params: Prom
 
       <div className="card">
         <div className="card-head"><h3>Recent test runs</h3></div>
-        {runs.length === 0 ? <Empty icon="🧪" title="No test runs yet">Connect a bot, add a few questions, then click “Run tests”.</Empty> : (
+        {runs.length === 0 ? <Empty icon="" title="No test runs yet">Connect a bot, add a few questions, then click “Run tests”.</Empty> : (
           runs.map((r) => (
             <details key={r.id} open={r.id === runs[0].id}>
               <summary>

@@ -16,10 +16,10 @@ export default async function ReferralsPage() {
   const message = "I use ProofMyAI to catch my AI chatbot's wrong answers before customers see them. Sign up with my link and we both get a month free:";
   const enc = encodeURIComponent;
   const shares: [string, string, string][] = [
-    ["WhatsApp", "💬", `https://wa.me/?text=${enc(`${message} ${link}`)}`],
-    ["LinkedIn", "💼", `https://www.linkedin.com/sharing/share-offsite/?url=${enc(link)}`],
+    ["WhatsApp", "", `https://wa.me/?text=${enc(`${message} ${link}`)}`],
+    ["LinkedIn", "", `https://www.linkedin.com/sharing/share-offsite/?url=${enc(link)}`],
     ["X", "𝕏", `https://twitter.com/intent/tweet?text=${enc(message)}&url=${enc(link)}`],
-    ["Email", "✉️", `mailto:?subject=${enc("A tool that checks AI chatbot answers")}&body=${enc(`${message}\n\n${link}`)}`],
+    ["Email", "", `mailto:?subject=${enc("A tool that checks AI chatbot answers")}&body=${enc(`${message}\n\n${link}`)}`],
   ];
 
   return (
@@ -35,7 +35,7 @@ export default async function ReferralsPage() {
         <p className="sub"><Link href={projects[0] ? `/app/p/${projects[0].id}` : "/app"}>← Back to dashboard</Link></p>
 
         <div className="ref-hero">
-          <div className="ref-gift" aria-hidden>🎁</div>
+          <div className="ref-gift" aria-hidden></div>
           <h1>Give a month, get a month</h1>
           <p>Invite a friend to ProofMyAI. When they become a paying customer, <strong>you both get your next month free</strong>.</p>
         </div>
@@ -48,7 +48,7 @@ export default async function ReferralsPage() {
           </div>
           <div className="ref-shares">
             {shares.map(([name, icon, href]) => (
-              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm"><span aria-hidden>{icon}</span> Share on {name}</a>
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">Share on {name}</a>
             ))}
           </div>
         </div>

@@ -57,20 +57,20 @@ export default async function Overview({ params, searchParams }: { params: Promi
       {nothingConnected && role !== "viewer" ? (
         <div className="cx-hero">
           <div>
-            <h2>{welcome ? "👋 Welcome! " : ""}Connect your first AI in 2 minutes</h2>
+            <h2>{welcome ? "Welcome! " : ""}Connect your first AI in 2 minutes</h2>
             <p>What do you want ProofMyAI to watch? Pick one. You can add the others later.</p>
           </div>
           <div className="cx-hero-cards">
-            <Link href={`${base}/connect#chatbot`} className="cx-hero-card"><span aria-hidden>💬</span><strong>A chatbot</strong><small>Website, WhatsApp, Intercom, Tidio…</small></Link>
-            <Link href={`${base}/connect#agents`} className="cx-hero-card"><span aria-hidden>🤖</span><strong>An AI agent</strong><small>LangChain, OpenAI, Claude, n8n agents…</small></Link>
-            <Link href={`${base}/connect#workflows`} className="cx-hero-card"><span aria-hidden>⚙️</span><strong>Workflows</strong><small>n8n, Make, Zapier…</small></Link>
+            <Link href={`${base}/connect#chatbot`} className="cx-hero-card"><span aria-hidden></span><strong>A chatbot</strong><small>Website, WhatsApp, Intercom, Tidio…</small></Link>
+            <Link href={`${base}/connect#agents`} className="cx-hero-card"><span aria-hidden></span><strong>An AI agent</strong><small>LangChain, OpenAI, Claude, n8n agents…</small></Link>
+            <Link href={`${base}/connect#workflows`} className="cx-hero-card"><span aria-hidden></span><strong>Workflows</strong><small>n8n, Make, Zapier…</small></Link>
           </div>
           {p.user_id === user.id ? (
             <div className="cx-hero-demo">
-              <span>👀 Not ready to connect yet? See what ProofMyAI finds on a sample online shop first.</span>
+              <span>Not ready to connect yet? See what ProofMyAI finds on a sample online shop first.</span>
               {demoProjectOf(user.id)
                 ? <Link href={`/app/p/${demoProjectOf(user.id)}`} className="btn btn-ghost btn-sm">Open the demo →</Link>
-                : <form action={tryDemoAction}><SubmitButton className="btn btn-ghost btn-sm" pendingText="Loading sample data…">✨ Try with demo data</SubmitButton></form>}
+                : <form action={tryDemoAction}><SubmitButton className="btn btn-ghost btn-sm" pendingText="Loading sample data…">Try with demo data</SubmitButton></form>}
             </div>
           ) : null}
         </div>
@@ -80,14 +80,14 @@ export default async function Overview({ params, searchParams }: { params: Promi
       ) : null}
       {askFeedback ? (
         <div className="alert alert-info row between" style={{ flexWrap: "wrap", gap: 10 }}>
-          <span>⭐ You&apos;ve been using ProofMyAI for a few days. Is it useful? Two minutes of honest feedback helps a lot.</span>
+          <span>You&apos;ve been using ProofMyAI for a few days. Is it useful? Two minutes of honest feedback helps a lot.</span>
           <span className="row">
             <Link href="/app/feedback" className="btn btn-sm">Share feedback</Link>
             <form action={dismissFeedbackPromptAction}><input type="hidden" name="back" value={base} /><button className="btn btn-ghost btn-sm">Not now</button></form>
           </span>
         </div>
       ) : null}
-      <PageHeader title={p.name} subtitle="Health of every AI system in this project" actions={role === "viewer" ? undefined : <Link href={`${base}/connect`} className="btn btn-sm">➕ Connect</Link>} />
+      <PageHeader title={p.name} subtitle="Health of every AI system in this project" actions={role === "viewer" ? undefined : <Link href={`${base}/connect`} className="btn btn-sm">Connect</Link>} />
 
       <div className="grid grid-hero">
         <div className="card" style={{ display: "grid", placeItems: "center", textAlign: "center" }}>
@@ -117,22 +117,22 @@ export default async function Overview({ params, searchParams }: { params: Promi
 
       <div className="grid grid-4" style={{ marginTop: 16 }}>
         <Link href={`${base}/trust`} className="card stat" style={{ color: "inherit", textDecoration: "none" }}>
-          <span className="stat-label">🛡️ AI trust score</span>
+          <span className="stat-label">AI trust score</span>
           <span className="stat-value">{trust.score == null ? "–" : `${trust.score}/100`}</span>
           <span className="stat-foot">{trust.score == null ? "needs 20+ checked answers" : `${trust.autopilotShare ?? 0}% of decisions can be made alone`}</span>
         </Link>
         <Link href={`${base}/approvals`} className="card stat" style={{ color: "inherit", textDecoration: "none" }}>
-          <span className="stat-label">✋ Approvals waiting</span>
+          <span className="stat-label">Approvals waiting</span>
           <span className="stat-value" style={approvalsWaiting ? { color: "var(--warn)" } : undefined}>{approvalsWaiting}</span>
           <span className="stat-foot">{approvalsWaiting ? "agent actions need your yes or no" : "nothing waiting for you"}</span>
         </Link>
         <Link href={`${base}/crm`} className="card stat" style={{ color: "inherit", textDecoration: "none" }}>
-          <span className="stat-label">🗂️ CRM</span>
+          <span className="stat-label">CRM</span>
           <span className="stat-value" style={crmProblems ? { color: "var(--bad)" } : undefined}>{crmSources ? (crmProblems ? `${crmProblems} problem${crmProblems === 1 ? "" : "s"}` : "Healthy") : "–"}</span>
           <span className="stat-foot">{crmSources ? `${crmSources} CRM${crmSources === 1 ? "" : "s"} watched` : "Connect HubSpot, Salesforce, Pipedrive…"}</span>
         </Link>
         <Link href={sheetsWatched || !beats ? `${base}/sheets` : `${base}/workflows#heartbeats`} className="card stat" style={{ color: "inherit", textDecoration: "none" }}>
-          <span className="stat-label">📗 Sheets & 💓 heartbeats</span>
+          <span className="stat-label">Sheets & heartbeats</span>
           <span className="stat-value" style={badSheets + lateBeats ? { color: "var(--bad)" } : undefined}>{sheetsWatched + beats ? (badSheets + lateBeats ? `${badSheets + lateBeats} problem${badSheets + lateBeats === 1 ? "" : "s"}` : "Healthy") : "–"}</span>
           <span className="stat-foot">{sheetsWatched + beats ? `${sheetsWatched} sheet${sheetsWatched === 1 ? "" : "s"} · ${beats} scheduled job${beats === 1 ? "" : "s"}` : "Watch a sheet or a scheduled job"}</span>
         </Link>
@@ -145,7 +145,7 @@ export default async function Overview({ params, searchParams }: { params: Promi
             <Link href={`${base}/incidents`} className="btn btn-ghost btn-sm">View all</Link>
           </div>
           {incidents.length === 0 ? (
-            <p className="sub">🎉 Nothing needs your attention right now.</p>
+            <p className="sub">Nothing needs your attention right now.</p>
           ) : (
             <div className="stack">
               {incidents.map((i) => (

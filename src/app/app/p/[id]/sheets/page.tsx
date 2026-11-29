@@ -70,14 +70,14 @@ export default async function SheetsPage({ params, searchParams }: { params: Pro
 
       {sheets.length ? (
         <div className={`alert ${bad ? "alert-bad" : "alert-ok"}`} role="status">
-          {bad ? `🔴 ${bad} of ${sheets.length} sheet${sheets.length === 1 ? " has" : "s have"} a problem. Alerts have been sent to your channels.`
-            : sheets.every((s) => s.status === "ok") ? (sheets.length === 1 ? "🟢 Your sheet looks healthy." : `🟢 All ${sheets.length} sheets look healthy.`) : "⏳ Waiting for the first checks…"}
+          {bad ? `${bad} of ${sheets.length} sheet${sheets.length === 1 ? " has" : "s have"} a problem. Alerts have been sent to your channels.`
+            : sheets.every((s) => s.status === "ok") ? (sheets.length === 1 ? "Your sheet looks healthy." : `All ${sheets.length} sheets look healthy.`) : "Waiting for the first checks…"}
         </div>
       ) : null}
 
       <div className="stack">
         {sheets.length === 0 ? (
-          <Empty icon="📗" title="No sheets yet">
+          <Empty icon="" title="No sheets yet">
             Add a Google Sheet that n8n, Make, Zapier or a form writes to. ProofMyAI reads it every {CHECK_EVERY_MIN} minutes and alerts you on WhatsApp, Slack or email when it stops updating, shows #REF! or #N/A errors, or a key column comes in empty.
           </Empty>
         ) : sheets.map((s) => {
@@ -99,7 +99,7 @@ export default async function SheetsPage({ params, searchParams }: { params: Pro
                     {s.required_col ? ` · "${s.required_col}" must be filled` : ""}
                     {s.fresh_col ? ` · newest "${s.fresh_col}" within ${staleLabel(s.fresh_hours).toLowerCase()}` : ""}
                   </div>
-                  {s.last_error ? <div style={{ color: "var(--bad)", fontSize: 13 }}>⚠ {s.last_error}</div> : null}
+                  {s.last_error ? <div style={{ color: "var(--bad)", fontSize: 13 }}>{s.last_error}</div> : null}
                 </div>
                 {canEdit ? (
                   <div className="row">
@@ -136,7 +136,7 @@ export default async function SheetsPage({ params, searchParams }: { params: Pro
 
       {canEdit ? (
         <div className="card" style={{ marginTop: 16 }}>
-          <div className="card-head"><div><h3>➕ Watch a Google Sheet</h3><span className="sub">Read-only. ProofMyAI never changes your sheet.</span></div></div>
+          <div className="card-head"><div><h3>Watch a Google Sheet</h3><span className="sub">Read-only. ProofMyAI never changes your sheet.</span></div></div>
           <ol className="faint" style={{ margin: "0 0 14px", paddingLeft: 20, lineHeight: 1.7 }}>
             <li>Open the sheet in Google Sheets and go to the tab you want to watch.</li>
             <li>Click <strong>Share</strong>, set <strong>General access</strong> to <strong>Anyone with the link</strong> (Viewer), and click <strong>Copy link</strong>.</li>

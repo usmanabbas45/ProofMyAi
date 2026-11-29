@@ -21,7 +21,7 @@ export function WatchPanel({ projectId, module, back, canEdit }: { projectId: nu
     <div className="card watch-panel">
       <div className="card-head">
         <div>
-          <h3>🔔 Watch for anything, in your own words</h3>
+          <h3>Watch for anything, in your own words</h3>
           <span className="sub">Tell ProofMyAI what to watch in {src.label} and when to notify you. Alerts go to your alert channels (WhatsApp, Slack, email…).</span>
         </div>
         <Badge tone={watches.length ? "brand" : "muted"}>{watches.length} watch{watches.length === 1 ? "" : "es"}</Badge>
@@ -31,7 +31,7 @@ export function WatchPanel({ projectId, module, back, canEdit }: { projectId: nu
         <div key={w.id} className="watch-row">
           <div style={{ minWidth: 0, flex: 1 }}>
             <strong>“{w.prompt}”</strong>
-            <div className="sub">🧠 Understood as: {w.spec.summary}</div>
+            <div className="sub">Understood as: {w.spec.summary}</div>
             <div className="sub">
               {w.enabled ? "Watching" : "Paused"}
               {w.last_fired_at ? ` · last alert ${timeAgo(w.last_fired_at)} · ${w.fired_count} alert${w.fired_count === 1 ? "" : "s"} so far` : " · no alerts yet"}

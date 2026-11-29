@@ -31,7 +31,7 @@ export default async function FoundingPage({ searchParams }: { searchParams: Pro
         <Flash error={sp.error} />
         {st.claimed ? (
           <div className="card founding">
-            <div className="founding-icon" aria-hidden>🎉</div>
+            <div className="founding-icon" aria-hidden></div>
             <h1 style={{ marginTop: 0 }}>{sp.claimed ? "You're a founding customer!" : "You're a founding customer"}</h1>
             {st.active && st.endsAt ? (
               <p className="lp-lead">Your <strong>Growth plan is active and free until {day(st.endsAt)}</strong>. Nothing will be charged. We&apos;ll email you a week before it ends; if you don&apos;t subscribe, you simply move to the Free plan and keep all your data.</p>
@@ -39,24 +39,24 @@ export default async function FoundingPage({ searchParams }: { searchParams: Pro
               <p className="lp-lead">Thank you for being one of our first customers.</p>
             )}
             <div className="row" style={{ justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href={home} className="btn">📊 Open my dashboard</Link>
-              <Link href="/app/feedback" className="btn btn-ghost">⭐ Share feedback</Link>
+              <Link href={home} className="btn">Open my dashboard</Link>
+              <Link href="/app/feedback" className="btn btn-ghost">Share feedback</Link>
             </div>
           </div>
         ) : (
           <div className="card founding">
-            <div className="founding-icon" aria-hidden>🚀</div>
+            <div className="founding-icon" aria-hidden></div>
             <h1 style={{ marginTop: 0 }}>Become a founding customer</h1>
             <p className="lp-lead">Get <strong>{FOUNDING_OFFER.reward}</strong> ({FOUNDING_OFFER.days} days). No automatic charge. In return we ask for {FOUNDING_OFFER.ask}.</p>
             <ul style={{ textAlign: "left", maxWidth: 440, margin: "0 auto 18px" }}>
-              <li>📁 3 projects and 3,000 audited conversations a month</li>
-              <li>🧪 Nightly tests for 5 bots</li>
-              <li>⚙️ Unlimited n8n/Make workflows and AI agents</li>
-              <li>📱 Direct WhatsApp access to the developer</li>
+              <li>3 projects and 3,000 audited conversations a month</li>
+              <li>Nightly tests for 5 bots</li>
+              <li>Unlimited n8n/Make workflows and AI agents</li>
+              <li>Direct WhatsApp access to the developer</li>
             </ul>
             {left > 0 ? (
               <>
-                <form action={claimFoundingAction}><SubmitButton pendingText="Activating…">🎉 Claim my founding spot</SubmitButton></form>
+                <form action={claimFoundingAction}><SubmitButton pendingText="Activating…">Claim my founding spot</SubmitButton></form>
                 <p className="faint" style={{ marginTop: 10 }}>{left} of {FOUNDING_OFFER.spots} spots left · activates instantly</p>
               </>
             ) : (

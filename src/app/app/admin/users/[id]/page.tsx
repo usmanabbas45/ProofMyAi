@@ -71,7 +71,7 @@ export default async function AdminUserPage({ params, searchParams }: { params: 
             const c = userMonthCost(u.id);
             return (
               <div className="row between" style={{ marginTop: 14, paddingTop: 10, borderTop: "1px solid var(--border)" }}>
-                <span className="sub" style={{ margin: 0 }}>💰 AI cost this month</span>
+                <span className="sub" style={{ margin: 0 }}>AI cost this month</span>
                 <strong><Link href="/app/admin/costs">${c.cost.toFixed(2)}</Link> <span className="faint">({c.calls.toLocaleString()} checks)</span></strong>
               </div>
             );
@@ -117,10 +117,10 @@ export default async function AdminUserPage({ params, searchParams }: { params: 
       <div className="card">
         <h2>Account actions</h2>
         <div className="row" style={{ gap: 10, flexWrap: "wrap" }}>
-          <form action={sendResetAction}>{hidden}<SubmitButton className="btn btn-ghost" pendingText="Sending…">✉ Send password reset email</SubmitButton></form>
+          <form action={sendResetAction}>{hidden}<SubmitButton className="btn btn-ghost" pendingText="Sending…">Send password reset email</SubmitButton></form>
           <form action={signOutUserAction}>{hidden}<SubmitButton className="btn btn-ghost" pendingText="Signing out…">Sign out all devices</SubmitButton></form>
           {twoFactorEnabled(u.id) ? (
-            <form action={adminDisableTwoFactorAction}>{hidden}<SubmitButton className="btn btn-ghost" pendingText="Removing…" confirm={`Remove two-factor authentication for ${u.email}? Only do this after confirming their identity (e.g. they lost their phone).`}>🛡️ Remove 2FA (lost phone)</SubmitButton></form>
+            <form action={adminDisableTwoFactorAction}>{hidden}<SubmitButton className="btn btn-ghost" pendingText="Removing…" confirm={`Remove two-factor authentication for ${u.email}? Only do this after confirming their identity (e.g. they lost their phone).`}>Remove 2FA (lost phone)</SubmitButton></form>
           ) : null}
           {self ? null : u.suspended_at ? (
             <form action={suspendAction}>{hidden}<input type="hidden" name="suspend" value="0" /><SubmitButton pendingText="Saving…">Re-activate account</SubmitButton></form>
@@ -128,9 +128,9 @@ export default async function AdminUserPage({ params, searchParams }: { params: 
             <form action={suspendAction}>{hidden}<input type="hidden" name="suspend" value="1" /><SubmitButton className="btn btn-danger" pendingText="Suspending…" confirm={`Suspend ${u.email}? They will be logged out and their API keys stop working.`}>Suspend account</SubmitButton></form>
           )}
           {self || isAdmin(u.email) ? null : isBlocked(u.email) ? (
-            <span className="badge badge-bad">⛔ Email blocked: <Link href="/app/admin/blocklist">manage</Link></span>
+            <span className="badge badge-bad">Email blocked: <Link href="/app/admin/blocklist">manage</Link></span>
           ) : (
-            <form action={blockUserAction}>{hidden}<SubmitButton className="btn btn-danger" pendingText="Blocking…" confirm={`Block ${u.email}? The account is suspended and this email can never sign up again (you can undo it in the Blocklist).`}>⛔ Block email</SubmitButton></form>
+            <form action={blockUserAction}>{hidden}<SubmitButton className="btn btn-danger" pendingText="Blocking…" confirm={`Block ${u.email}? The account is suspended and this email can never sign up again (you can undo it in the Blocklist).`}>Block email</SubmitButton></form>
           )}
         </div>
       </div>
@@ -138,7 +138,7 @@ export default async function AdminUserPage({ params, searchParams }: { params: 
       {self ? null : (
         <form action={deleteUserAction} className="card" style={{ borderColor: "var(--bad)" }}>
           <h2>Delete user</h2>
-          <p className="sub">Permanently deletes this account, all projects and all data. This cannot be undone.{u.paddle_subscription_id && ["active", "trialing", "past_due"].includes(u.plan_status ?? "") ? " ⚠️ They still have an active Paddle subscription: cancel it in Paddle first, or they will keep being charged." : ""}</p>
+          <p className="sub">Permanently deletes this account, all projects and all data. This cannot be undone.{u.paddle_subscription_id && ["active", "trialing", "past_due"].includes(u.plan_status ?? "") ? "They still have an active Paddle subscription: cancel it in Paddle first, or they will keep being charged." : ""}</p>
           {hidden}
           <div className="field"><label htmlFor="confirm">Type <strong>{u.email}</strong> to confirm</label><input id="confirm" name="confirm" autoComplete="off" /></div>
           <SubmitButton className="btn btn-danger" pendingText="Deleting…">Delete user and all data</SubmitButton>

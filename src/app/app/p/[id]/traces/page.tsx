@@ -6,7 +6,7 @@ import { recentTraces, traceTimeline, type TraceSource } from "@/lib/traces";
 
 export const metadata = { title: "Traces" };
 
-const ICON: Record<TraceSource, string> = { chatbot: "💬", agents: "🤖", workflows: "⚙️", approvals: "✋", verify: "🔎" };
+const ICON: Record<TraceSource, string> = { chatbot: "", agents: "", workflows: "", approvals: "", verify: "" };
 const NAME: Record<TraceSource, string> = { chatbot: "Chatbot", agents: "AI agent", workflows: "Workflow", approvals: "Approval", verify: "Result check" };
 
 export default async function TracesPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string; ok?: string; error?: string }> }) {
@@ -34,7 +34,7 @@ export default async function TracesPage({ params, searchParams }: { params: Pro
 
       {t ? (
         <div className="card">
-          <div className="card-head"><div><h3>🔗 {t}</h3><span className="sub">{events.length} step{events.length === 1 ? "" : "s"}{firstBad >= 0 ? ` · first problem at step ${firstBad + 1}` : events.length ? " · no problems" : ""}</span></div></div>
+          <div className="card-head"><div><h3>{t}</h3><span className="sub">{events.length} step{events.length === 1 ? "" : "s"}{firstBad >= 0 ? ` · first problem at step ${firstBad + 1}` : events.length ? " · no problems" : ""}</span></div></div>
           {events.length ? (
             <ol className="trace-timeline">
               {events.map((e, i) => (
@@ -49,7 +49,7 @@ export default async function TracesPage({ params, searchParams }: { params: Pro
                 </li>
               ))}
             </ol>
-          ) : <Empty icon="🔗" title="No steps with this trace id">Check the id, or send it with your next request.</Empty>}
+          ) : <Empty icon="" title="No steps with this trace id">Check the id, or send it with your next request.</Empty>}
         </div>
       ) : null}
 

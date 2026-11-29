@@ -29,7 +29,7 @@ export default async function GuidePage({ params }: { params: Promise<{ id: stri
           <li>Export chats from your bot platform: <strong>Intercom</strong> (Reports → Export conversations), <strong>Tidio</strong> (Conversations → Export), <strong>Crisp</strong> (Inbox → Export), <strong>Zendesk</strong> (Admin → Reports → Export), or your own database as CSV with columns <code>conversation_id, role, message</code>.</li>
           <li>In <strong>2. New audit</strong>, choose the file and click <strong>Start audit</strong>.</li>
           <li>Read the <strong>Fix list</strong> first. It tells you which article to update.</li>
-          <li>Click 👍 or pick the right verdict on a few answers to teach the AI.</li>
+          <li>Click Yes or pick the right verdict on a few answers to teach the AI.</li>
         </ol>
       ),
     },
@@ -111,7 +111,7 @@ export default async function GuidePage({ params }: { params: Promise<{ id: stri
       body: (
         <ul>
           <li>Open <Link href={`${b}/trust`}>Trust report</Link> once you have 20+ checked answers per topic.</li>
-          <li>🟢 topics can be left to the AI, 🟡 need a weekly spot check, 🔴 need a person. Review a few verdicts in an audit (Agree / correct it) so the &quot;team agrees&quot; number is meaningful.</li>
+          <li>Topics marked &quot;Can decide alone&quot; can be left to the AI, &quot;weekly spot check&quot; topics need a quick look each week, and &quot;Human must approve&quot; topics need a person. Review a few verdicts in an audit (Agree / correct it) so the &quot;team agrees&quot; number is meaningful.</li>
         </ul>
       ),
     },
@@ -129,7 +129,7 @@ export default async function GuidePage({ params }: { params: Promise<{ id: stri
       title: "Train your own neural model", time: "10 min",
       body: (
         <ol>
-          <li>Review at least 20 answers in any audit (👍 or a correction). Include some good and some bad ones.</li>
+          <li>Review at least 20 answers in any audit (Yes or a correction). Include some good and some bad ones.</li>
           <li>Go to <Link href={`${b}/settings`}>Settings</Link> → <strong>Train model</strong>.</li>
           <li>Audits now rank answers by <em>your</em> definition of risk. Retrain whenever you have reviewed more answers.</li>
         </ol>
