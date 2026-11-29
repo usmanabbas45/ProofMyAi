@@ -1,6 +1,7 @@
 import { metaDescription } from "@/lib/meta";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./marketing.css";
 import { Analytics } from "@/components/analytics";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
