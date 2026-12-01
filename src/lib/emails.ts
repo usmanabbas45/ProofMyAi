@@ -7,7 +7,7 @@ import { SITE_URL, SUPPORT_EMAIL } from "./seo";
  * also reads well when clients invert colours). Every email has a plain-text version too.
  */
 
-const BRAND = "#5b4bf5";
+const BRAND = "#111827";
 const TEXT = "#0f1729";
 const MUTED = "#5b6478";
 const BORDER = "#e3e6ef";
@@ -39,7 +39,7 @@ export interface Block {
 
 function renderHtml(preheader: string, b: Block, footer: string): string {
   const p = (t: string) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:${TEXT};">${esc(t).replace(/\n/g, "<br>")}</p>`;
-  const icon = b.icon ? `<div style="width:52px;height:52px;line-height:52px;text-align:center;border-radius:14px;background:${b.badge?.bg ?? "#eeebff"};font-size:26px;margin:0 0 16px;">${b.icon}</div>` : "";
+  const icon = b.icon ? `<div style="width:52px;height:52px;line-height:52px;text-align:center;border-radius:14px;background:${b.badge?.bg ?? "#eef0f4"};font-size:26px;margin:0 0 16px;">${b.icon}</div>` : "";
   const badge = b.badge ? `<div style="display:inline-block;margin:0 0 14px;padding:4px 10px;border-radius:999px;background:${b.badge.bg};color:${b.badge.color};font-size:12px;font-weight:700;letter-spacing:.4px;">${esc(b.badge.text)}</div>` : "";
   const facts = b.facts?.length
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 18px;background:#f6f7fb;border:1px solid ${BORDER};border-radius:10px;">${b.facts
@@ -200,7 +200,7 @@ export function digestEmail(d: DigestData, unsubscribe?: { url: string; headers:
   const summary = d.openIncidents ? `${d.openIncidents} open incident${d.openIncidents === 1 ? "" : "s"} need${d.openIncidents === 1 ? "s" : ""} attention.` : "No open incidents. Everything looks healthy.";
   const mail = compose(`Weekly AI quality summary · ${d.projectName}`, `AI Health ${d.score ?? "–"}/100. ${summary}`, {
     icon: "📊",
-    badge: { text: "WEEKLY SUMMARY", color: BRAND, bg: "#eeebff" },
+    badge: { text: "WEEKLY SUMMARY", color: BRAND, bg: "#eef0f4" },
     title: `AI Health score: ${d.score ?? "–"}/100`,
     paragraphs: [`Here's how the AI systems in "${d.projectName}" performed over the last 7 days. ${summary}`],
     facts: [
@@ -220,7 +220,7 @@ export function digestEmail(d: DigestData, unsubscribe?: { url: string; headers:
 export function ticketReceivedEmail(code: string, subject: string, name: string | null): Mail {
   return compose(`We received your request · ${code}`, `Ticket ${code}: we'll reply within one business day.`, {
     icon: "🎫",
-    badge: { text: `TICKET ${code}`, color: BRAND, bg: "#eeebff" },
+    badge: { text: `TICKET ${code}`, color: BRAND, bg: "#eef0f4" },
     title: "We've got your message",
     paragraphs: [`Hi${name ? ` ${name}` : ""}, thanks for getting in touch. Your ticket "${subject}" is in our queue, and we usually reply within one business day.`, "To add details or screenshots, just reply to this email."],
     cta: { label: "Track your tickets", url: `${appUrl()}/app/support` },
@@ -230,7 +230,7 @@ export function ticketReceivedEmail(code: string, subject: string, name: string 
 export function ticketReplyEmail(code: string, subject: string, name: string | null, reply: string, closed: boolean, whatsapp: string): Mail {
   return compose(`Re: ${subject} · ${code}`, reply.slice(0, 120), {
     icon: closed ? "✅" : "💬",
-    badge: { text: closed ? `TICKET ${code} · SOLVED` : `TICKET ${code}`, color: closed ? "#0b7a52" : BRAND, bg: closed ? "#e3f7ee" : "#eeebff" },
+    badge: { text: closed ? `TICKET ${code} · SOLVED` : `TICKET ${code}`, color: closed ? "#0b7a52" : BRAND, bg: closed ? "#e3f7ee" : "#eef0f4" },
     title: `Reply to "${subject}"`,
     paragraphs: [`Hi${name ? ` ${name}` : ""},`],
     quote: reply,

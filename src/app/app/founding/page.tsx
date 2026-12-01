@@ -7,6 +7,7 @@ import { listProjects } from "@/lib/projects";
 import { FOUNDING_OFFER } from "@/lib/testimonials";
 import { logoutAction } from "../../(auth)/actions";
 import { claimFoundingAction } from "./actions";
+import { LogoMark } from "@/components/logo";
 
 export const metadata = { title: "Founding customer offer" };
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function FoundingPage({ searchParams }: { searchParams: Pro
   return (
     <div>
       <nav className="lp-nav">
-        <Link href="/app?new=1" className="logo"><span className="logo-mark" aria-hidden>✓</span>ProofMyAI</Link>
+        <Link href="/app?new=1" className="logo"><LogoMark />ProofMyAI</Link>
         <div className="row"><ThemeToggle /><form action={logoutAction}><button className="btn btn-ghost btn-sm">Log out</button></form></div>
       </nav>
       <main className="content" style={{ margin: "0 auto", maxWidth: 720 }}>

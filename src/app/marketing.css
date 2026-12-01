@@ -141,7 +141,6 @@
 .lp-page .site-header { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--border); }
 .lp-page .lp-nav { max-width: 1200px; padding: 12px 24px; }
 .lp-page .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
-.lp-page .logo-mark { width: 24px; height: 24px; border-radius: 6px; font-size: 13px; background: var(--primary-fill) !important; color: var(--primary-ink); box-shadow: none; }
 .lp-page .site-links { gap: 24px; font-weight: 500; font-size: 14px; }
 .lp-page .site-header .btn { height: 36px; padding: 0 16px; font-size: 14px; display: inline-flex; align-items: center; }
 .lp-page .site-footer { background: transparent; border-top: 1px solid var(--border); padding: 48px 24px 32px; }

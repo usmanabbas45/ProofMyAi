@@ -8,6 +8,7 @@ import { logoutAction } from "../../../(auth)/actions";
 import { VerifyBanner } from "@/components/verify-banner";
 import { SubmitButton } from "@/components/client";
 import { deleteDemoAction } from "../../demo-actions";
+import { LogoMark } from "@/components/logo";
 
 export default async function ProjectLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
   const user = await requireUser();
@@ -50,7 +51,7 @@ export default async function ProjectLayout({ children, params }: { children: Re
   return (
     <div className="shell">
       <aside className="sidebar">
-        <Link href="/app?new=1" className="logo"><span className="logo-mark">✓</span>ProofMyAI</Link>
+        <Link href="/app?new=1" className="logo"><LogoMark />ProofMyAI</Link>
         <ProjectSwitcher projects={accessibleProjects(user.id).map((p) => ({ id: p.id, name: p.role === "owner" ? p.name : `${p.name} (shared)` }))} current={project.id} />
         <div className="nav-label">Monitor</div>
         <NavLinks items={monitor} />

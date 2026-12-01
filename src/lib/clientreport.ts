@@ -90,7 +90,7 @@ export function clientReportEmail(r: ValueReport, opts: { brand: string; project
     {
       brand: opts.brand,
       icon: "🏆",
-      badge: { text: opts.freq === "monthly" ? "MONTHLY REPORT" : "WEEKLY REPORT", color: "#5b4bf5", bg: "#eeebff" },
+      badge: { text: opts.freq === "monthly" ? "MONTHLY REPORT" : "WEEKLY REPORT", color: "#0e7490", bg: "#e6f2f5" },
       title: r.highlights.length ? `${r.highlights.length} thing${r.highlights.length === 1 ? "" : "s"} caught for you ${when}` : `Your AI & automations ${when}`,
       paragraphs: [lead],
       ...(r.highlights.length ? { bullets: r.highlights.map((h) => `✅ ${h}`) } : {}),

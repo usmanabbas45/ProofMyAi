@@ -6,6 +6,7 @@ import { currentUser } from "@/lib/auth";
 import { COMPARISONS } from "@/lib/compare";
 import { SOLUTIONS, SUPPORT_EMAIL } from "@/lib/seo";
 import { DEVELOPER_NAME, DEVELOPER_URL, whatsappLink } from "@/lib/support";
+import { LogoMark } from "@/components/logo";
 
 export async function SiteHeader() {
   const user = await currentUser();
@@ -16,7 +17,7 @@ export async function SiteHeader() {
     <ScrollPerf />
     <header className="site-header">
       <nav className="lp-nav" aria-label="Main">
-        <Link href="/" className="logo" aria-label="ProofMyAI home"><span className="logo-mark" aria-hidden>✓</span>ProofMyAI</Link>
+        <Link href="/" className="logo" aria-label="ProofMyAI home"><LogoMark />ProofMyAI</Link>
         <div className="site-links">
           <Link href="/#features">Features</Link>
           <Link href="/solutions/ai-chatbot-monitoring">Solutions</Link>
@@ -48,7 +49,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-grid">
         <div>
-          <Link href="/" className="logo" style={{ padding: 0 }}><span className="logo-mark" aria-hidden>✓</span>ProofMyAI</Link>
+          <Link href="/" className="logo" style={{ padding: 0 }}><LogoMark />ProofMyAI</Link>
           <p className="sub" style={{ marginTop: 10, maxWidth: 280 }}>Quality monitoring for AI chatbots, AI agents, n8n/Make workflows, Google Sheets and CRMs. Prove your AI works.</p>
         </div>
         <div>

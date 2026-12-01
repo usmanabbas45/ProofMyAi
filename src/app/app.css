@@ -76,7 +76,6 @@ h1 { letter-spacing: -0.02em; }
 /* Sidebar */
 .sidebar { background: var(--sidebar-bg); padding: 16px 12px; gap: 2px; }
 .logo { font-weight: 600; font-size: 16px; }
-.logo-mark { width: 24px; height: 24px; border-radius: 6px; font-size: 13px; background: var(--primary-fill); color: var(--primary-ink); }
 .nav-label { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; padding: 20px 10px 6px; }
 .nav-link { height: 34px; padding: 0 10px; gap: 10px; border-radius: 8px; font-weight: 450; font-size: 14px;
   transition: background-color 140ms var(--ease), color 140ms var(--ease); }
@@ -120,3 +119,20 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px color-mix(in s
 .auth-card::before, .auth-card::after { content: none !important; animation: none !important; }
 .cx-hero-card:hover { transform: none; border-color: color-mix(in srgb, var(--text) 22%, transparent); }
 .cx-hero-card > span:empty { display: none; }
+
+/* Logo: the bubble-check mark in the text color, the check cut out in the surface behind it */
+.logo { gap: 8px; letter-spacing: -0.01em; }
+.logo-mark { width: 24px; height: 24px; flex: none; display: block; background: none !important; box-shadow: none !important; border-radius: 0;
+  color: var(--text); --logo-cut: var(--bg); }
+.sidebar .logo-mark { --logo-cut: var(--sidebar-bg); }
+.card .logo-mark, .auth-card .logo-mark { --logo-cut: var(--surface); }
+
+/* Sign-in pages: no glow blobs behind the card */
+.auth-glow, .auth-wrap::before, .auth-wrap::after { display: none !important; }
+.auth-card { box-shadow: var(--shadow) !important; }
+/* Decorative washes off in every theme (matches the specificity of the theme blocks in globals.css) */
+:root:not([data-theme="light"]), :root[data-theme="dark"], :root[data-theme="light"] {
+  --aurora-1: transparent; --aurora-2: transparent; --aurora-3: transparent;
+  --orb-a: transparent; --orb-b: transparent; --orb-c: transparent; --grid-dot: transparent; --grid-line: transparent; --band: transparent;
+  --hover-glow: none; --heading-grad: none;
+}
