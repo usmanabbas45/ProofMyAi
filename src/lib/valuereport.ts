@@ -81,7 +81,7 @@ export function valueNumbers(projectId: number, p: Period): ValueNumbers {
         WHERE project_id = ? AND status = 'rejected' AND auto = 0 AND amount > 0 AND datetime(decided_at) BETWEEN ${IN} GROUP BY 1 ORDER BY 2 DESC`, projectId, ...range,
     ),
     workflowRunsWatched: n(`SELECT COUNT(*) AS n FROM workflow_runs WHERE project_id = ? AND datetime(started_at) BETWEEN ${IN}`, projectId, ...range),
-    silentFailures: inc(" AND code IN ('SILENT_FAILURE', 'EMPTY_OUTPUT', 'ITEMS_DROPPED', 'VOLUME_DROP', 'WORKFLOW_STOPPED', 'HEARTBEAT_MISSED', 'CRM_NO_NEW_RECORDS', 'SHEET_STALE')"),
+    silentFailures: inc(" AND code IN ('SILENT_FAILURE', 'EMPTY_OUTPUT', 'ITEMS_DROPPED', 'VOLUME_DROP', 'WORKFLOW_STOPPED', 'TEST_RECORD_LOST', 'HEARTBEAT_MISSED', 'CRM_NO_NEW_RECORDS', 'SHEET_STALE')"),
     workflowFailures: inc(" AND module = 'workflows'"),
     problemsCaught: inc(""),
     problemsResolved: inc(" AND resolved = 1"),

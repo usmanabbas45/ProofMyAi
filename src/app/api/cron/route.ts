@@ -19,6 +19,7 @@ import { runDueMonitors } from "@/lib/uptime";
 import { runDueSheets } from "@/lib/sheets";
 import { expireApprovals } from "@/lib/approvals";
 import { checkHeartbeats } from "@/lib/heartbeats";
+import { runDueTestRecords } from "@/lib/testrecords";
 import { qualityChecks } from "@/lib/drift";
 import { pollAllCrms } from "@/lib/crm/monitor";
 import { purgeOldErrors } from "@/lib/monitoring";
@@ -67,6 +68,7 @@ async function runAll(started: number) {
   }
   expireApprovals();
   await checkHeartbeats();
+  const testRecords = await runDueTestRecords();
   const suites = await runDueSuites();
   const digests = await sendDueDigests();
   const clientReports = await sendDueClientReports();
@@ -85,5 +87,5 @@ async function runAll(started: number) {
   const founding = await processFoundingPeriods();
   recordDailyMetrics();
   recordCronRun(true);
-  return Response.json({ ok: true, projects: projects.length, testSuitesRun: suites, digestsSent: digests, clientReportsSent: clientReports, welcomeEmails, renewalReminders, referralRewards, testsGenerated, chatSources, unansweredAlerted: noReply, uptimeChecks, sheetChecks, watchAlerts, selfTests, purged, founding, ms: Date.now() - started });
+  return Response.json({ ok: true, projects: projects.length, testSuitesRun: suites, digestsSent: digests, clientReportsSent: clientReports, welcomeEmails, renewalReminders, referralRewards, testsGenerated, chatSources, unansweredAlerted: noReply, uptimeChecks, sheetChecks, watchAlerts, testRecords, selfTests, purged, founding, ms: Date.now() - started });
 }

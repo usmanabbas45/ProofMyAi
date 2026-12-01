@@ -42,6 +42,7 @@ import { addWatch, backtest, WATCH_MODULES, type WatchModule } from "@/lib/watch
 import { translateWatch } from "@/lib/watchparse";
 import { runSelfTest } from "@/lib/selftest";
 import { acceptPolicyChange, dismissPolicyChange } from "@/lib/policywatch";
+import { addTestRecord, sendTestRecord, type TestRecord } from "@/lib/testrecords";
 
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 
@@ -1025,6 +1026,44 @@ export async function deleteHeartbeatAction(form: FormData) {
   run("DELETE FROM job_heartbeats WHERE id = ? AND project_id = ?", id, p.id);
   resolveIncidents(p.id, `hb:${id}`);
   done(`/app/p/${p.id}/workflows`, { ok: "Heartbeat deleted." });
+}
+
+// ---------- Test records ----------
+
+export async function addTestRecordAction(form: FormData) {
+  const p = await project(form);
+  const back = `/app/p/${p.id}/workflows`;
+  if ((get<{ n: number }>("SELECT COUNT(*) AS n FROM test_records WHERE project_id = ?", p.id)?.n ?? 0) >= 10) done(back, { error: "Up to 10 test records per project." });
+  const name = str(form, "name", 100);
+  let url = str(form, "trigger_url", 2000);
+  if (!name || !url) done(back, { error: "Give the workflow a name and paste its trigger (webhook) URL." });
+  if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
+  try {
+    await assertPublicUrl(url);
+  } catch (err) {
+    done(back, { error: err instanceof Error ? err.message : "Enter a valid public URL." });
+  }
+  const t = addTestRecord(p.id, name, url, Number(str(form, "every_min")), Number(str(form, "timeout_min")));
+  const ok = await sendTestRecord(t);
+  done(back, ok
+    ? { ok: `Test record sent to "${name}". Add the return call at the end of the workflow (steps below) and it will show "Came through".` }
+    : { error: `Added, but the first test record couldn't be sent. Check the trigger URL and that the workflow is active.` });
+}
+
+export async function sendTestRecordAction(form: FormData) {
+  const p = await project(form);
+  const t = get<TestRecord>("SELECT * FROM test_records WHERE id = ? AND project_id = ?", Number(form.get("trId")), p.id);
+  if (!t) done(`/app/p/${p.id}/workflows`, { error: "Test record not found." });
+  const ok = await sendTestRecord(t!);
+  done(`/app/p/${p.id}/workflows`, ok ? { ok: "Sent. Waiting for it to reach the last step." } : { error: "The trigger URL refused the test record." });
+}
+
+export async function deleteTestRecordAction(form: FormData) {
+  const p = await project(form);
+  const id = Number(form.get("trId"));
+  run("DELETE FROM test_records WHERE id = ? AND project_id = ?", id, p.id);
+  resolveIncidents(p.id, `tr:${id}`);
+  done(`/app/p/${p.id}/workflows`, { ok: "Test record deleted." });
 }
 
 // ---------- CRM monitoring ----------
