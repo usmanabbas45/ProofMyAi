@@ -7,6 +7,7 @@ import { Captcha } from "@/components/captcha";
 import { StrengthMeter } from "@/components/password";
 import type { CaptchaConfig } from "@/lib/captcha";
 import type { AuthState } from "./actions";
+import { LogoMark } from "@/components/logo";
 
 export function PasswordInput({ id = "password", name = "password", autoComplete, label, hint, strength = false }: {
   id?: string; name?: string; autoComplete: string; label: string; hint?: string; strength?: boolean;
@@ -40,7 +41,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
     <main className="auth-wrap">
       <div className="auth-glow" aria-hidden />
       <div className="card auth-card">
-        <Link href="/" className="logo" aria-label="ProofMyAI home"><span className="logo-mark" aria-hidden>✓</span>ProofMyAI</Link>
+        <Link href="/" className="logo" aria-label="ProofMyAI home"><LogoMark />ProofMyAI</Link>
         <h1 style={{ fontSize: 22 }}>{title}</h1>
         <p className="sub">{subtitle}</p>
         {children}

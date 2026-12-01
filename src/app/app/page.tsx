@@ -9,6 +9,7 @@ import { projectHealth } from "@/lib/health";
 import { accessibleProjects, createProject } from "@/lib/projects";
 import { logoutAction } from "../(auth)/actions";
 import { VerifyBanner } from "@/components/verify-banner";
+import { LogoMark } from "@/components/logo";
 
 export const metadata = { title: "Projects" };
 
@@ -30,7 +31,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   return (
     <div>
       <nav className="lp-nav">
-        <Link href="/" className="logo"><span className="logo-mark">✓</span>ProofMyAI</Link>
+        <Link href="/" className="logo"><LogoMark />ProofMyAI</Link>
         <div className="row">
           {isAdmin(user.email) ? <Link href="/app/admin" className="sub">Admin</Link> : null}
           <Link href="/app/billing" className="sub">Billing</Link>

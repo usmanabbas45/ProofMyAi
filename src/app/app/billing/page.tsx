@@ -12,6 +12,7 @@ import { logoutAction } from "../../(auth)/actions";
 import { autoRenewAction, changePlanAction, portalAction } from "./actions";
 import { CheckoutButton } from "./CheckoutButton";
 import { referralStats } from "@/lib/referrals";
+import { LogoMark } from "@/components/logo";
 
 export const metadata = { title: "Plan & billing" };
 export const dynamic = "force-dynamic";
@@ -61,7 +62,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
   return (
     <div>
       <nav className="lp-nav">
-        <Link href="/app?new=1" className="logo"><span className="logo-mark" aria-hidden>✓</span>ProofMyAI</Link>
+        <Link href="/app?new=1" className="logo"><LogoMark />ProofMyAI</Link>
         <div className="row">
           <ThemeToggle />
           <form action={logoutAction}><button className="btn btn-ghost btn-sm">Log out</button></form>

@@ -12,6 +12,7 @@ import QRCode from "qrcode";
 import { otpauthUrl, pendingSecret, recoveryCodesLeft, twoFactorEnabled } from "@/lib/twofactor";
 import { changePasswordAction, deleteAccountAction, disableTwoFactorAction, signOutOthersAction, startTwoFactorAction } from "./actions";
 import { TwoFactorConfirm } from "./TwoFactorConfirm";
+import { LogoMark } from "@/components/logo";
 
 export const metadata = { title: "Account" };
 
@@ -31,7 +32,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   return (
     <div>
       <nav className="lp-nav">
-        <Link href="/app?new=1" className="logo"><span className="logo-mark" aria-hidden>✓</span>ProofMyAI</Link>
+        <Link href="/app?new=1" className="logo"><LogoMark />ProofMyAI</Link>
         <div className="row">
           <ThemeToggle />
           <form action={logoutAction}><button className="btn btn-ghost btn-sm">Log out</button></form>

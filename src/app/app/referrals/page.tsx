@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { listProjects } from "@/lib/projects";
 import { MAX_PER_YEAR, referralStats, refLink } from "@/lib/referrals";
 import { logoutAction } from "../../(auth)/actions";
+import { LogoMark } from "@/components/logo";
 
 export const metadata = { title: "Invite & earn" };
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ export default async function ReferralsPage() {
   return (
     <div>
       <nav className="lp-nav">
-        <Link href="/app?new=1" className="logo"><span className="logo-mark" aria-hidden>✓</span>ProofMyAI</Link>
+        <Link href="/app?new=1" className="logo"><LogoMark />ProofMyAI</Link>
         <div className="row">
           <ThemeToggle />
           <form action={logoutAction}><button className="btn btn-ghost btn-sm">Log out</button></form>

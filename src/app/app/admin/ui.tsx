@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/client";
 import { logoutAction } from "../../(auth)/actions";
+import { LogoMark } from "@/components/logo";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div>
       <nav className="lp-nav" style={{ flexWrap: "wrap", gap: 10 }}>
         <div className="row">
-          <Link href="/app/admin" className="logo"><span className="logo-mark" aria-hidden>✓</span>ProofMyAI</Link>
+          <Link href="/app/admin" className="logo"><LogoMark />ProofMyAI</Link>
           <span className="badge badge-bad">Admin</span>
         </div>
         <div className="row" style={{ flexWrap: "wrap", gap: 8 }}>
