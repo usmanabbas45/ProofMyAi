@@ -83,6 +83,41 @@ export const ago = (ms: number) => {
  * pattern from its last 50 runs: one that is rarely empty alerts on the first empty run; one that often has
  * nothing to do alerts only when the current run of empties is longer than any quiet spell it had before.
  */
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const WEEK_MIN = 7 * 24 * 60;
+
+/**
+ * The same hour of the same weekday (UTC, within an hour either side) over the last 5 weeks: in how many of those
+ * weeks did this workflow produce output? Null until there are 3 earlier weeks to compare with.
+ */
+export function weeklySlot(projectId: number, r: { platform: string; workflow_id: string; execution_id: string; started_at: string }):
+  { weeks: number; withOutput: number; typical: number; day: string } | null {
+  const at = new Date(r.started_at);
+  if (Number.isNaN(at.getTime())) return null;
+  const mow = at.getUTCDay() * 1440 + at.getUTCHours() * 60 + at.getUTCMinutes();
+  const rows = all<{ output_items: number; started_at: string }>(
+    `SELECT output_items, started_at FROM (
+       SELECT output_items, started_at,
+         ABS(CAST(strftime('%w', started_at) AS INTEGER) * 1440 + CAST(strftime('%H', started_at) AS INTEGER) * 60 + CAST(strftime('%M', started_at) AS INTEGER) - ?) AS d
+       FROM workflow_runs WHERE project_id = ? AND platform = ? AND workflow_id = ? AND status = 'success'
+         AND output_items IS NOT NULL AND execution_id <> ? AND started_at >= ? AND started_at <= ?
+     ) WHERE MIN(d, ${WEEK_MIN} - d) <= 60`,
+    mow, projectId, r.platform, r.workflow_id, r.execution_id,
+    new Date(at.getTime() - 36 * 86400000).toISOString(), new Date(at.getTime() - 3 * 86400000).toISOString(),
+  );
+  const byWeek = new Map<number, number[]>();
+  for (const row of rows) {
+    const w = Math.round((at.getTime() - Date.parse(row.started_at)) / (7 * 86400000));
+    if (w < 1) continue;
+    byWeek.set(w, [...(byWeek.get(w) ?? []), row.output_items]);
+  }
+  if (byWeek.size < 3) return null;
+  const weeks = [...byWeek.values()];
+  const withOutput = weeks.filter((items) => items.some((n) => n > 0)).length;
+  const typical = median(weeks.flat().filter((n) => n > 0));
+  return { weeks: weeks.length, withOutput, typical, day: DAYS[at.getUTCDay()] };
+}
+
 export function judgeEmptyRun(projectId: number, r: { platform: string; workflow_id: string; execution_id: string; started_at: string }):
   { alert: boolean; reason: string } {
   const history = all<{ output_items: number; started_at: string }>(
@@ -93,6 +128,12 @@ export function judgeEmptyRun(projectId: number, r: { platform: string; workflow
   const lastGood = history.find((h) => h.output_items > 0);
   const lastGoodText = lastGood ? ` Last run with output: ${ago(Date.parse(r.started_at) - Date.parse(lastGood.started_at))} earlier (${lastGood.output_items} items).` : "";
   const hint = " If there was simply nothing to process, send input_items: 0 with the run and ProofMyAI will treat it as a quiet run.";
+  // Same time last week: a Sunday that is always empty is normal; a Tuesday noon that always has orders is not.
+  const week = weeklySlot(projectId, r);
+  if (week && week.withOutput / week.weeks >= 0.75) {
+    return { alert: true, reason: `At this time on ${week.day}s it usually has output (${week.withOutput} of the last ${week.weeks} weeks, about ${week.typical} items).${lastGoodText}` };
+  }
+  if (week && week.withOutput / week.weeks <= 0.25) return { alert: false, reason: "" };
   if (history.length < 5) return { alert: true, reason: `Reported success with 0 output items.${lastGoodText}${hint}` };
 
   let streak = 1;

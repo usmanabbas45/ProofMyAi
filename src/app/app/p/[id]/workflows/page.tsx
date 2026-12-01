@@ -7,7 +7,8 @@ import { projectAccess } from "@/lib/projects";
 import { workflowSnippets } from "@/lib/snippets";
 import { truncate } from "@/lib/text";
 import { everyLabel, HEARTBEAT_EVERY, type Heartbeat } from "@/lib/heartbeats";
-import { addHeartbeatAction, addWorkflowSourceAction, deleteHeartbeatAction, deleteSourceAction, pollNowAction } from "../actions";
+import { addHeartbeatAction, addTestRecordAction, addWorkflowSourceAction, deleteHeartbeatAction, deleteSourceAction, deleteTestRecordAction, pollNowAction, sendTestRecordAction } from "../actions";
+import { TEST_RECORD_EVERY, TEST_RECORD_TIMEOUT, type TestRecord } from "@/lib/testrecords";
 
 export const metadata = { title: "n8n & Make" };
 
@@ -38,8 +39,10 @@ export default async function WorkflowsPage({ params, searchParams }: { params: 
   const sn = workflowSnippets(process.env.APP_URL || "http://localhost:3000", p.api_key);
   const pid = <input type="hidden" name="projectId" value={p.id} />;
   const beats = all<Heartbeat>("SELECT * FROM job_heartbeats WHERE project_id = ? ORDER BY id", p.id);
+  const records = all<TestRecord>("SELECT * FROM test_records WHERE project_id = ? ORDER BY id", p.id);
   const hbBase = `${(process.env.APP_URL || "https://proofmyai.com").replace(/\/+$/, "")}/api/hb`;
   const HB = { new: ["muted", "waiting for first check-in"], up: ["ok", "on time"], late: ["bad", "late"], failed: ["bad", "reported a failure"] } as const;
+const TR: Record<TestRecord["status"], ["ok" | "bad" | "warn" | "muted", string]> = { new: ["muted", "Not sent yet"], waiting: ["warn", "Waiting"], ok: ["ok", "Came through"], failed: ["bad", "Lost"] };
   const rate = totals?.n ? Math.round(((totals.n - (totals.errors ?? 0)) / totals.n) * 100) : null;
 
   return (
@@ -123,6 +126,41 @@ export default async function WorkflowsPage({ params, searchParams }: { params: 
             <pre>{sn.curl}</pre><CopyButton text={sn.curl} />
           </details>
         </div>
+      </div>
+
+      <div className="card" id="test-records">
+        <div className="card-head"><div><h3>Test records</h3><span className="sub">For workflows whose real volume is too uneven to judge. On a schedule, ProofMyAI sends one known test record into the workflow&apos;s trigger and waits for it at the last step. If it goes in but never comes out, you get an alert, even when every run says &quot;success&quot;.</span></div></div>
+        {records.map((t) => (
+          <div key={t.id} className="row between" style={{ padding: "10px 0", borderTop: "1px solid var(--border)", flexWrap: "wrap", gap: 8 }}>
+            <div style={{ minWidth: 0 }}>
+              <strong>{t.name}</strong> <Badge tone={TR[t.status][0]}>{TR[t.status][1]}</Badge>
+              <div className="faint">Every {everyLabel(t.every_min)} · waits {t.timeout_min} min · last came through {timeAgo(t.last_ok_at)}{t.last_ms != null ? ` in ${Math.round(t.last_ms / 1000)}s` : ""}</div>
+              {t.last_error ? <div className="sub" style={{ color: "var(--bad)" }}>{t.last_error}</div> : null}
+              <div className="faint mono" style={{ fontSize: 12, overflow: "hidden", textOverflow: "ellipsis" }}>{t.trigger_url}</div>
+            </div>
+            <div className="row">
+              <form action={sendTestRecordAction}>{pid}<input type="hidden" name="trId" value={t.id} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="Sending…">Send now</SubmitButton></form>
+              <form action={deleteTestRecordAction}>{pid}<input type="hidden" name="trId" value={t.id} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="…" confirm={`Delete test record "${t.name}"?`}>Delete</SubmitButton></form>
+            </div>
+          </div>
+        ))}
+        <form action={addTestRecordAction} className="row" style={{ gap: 8, flexWrap: "wrap", marginTop: 12, alignItems: "flex-end" }}>
+          {pid}
+          <div className="field" style={{ margin: 0 }}><label htmlFor="tr-name">Workflow name</label><input id="tr-name" name="name" type="text" required maxLength={100} placeholder="Order sync" /></div>
+          <div className="field" style={{ margin: 0, flex: "1 1 260px" }}><label htmlFor="tr-url">Trigger (webhook) URL</label><input id="tr-url" name="trigger_url" type="url" required placeholder="https://you.app.n8n.cloud/webhook/order-sync" /></div>
+          <div className="field" style={{ margin: 0 }}><label htmlFor="tr-every">Send every</label>
+            <select id="tr-every" name="every_min" defaultValue="360">{TEST_RECORD_EVERY.map((m) => <option key={m} value={m}>{everyLabel(m)}</option>)}</select>
+          </div>
+          <div className="field" style={{ margin: 0 }}><label htmlFor="tr-timeout">Alert if not back in</label>
+            <select id="tr-timeout" name="timeout_min" defaultValue="15">{TEST_RECORD_TIMEOUT.map((m) => <option key={m} value={m}>{m} minutes</option>)}</select>
+          </div>
+          <SubmitButton className="btn btn-sm" pendingText="Adding…">Add test record</SubmitButton>
+        </form>
+        <ol className="faint" style={{ fontSize: 13, marginTop: 12, paddingLeft: 18 }}>
+          <li>ProofMyAI POSTs <code>{"{ \"proofmyai_test\": true, \"test_id\": \"tr_…\", \"return_url\": \"…\" }"}</code> to the trigger URL.</li>
+          <li>Let it run through the same steps as a real record, but put an IF node on <code>body.proofmyai_test</code> before anything a customer would see (sending emails, charging cards, writing to the real CRM).</li>
+          <li>At the last step, add an HTTP Request node (GET is fine) whose URL is <code>{"{{ $('Webhook').item.json.body.return_url }}"}</code>. n8n&apos;s Webhook node puts the posted fields under <code>body</code>. In Make, an HTTP module with the <code>return_url</code> from the webhook.</li>
+        </ol>
       </div>
 
       <div className="card" id="heartbeats">

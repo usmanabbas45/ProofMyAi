@@ -729,6 +729,22 @@ function migrate(db: DatabaseSync): void {
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (project_id, external_id)
   )`);
+  // Test records: ProofMyAI sends a known test record into a workflow's trigger and waits for it at the end.
+  db.exec(`CREATE TABLE IF NOT EXISTS test_records (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    trigger_url TEXT NOT NULL,
+    every_min INTEGER NOT NULL,
+    timeout_min INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'new',
+    pending_id TEXT UNIQUE,
+    sent_at TEXT,
+    last_ok_at TEXT,
+    last_ms INTEGER,
+    last_error TEXT,
+    created_at TEXT NOT NULL
+  )`);
   // Public accuracy benchmark runs (see lib/benchmark).
   db.exec(`CREATE TABLE IF NOT EXISTS benchmark_runs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

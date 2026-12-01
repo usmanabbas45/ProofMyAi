@@ -30,7 +30,7 @@ const FEATURE_GROUPS: { name: string; items: { title: string; text: string }[] }
     { title: "Learns your business", text: "Mark any verdict right or wrong. A neural network trained on your own feedback re-ranks risk so the answers that matter rise to the top." },
   ] },
   { name: "Automations and data", items: [
-    { title: "n8n & Make monitoring", text: "Connect n8n or Make in two minutes. Get alerted on failures, silent failures (success with zero output), stuck runs, workflows switched off or stopped, error spikes, sudden drops in output, and an expired API key." },
+    { title: "n8n & Make monitoring", text: "Connect n8n or Make in two minutes. Get alerted on failures, silent failures (success with zero output, judged against the same time last week, so a quiet Sunday stays quiet), stuck runs, workflows switched off or stopped, error spikes, sudden drops in output, and an expired API key. Test records send one known record through a workflow and alert if it never comes out." },
     { title: "Heartbeats & result checks", text: "Know when a scheduled job never ran, and when an agent says \"done\" but the CRM record isn't there. Plus alerts when quality drops after a model or prompt change." },
     { title: "CRM monitoring", text: "HubSpot, Salesforce, Pipedrive, Zoho, GoHighLevel and more, read-only. Know when leads stop arriving, come in without an email or owner, get duplicated, change in bulk or never get a follow-up." },
     { title: "Google Sheets watch", text: "Get an alert when a sheet your automations fill stops updating, shows #REF! or #N/A errors, or a key column comes in empty." },

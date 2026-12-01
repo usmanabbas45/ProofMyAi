@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { all, get, run } from "@/lib/db";
-import { median, periodicWorkflowChecks, recordWorkflowRun, recordWorkflowState, stoppedWorkflowChecks, stuckRunChecks } from "@/lib/workflows/monitor";
+import { median, periodicWorkflowChecks, weeklySlot, recordWorkflowRun, recordWorkflowState, stoppedWorkflowChecks, stuckRunChecks } from "@/lib/workflows/monitor";
 import { mapMakeLog, mapN8nExecution, pollSource } from "@/lib/workflows/pollers";
 import { freshDb } from "./helpers";
 
@@ -119,6 +119,37 @@ describe("empty runs: quiet spell or broken?", () => {
   it("still alerts while it has too little history to judge, with a hint", async () => {
     await send(0);
     expect(openSilent()[0].detail).toContain("send input_items: 0");
+  });
+});
+
+describe("same time last week", () => {
+  const openSilent = () => all<{ detail: string }>("SELECT detail FROM incidents WHERE project_id = ? AND code = 'SILENT_FAILURE' AND resolved = 0", projectId);
+  const start = Date.parse("2026-11-01T00:00:00Z"); // a Sunday
+  let n = 0;
+  const at = (hours: number) => new Date(start + hours * 3600000).toISOString();
+  const send = (hours: number, output: number) => recordWorkflowRun(projectId, {
+    platform: "n8n", workflow_id: "sync", workflow_name: "Order sync", execution_id: `w-${++n}`, status: "success", started_at: at(hours), output_items: output,
+  });
+  // Four weeks of hourly runs: Sundays always empty, every other day 20 orders an hour.
+  const history = async () => { for (let h = 0; h < 28 * 24; h++) await send(h, new Date(at(h)).getUTCDay() === 0 ? 0 : 20); };
+
+  it("stays quiet on a Sunday that is always empty", async () => {
+    await history();
+    run("UPDATE incidents SET resolved = 1 WHERE project_id = ?", projectId);
+    await send(28 * 24 + 12, 0); // Sunday 12:00, week 5
+    expect(openSilent()).toEqual([]);
+  });
+
+  it("alerts on a weekday noon that always has orders, and says why", async () => {
+    await history();
+    run("UPDATE incidents SET resolved = 1 WHERE project_id = ?", projectId);
+    await send(28 * 24 + 2 * 24 + 12, 0); // Tuesday 12:00, week 5
+    const [inc] = openSilent();
+    expect(inc.detail).toContain("At this time on Tuesdays it usually has output (4 of the last 4 weeks, about 20 items)");
+  });
+
+  it("needs three earlier weeks before it judges by the weekly pattern", () => {
+    expect(weeklySlot(projectId, { platform: "n8n", workflow_id: "sync", execution_id: "x", started_at: at(12) })).toBeNull();
   });
 });
 

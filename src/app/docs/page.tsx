@@ -20,6 +20,7 @@ const TOC = [
   ["approvals", "✋ POST /approvals (human approval)"],
   ["verify", "🔎 Verify results (POST /verify)"],
   ["heartbeats", "💓 Heartbeats (scheduled jobs)"],
+  ["test-records", "Test records (known record end to end)"],
   ["crm", "🗂️ CRM monitoring"],
   ["feedback", "👍 POST /feedback (customer ratings)"],
   ["agent-runs", "🤖 POST /agent-runs (AI agents)"],
@@ -214,6 +215,13 @@ jobs:
       <Code>{`curl -fsS https://proofmyai.com/api/hb/hb_your_token          # finished OK
 curl -fsS "https://proofmyai.com/api/hb/hb_your_token/fail?msg=disk%20full"   # report a failure now`}</Code>
       <p>If the check-in doesn&apos;t arrive within the schedule plus a grace period (20%, at least 5 minutes), you get an alert. It clears on the next check-in. No API key is needed: the URL is the secret, so keep it private.</p>
+
+      <h2 id="test-records">Test records: a known record, end to end</h2>
+      <p>When real volume is too uneven to judge (zero orders can be normal), let ProofMyAI send one known test record through the workflow on a schedule. Add one on the <em>n8n &amp; Make</em> page with the workflow&apos;s trigger (webhook) URL. ProofMyAI POSTs:</p>
+      <Code>{`{ "proofmyai_test": true, "test_id": "tr_…", "name": "Order sync",
+  "return_url": "https://proofmyai.com/api/tr/tr_…", "sent_at": "2026-12-01T10:00:00.000Z" }`}</Code>
+      <p>Let it run through the same steps as a real record, with an IF node on <code>proofmyai_test</code> before anything a customer would see. At the last step, call <code>return_url</code> (GET or POST). In n8n the Webhook node puts the fields under <code>body</code>, so the URL is <code>{"{{ $('Webhook').item.json.body.return_url }}"}</code>. If the call doesn&apos;t arrive within the time you chose (5, 15 or 60 minutes), you get an alert, even when the run itself says &quot;success&quot;. If the trigger URL refuses the record, you get an alert straight away.</p>
+      <p>Empty runs are also judged against the same hour of the same weekday over the last 5 weeks: once there are 3 earlier weeks, a run that is empty when that slot usually has output alerts, and one that is empty when that slot is usually quiet does not.</p>
 
       <h2 id="crm">🗂️ CRM monitoring</h2>
       <p>Connect your CRM on the <em>CRM</em> page. It&apos;s read-only, and ProofMyAI stores only hashes and filled/empty flags, never names, emails or phone numbers. Direct connectors: <b>HubSpot, Salesforce, Pipedrive, Zoho CRM, GoHighLevel, Freshsales, Close, ActiveCampaign and Microsoft Dynamics 365</b>, checked every 15 minutes. You get alerts when new leads stop arriving (learned from your CRM&apos;s rhythm), new records miss an email/phone or owner, duplicates appear, hundreds of records change at once, leads aren&apos;t contacted in time, or the connection fails.</p>

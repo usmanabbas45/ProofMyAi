@@ -4,6 +4,7 @@ import { checkCronHealth, reportError } from "./lib/monitoring";
 import { runDueMonitors } from "./lib/uptime";
 import { runDueSheets } from "./lib/sheets";
 import { checkHeartbeats } from "./lib/heartbeats";
+import { runDueTestRecords } from "./lib/testrecords";
 import { recoverFromLostSecret, reencryptStoredSecrets, unreadableSecrets } from "./lib/keyrotation";
 
 // After an APP_SECRET rotation, move every stored credential onto the new secret before anything else runs.
@@ -41,6 +42,7 @@ if (process.env.DISABLE_BACKGROUND_TIMERS !== "1") {
       await step("uptime", runDueMonitors);
       await step("sheets", runDueSheets);
       await step("heartbeats", checkHeartbeats);
+      await step("test-records", () => runDueTestRecords());
       await step("cron-watchdog", checkCronHealth);
       if (backupDue()) await step("backup", runBackup);
     } finally {
