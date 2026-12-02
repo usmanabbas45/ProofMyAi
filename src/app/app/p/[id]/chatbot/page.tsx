@@ -8,7 +8,8 @@ import { requireUser } from "@/lib/auth";
 import { all } from "@/lib/db";
 import { judgeProvider, llmAvailable } from "@/lib/judge/llm";
 import { projectAccess } from "@/lib/projects";
-import { addKbDocAction, addRuleAction, deleteAuditAction, deleteKbDocAction, deleteRuleAction, importKbUrlAction, policyChangeAction, startAuditAction } from "../actions";
+import { addKbDocAction, addRuleAction, deleteAuditAction, deleteKbDocAction, deleteRuleAction, importKbUrlAction, policyChangeAction, recheckArticleAction, startAuditAction } from "../actions";
+import { latestRecheck, RECHECK_DAYS, type RecheckItem, type StaleTest } from "@/lib/policyrecheck";
 import { policyDiff } from "@/lib/policywatch";
 import { Sparkline } from "@/components/charts";
 import { projectRules, RULE_KINDS } from "@/lib/rules";
@@ -113,14 +114,40 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
                             </div>
                           );
                         })() : null}
+                        {(() => {
+                          const rc = latestRecheck(p.id, d.id);
+                          if (!rc) return null;
+                          if (rc.status === "running") return <div className="sub" style={{ marginTop: 6 }}>Re-checking recent answers against v{rc.version}…</div>;
+                          if (rc.status === "failed") return <div className="sub" style={{ marginTop: 6, color: "var(--bad)" }}>Re-check failed: {rc.error}</div>;
+                          const wrong = JSON.parse(rc.items_json) as RecheckItem[];
+                          const stale = JSON.parse(rc.stale_tests_json) as StaleTest[];
+                          return (
+                            <div style={{ marginTop: 6 }}>
+                              <div className="sub">
+                                Re-checked {timeAgo(rc.finished_at)} against v{rc.version}: {rc.checked} answer{rc.checked === 1 ? "" : "s"} from the last {RECHECK_DAYS} days,{" "}
+                                {rc.now_wrong ? <strong style={{ color: "var(--bad)" }}>{rc.now_wrong} no longer correct</strong> : "all still correct"}
+                                {rc.tests_run ? ` · tests ${rc.tests_run - rc.tests_failed}/${rc.tests_run} passed` : ""}
+                                {stale.length ? ` · ${stale.length} test question${stale.length === 1 ? "" : "s"} still expect the old policy` : ""}
+                              </div>
+                              {wrong.slice(0, 3).map((w) => <div key={w.itemId} className="faint" style={{ fontSize: 12.5 }}>&ldquo;{w.question}&rdquo;: {w.reason}</div>)}
+                            </div>
+                          );
+                        })()}
                       </td>
                       <td className="faint">{Math.ceil(d.chars / 1000)}k chars</td>
                       <td style={{ textAlign: "right" }}>
+                        <div className="row" style={{ justifyContent: "flex-end", gap: 6 }}>
+                        <form action={recheckArticleAction}>
+                          <input type="hidden" name="projectId" value={p.id} />
+                          <input type="hidden" name="docId" value={d.id} />
+                          <SubmitButton className="btn btn-ghost btn-sm" pendingText="…">Re-check answers</SubmitButton>
+                        </form>
                         <form action={deleteKbDocAction}>
                           <input type="hidden" name="projectId" value={p.id} />
                           <input type="hidden" name="docId" value={d.id} />
                           <SubmitButton className="btn btn-ghost btn-sm" pendingText="…" confirm={`Remove "${d.title}"?`}>Remove</SubmitButton>
                         </form>
+                        </div>
                       </td>
                     </tr>
                   ))}

@@ -21,6 +21,7 @@ const TOC = [
   ["verify", "🔎 Verify results (POST /verify)"],
   ["heartbeats", "💓 Heartbeats (scheduled jobs)"],
   ["test-records", "Test records (known record end to end)"],
+  ["policy-changes", "When a policy page changes"],
   ["crm", "🗂️ CRM monitoring"],
   ["feedback", "👍 POST /feedback (customer ratings)"],
   ["agent-runs", "🤖 POST /agent-runs (AI agents)"],
@@ -222,6 +223,15 @@ curl -fsS "https://proofmyai.com/api/hb/hb_your_token/fail?msg=disk%20full"   # 
   "return_url": "https://proofmyai.com/api/tr/tr_…", "sent_at": "2026-12-01T10:00:00.000Z" }`}</Code>
       <p>Let it run through the same steps as a real record, with an IF node on <code>proofmyai_test</code> before anything a customer would see. At the last step, call <code>return_url</code> (GET or POST). In n8n the Webhook node puts the fields under <code>body</code>, so the URL is <code>{"{{ $('Webhook').item.json.body.return_url }}"}</code>. If the call doesn&apos;t arrive within the time you chose (5, 15 or 60 minutes), you get an alert, even when the run itself says &quot;success&quot;. If the trigger URL refuses the record, you get an alert straight away.</p>
       <p>Empty runs are also judged against the same hour of the same weekday over the last 5 weeks: once there are 3 earlier weeks, a run that is empty when that slot usually has output alerts, and one that is empty when that slot is usually quiet does not.</p>
+
+      <h2 id="policy-changes">When a policy page changes</h2>
+      <p>Help articles imported from your website are re-read about once a day. When a page changes in a meaningful way (not just a date or a footer), you get a &quot;policy changed&quot; alert showing what was removed and added. Click <em>Update</em> on the article in <em>Chatbot audits → Knowledge base</em> and ProofMyAI straight away:</p>
+      <ul>
+        <li>re-checks the last 7 days of answers that relied on that article (up to 40) against the new version, and alerts if any that were right before are wrong now,</li>
+        <li>lists test questions whose expected answer still quotes the old policy (for example &quot;30 days&quot; after the window moved to 14),</li>
+        <li>re-runs your chatbot tests instead of waiting for the nightly run.</li>
+      </ul>
+      <p>The result shows under the article. You can also click <em>Re-check answers</em> on any article after editing it yourself. Earlier results are kept as they were: each answer records the article version it was checked against.</p>
 
       <h2 id="crm">🗂️ CRM monitoring</h2>
       <p>Connect your CRM on the <em>CRM</em> page. It&apos;s read-only, and ProofMyAI stores only hashes and filled/empty flags, never names, emails or phone numbers. Direct connectors: <b>HubSpot, Salesforce, Pipedrive, Zoho CRM, GoHighLevel, Freshsales, Close, ActiveCampaign and Microsoft Dynamics 365</b>, checked every 15 minutes. You get alerts when new leads stop arriving (learned from your CRM&apos;s rhythm), new records miss an email/phone or owner, duplicates appear, hundreds of records change at once, leads aren&apos;t contacted in time, or the connection fails.</p>

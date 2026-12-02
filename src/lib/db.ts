@@ -729,6 +729,24 @@ function migrate(db: DatabaseSync): void {
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (project_id, external_id)
   )`);
+  // Re-checks of recent answers after a help article changed (see lib/policyrecheck.ts).
+  db.exec(`CREATE TABLE IF NOT EXISTS policy_rechecks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    doc_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'running',
+    checked INTEGER NOT NULL DEFAULT 0,
+    now_wrong INTEGER NOT NULL DEFAULT 0,
+    items_json TEXT NOT NULL DEFAULT '[]',
+    stale_tests_json TEXT NOT NULL DEFAULT '[]',
+    tests_run INTEGER NOT NULL DEFAULT 0,
+    tests_failed INTEGER NOT NULL DEFAULT 0,
+    error TEXT,
+    created_at TEXT NOT NULL,
+    finished_at TEXT
+  )`);
   // Test records: ProofMyAI sends a known test record into a workflow's trigger and waits for it at the end.
   db.exec(`CREATE TABLE IF NOT EXISTS test_records (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
