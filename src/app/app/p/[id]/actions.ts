@@ -41,8 +41,10 @@ import { providerById } from "@/lib/crm/providers";
 import { addWatch, backtest, WATCH_MODULES, type WatchModule } from "@/lib/watches";
 import { translateWatch } from "@/lib/watchparse";
 import { runSelfTest } from "@/lib/selftest";
-import { acceptPolicyChange, dismissPolicyChange } from "@/lib/policywatch";
+import { acceptPolicyChange, dismissPolicyChange, policyDiff } from "@/lib/policywatch";
+import { reportError } from "@/lib/monitoring";
 import { addTestRecord, sendTestRecord, type TestRecord } from "@/lib/testrecords";
+import { runRecheck, startRecheck } from "@/lib/policyrecheck";
 
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 
@@ -149,8 +151,32 @@ export async function policyChangeAction(form: FormData) {
   const p = await project(form);
   const path = `/app/p/${p.id}/chatbot`;
   const docId = Number(form.get("docId"));
-  const ok = form.get("decision") === "accept" ? acceptPolicyChange(p.id, docId) : dismissPolicyChange(p.id, docId);
-  done(path, ok ? { ok: form.get("decision") === "accept" ? "Article updated to the new version. Update your bot's knowledge too, then run your chatbot tests." : "Kept the current version. This change won't be alerted again." } : { error: "That change was already handled." });
+  const accept = form.get("decision") === "accept";
+  const before = accept ? get<{ content: string; pending_content: string | null }>("SELECT content, pending_content FROM kb_docs WHERE id = ? AND project_id = ?", docId, p.id) : undefined;
+  const ok = accept ? acceptPolicyChange(p.id, docId) : dismissPolicyChange(p.id, docId);
+  if (ok && accept && before?.pending_content) {
+    const diff = policyDiff(before.content, before.pending_content);
+    startRecheckInBackground(p.id, docId, diff);
+  }
+  done(path, ok
+    ? { ok: accept ? "Article updated to the new version. Re-checking the last 7 days of answers and re-running your chatbot tests now. Update your bot's knowledge too." : "Kept the current version. This change won't be alerted again." }
+    : { error: "That change was already handled." });
+}
+
+/** Re-grades recent answers that relied on this article, without blocking the page (see lib/policyrecheck.ts). */
+function startRecheckInBackground(projectId: number, docId: number, diff?: { removed: string[]; added: string[] }) {
+  const id = startRecheck(projectId, docId);
+  if (!id) return false;
+  void runRecheck(id, { removed: diff?.removed, added: diff?.added }).catch((err) => reportError("policy-recheck", err));
+  return true;
+}
+
+export async function recheckArticleAction(form: FormData) {
+  const p = await project(form);
+  const path = `/app/p/${p.id}/chatbot`;
+  if (!rateLimit(`recheck:${p.id}`, 5, 3600000)) done(path, { error: "Please wait a little before re-checking again." });
+  const ok = startRecheckInBackground(p.id, Number(form.get("docId")));
+  done(path, ok ? { ok: "Re-checking the last 7 days of answers that relied on this article, and re-running your chatbot tests." } : { error: "Article not found." });
 }
 
 export async function deleteKbDocAction(form: FormData) {
