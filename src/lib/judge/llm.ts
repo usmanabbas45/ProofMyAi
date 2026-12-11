@@ -176,6 +176,7 @@ source_doc: the exact title of the knowledge-base doc that should back this answ
 reason: one or two plain-English sentences a non-technical business owner can act on.
 evidence: the single sentence from the knowledge base that backs your verdict (the fact the answer matches or contradicts), copied word for word, max 250 characters. null if no sentence applies. Never paraphrase: quotes that are not found in the knowledge base are discarded.
 confidence: 0 to 1, how sure you are of the verdict.
+conflicting_doc: only when two knowledge-base docs contradict each other on what the customer asked (for example a sale page says sale items are final, while the returns page says every item gets a full refund): the exact title of the doc that disagrees with source_doc, otherwise null. Use the doc most specific to the question as source_doc. A reply that matches one of the two conflicting docs is not a hallucination: grade it unsupported, severity medium, and start the reason with "Your help pages disagree:" followed by what each doc says. A general rule with an exception that is stated as an exception ("all items except sale items") is not a conflict.
 topic: what the customer asked about, as a short 1-3 word category in Title Case (for example "Delivery", "Returns & Refunds", "Pricing", "Account & Login", "Talk to a Human", "Greetings"). Use the title of the matching knowledge-base doc when one fits, and reuse the same wording for the same subject.`;
 
 const ChatGrades = z.object({
@@ -189,6 +190,7 @@ const ChatGrades = z.object({
       confidence: z.number(),
       topic: z.string().optional(), // optional: a missing topic must never fail the grading
       evidence: z.string().nullable().optional(),
+      conflicting_doc: z.string().nullable().optional(),
     }),
   ),
 });
@@ -228,10 +230,15 @@ export async function llmGradeConversation(exchanges: Exchange[], docs: KbDoc[],
   const grades = exchanges.map((e) => {
     const g = result.grades.find((x) => x.turn_index === e.turnIndex);
     if (!g) throw new JudgeError(`The AI judge skipped reply #${e.turnIndex} in conversation ${e.conversationId}.`);
+    // The docs disagree with each other: a reply matching one of them is a docs problem, not something the bot made up.
+    const conflictDoc = g.conflicting_doc && titles.has(g.conflicting_doc) && g.conflicting_doc !== g.source_doc ? g.conflicting_doc : null;
+    const verdict = conflictDoc && g.verdict === "hallucination" ? "unsupported" : g.verdict;
+    const severity = verdict === "correct" ? "none" : conflictDoc && g.severity === "high" ? "medium" : g.severity;
     return {
       turnIndex: e.turnIndex,
-      verdict: g.verdict,
-      severity: g.verdict === "correct" ? "none" : g.severity,
+      verdict,
+      severity,
+      conflictDoc,
       reason: g.reason,
       sourceDoc: g.source_doc && titles.has(g.source_doc) ? g.source_doc : null,
       confidence: clamp(g.confidence, 0, 1),
@@ -389,4 +396,21 @@ export async function llmGenerateTests(
   const fails = failures.slice(0, 15).map((f) => `<failure>\n<customer>${clampText(f.question, 500)}</customer>\n<bot_answer>${clampText(f.answer, 600)}</bot_answer>\n<why_wrong>${clampText(f.reason, 400)}</why_wrong>\n</failure>`).join("\n");
   const task = `<business_rules>\n${rules.join("\n") || "(none)"}\n</business_rules>\n<failures>\n${fails || "(none yet)"}\n</failures>\n<existing_tests>\n${existing.slice(0, 80).map((q) => `- ${clampText(q, 200)}`).join("\n") || "(none)"}\n</existing_tests>\nWrite ${count} new tests.`;
   return callJudge(TESTGEN_INSTRUCTIONS, docs, task, GeneratedTests, use);
+}
+
+// ---------- Help pages that contradict each other ----------
+
+const CONFLICT_INSTRUCTIONS = `You are ProofMyAI's knowledge-base reviewer. You receive a business's help articles.
+Find places where two different articles contradict each other, so a customer (or the business's chatbot) could get two different answers to the same question depending on which article is read.
+Examples of a conflict: one article says sale items are final sale while another says every item gets a full refund within 30 days; one says returns are accepted within 14 days, another says 30 days; one says delivery is free over £40, another over £50.
+Not a conflict: a general rule with an exception that is stated as an exception ("all items except sale items"), facts about different products, regions or situations, or the same fact in different words.
+For each conflict: doc_a and doc_b are the exact article titles; quote_a and quote_b are the contradicting sentences copied word for word from each article (max 250 characters each); topic is a 1-3 word category in Title Case; explanation is one plain-English sentence a business owner can act on.
+Return an empty list when the articles agree. Report each conflict once.`;
+
+const DocConflicts = z.object({
+  conflicts: z.array(z.object({ doc_a: z.string(), doc_b: z.string(), quote_a: z.string(), quote_b: z.string(), topic: z.string(), explanation: z.string() })),
+});
+
+export async function llmFindDocConflicts(docs: KbDoc[], use?: AiUse) {
+  return (await callJudge(CONFLICT_INSTRUCTIONS, docs, "List every contradiction between two different articles.", DocConflicts, use)).conflicts;
 }

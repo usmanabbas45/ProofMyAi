@@ -8,7 +8,8 @@ import { requireUser } from "@/lib/auth";
 import { all } from "@/lib/db";
 import { judgeProvider, llmAvailable } from "@/lib/judge/llm";
 import { projectAccess } from "@/lib/projects";
-import { addKbDocAction, addRuleAction, deleteAuditAction, deleteKbDocAction, deleteRuleAction, importKbUrlAction, policyChangeAction, recheckArticleAction, startAuditAction } from "../actions";
+import { addKbDocAction, addRuleAction, deleteAuditAction, deleteKbDocAction, deleteRuleAction, importKbUrlAction, policyChangeAction, recheckArticleAction, startAuditAction, checkConflictsAction, dismissConflictAction } from "../actions";
+import { openConflicts } from "@/lib/docconflicts";
 import { latestRecheck, RECHECK_DAYS, type RecheckItem, type StaleTest } from "@/lib/policyrecheck";
 import { policyDiff } from "@/lib/policywatch";
 import { Sparkline } from "@/components/charts";
@@ -84,6 +85,34 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
             </details>
             <div style={{ marginTop: 12 }}><SubmitButton pendingText="Saving…">Add to knowledge base</SubmitButton></div>
           </form>
+          {(() => {
+            const conflicts = openConflicts(p.id);
+            if (!conflicts.length) return docs.length > 1 ? (
+              <form action={checkConflictsAction} className="row" style={{ marginTop: 12, gap: 8 }}>
+                <input type="hidden" name="projectId" value={p.id} />
+                <span className="faint" style={{ fontSize: 13 }}>Pages are compared with each other whenever they change.</span>
+                <SubmitButton className="btn btn-ghost btn-sm" pendingText="Checking…">Check pages for conflicts</SubmitButton>
+              </form>
+            ) : null;
+            return (
+              <div className="alert alert-warn" style={{ marginTop: 16 }} id="conflicts">
+                <strong>Your help pages disagree in {conflicts.length} place{conflicts.length === 1 ? "" : "s"}.</strong>{" "}
+                Your bot can&apos;t be right while your own pages say different things. Fix one of the pages, then update your bot&apos;s knowledge too.
+                {conflicts.map((c) => (
+                  <div key={c.id} style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--border)" }}>
+                    <div className="sub"><strong>{c.topic}</strong>: {c.explanation}</div>
+                    <div className="evidence" style={{ marginTop: 6 }}><span className="evidence-label">{c.doc_a}</span>{c.quote_a}</div>
+                    <div className="evidence" style={{ marginTop: 6 }}><span className="evidence-label">{c.doc_b}</span>{c.quote_b}</div>
+                    <form action={dismissConflictAction} style={{ marginTop: 6 }}>
+                      <input type="hidden" name="projectId" value={p.id} />
+                      <input type="hidden" name="conflictId" value={c.id} />
+                      <SubmitButton className="btn btn-ghost btn-sm" pendingText="…">Not a conflict</SubmitButton>
+                    </form>
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
           {docs.length > 0 ? (
             <div className="table-wrap" style={{ marginTop: 16 }}>
               <table>

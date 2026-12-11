@@ -696,6 +696,8 @@ function migrate(db: DatabaseSync): void {
   addColumn(db, "kb_docs", "pending_since", "TEXT");
   addColumn(db, "kb_docs", "dismissed_hash", "TEXT");
   addColumn(db, "audit_items", "kb_version", "INTEGER");
+  addColumn(db, "audit_items", "conflict_doc", "TEXT");
+  addColumn(db, "projects", "kb_conflicts_hash", "TEXT");
   // Pages imported before versioning kept their address at the end of the text ("Source: https://…").
   for (const r of db.prepare("SELECT id, content FROM kb_docs WHERE source_url IS NULL AND content LIKE '%Source: http%'").all() as { id: number; content: string }[]) {
     const m = r.content.match(/\n\nSource: (https?:\/\/\S+)\s*$/);
@@ -728,6 +730,21 @@ function migrate(db: DatabaseSync): void {
     issues_json TEXT NOT NULL DEFAULT '[]',
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (project_id, external_id)
+  )`);
+  // Help pages that contradict each other (see lib/docconflicts.ts).
+  db.exec(`CREATE TABLE IF NOT EXISTS doc_conflicts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    fingerprint TEXT NOT NULL,
+    doc_a TEXT NOT NULL,
+    doc_b TEXT NOT NULL,
+    quote_a TEXT NOT NULL,
+    quote_b TEXT NOT NULL,
+    topic TEXT,
+    explanation TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open',
+    created_at TEXT NOT NULL,
+    UNIQUE (project_id, fingerprint)
   )`);
   // Re-checks of recent answers after a help article changed (see lib/policyrecheck.ts).
   db.exec(`CREATE TABLE IF NOT EXISTS policy_rechecks (

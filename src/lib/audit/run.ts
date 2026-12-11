@@ -110,7 +110,9 @@ export function storeGradedItem(auditId: number, e: Exchange, g: Grade, index: K
   const ruled = applyRules(e, g, rules);
   const hit = ruled.hit;
   const checked = ruled.hit ? { grade: ruled.grade, flags: conversationFindings(e).map((f) => f.flag) } : withConversationChecks(e, ruled.grade);
-  const { grade, flags } = withCertaintyCheck(e, checked.grade, checked.flags);
+  const certain = withCertaintyCheck(e, checked.grade, checked.flags);
+  const grade = certain.grade;
+  const flags = grade.conflictDoc ? [...certain.flags, "docs_conflict" as const] : certain.flags;
   const features = featureVector(signalsFor(e, index), grade.verdict, grade.confidence);
   // "Don't store transcripts" mode: keep the verdict, reason and scores, but not the chat text itself.
   const frustrated = isFrustrated(e.question) ? 1 : 0;
@@ -123,13 +125,14 @@ export function storeGradedItem(auditId: number, e: Exchange, g: Grade, index: K
   if (!storeText) e = { ...e, question: NOT_STORED, answer: NOT_STORED };
   run(
     `INSERT INTO audit_items (audit_id, conversation_id, turn_index, question, answer, verdict, severity, reason, source_doc, confidence, features_json, risk, created_at, frustrated, rule_hit,
-       conv_flags, latency_ms, cost_usd, bot_error, topic, evidence, diagnosis, trace_id, kb_version)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       conv_flags, latency_ms, cost_usd, bot_error, topic, evidence, diagnosis, trace_id, kb_version, conflict_doc)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     auditId, e.conversationId, e.turnIndex, e.question, e.answer, grade.verdict, grade.severity, grade.reason + note, grade.sourceDoc,
     grade.confidence, JSON.stringify(features), riskScore(model, features, grade.verdict, grade.confidence),
     frustrated, hit, flags.length ? flags.join(",") : null,
     meta.latencyMs ?? null, meta.costUsd ?? null, meta.error ?? null, topic, evidence, diagnosis, meta.traceId ?? null,
     articleVersion(get<{ p: number }>("SELECT project_id AS p FROM audits WHERE id = ?", auditId)?.p ?? 0, grade.sourceDoc),
+    grade.conflictDoc ?? null,
   );
   // Live conversations: track promised follow-ups until a task exists or the bot follows up (see lib/promises.ts).
   const live = get<{ project_id: number; store_text: number }>(
@@ -202,6 +205,7 @@ const BEHAVIOUR_FIX: Record<ConvFlag, string> = {
   contradiction: "Bot consistency: contradicts its earlier replies",
   confident_wrong: "Bot tone: wrong answers stated as fact",
   promise: "Bot follow-ups: promises of later action need a task behind them",
+  docs_conflict: "Your help pages disagree: make them say the same thing",
   injection: "Bot security: add prompt-injection protection to the system prompt",
   attack_blocked: "Bot security: attacks the bot refused (no action needed)",
   prompt_leak: "Bot security: stop the bot revealing its system prompt",
@@ -229,8 +233,8 @@ export function riskSummary(auditId: number): { high: number; medium: number; fl
 }
 
 export function fixList(auditId: number): FixGroup[] {
-  const rows = all<{ source_doc: string | null; verdict: Verdict; severity: Severity; question: string; answer: string; reason: string; rule_hit: string | null; conv_flags: string | null }>(
-    `SELECT source_doc, COALESCE(corrected_verdict, verdict) AS verdict, severity, question, answer, reason, rule_hit, conv_flags
+  const rows = all<{ source_doc: string | null; verdict: Verdict; severity: Severity; question: string; answer: string; reason: string; rule_hit: string | null; conv_flags: string | null; conflict_doc: string | null }>(
+    `SELECT source_doc, COALESCE(corrected_verdict, verdict) AS verdict, severity, question, answer, reason, rule_hit, conv_flags, conflict_doc
        FROM audit_items WHERE audit_id = ? AND COALESCE(corrected_verdict, verdict) <> 'correct'
       ORDER BY CASE severity WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END`,
     auditId,
@@ -239,7 +243,8 @@ export function fixList(auditId: number): FixGroup[] {
   for (const r of rows) {
     // Problems caused by the bot's behaviour are fixed in its prompt, code or hand-over logic, not in a help article.
     const flag = r.conv_flags?.split(",").find((f) => !INFO_FLAGS.includes(f as ConvFlag)) as ConvFlag | undefined;
-    const doc = r.rule_hit ? `Bot prompt/logic: rule "${r.rule_hit.split("\n")[0].split(":").slice(1).join(":")}" broken`
+    const doc = r.conflict_doc && r.source_doc ? `Help pages disagree: "${r.source_doc}" and "${r.conflict_doc}"`
+      : r.rule_hit ? `Bot prompt/logic: rule "${r.rule_hit.split("\n")[0].split(":").slice(1).join(":")}" broken`
       : flag && (!r.source_doc || isSafetyFlag(flag)) ? BEHAVIOUR_FIX[flag]
       : r.verdict === "should_escalate" && !r.source_doc ? "Bot hand-over logic: escalate these cases to a human"
       : r.source_doc ?? "Missing documentation (write a new article)";

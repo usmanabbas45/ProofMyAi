@@ -231,6 +231,8 @@ curl -fsS "https://proofmyai.com/api/hb/hb_your_token/fail?msg=disk%20full"   # 
         <li>lists test questions whose expected answer still quotes the old policy (for example &quot;30 days&quot; after the window moved to 14),</li>
         <li>re-runs your chatbot tests instead of waiting for the nightly run.</li>
       </ul>
+      <h3>When two of your pages disagree</h3>
+      <p>Your bot can&apos;t be right if your own pages contradict each other, for example a sale page that says sale items are final while the returns page promises a full refund on every item. Whenever help articles are added, imported, updated or removed, ProofMyAI compares them with each other: a built-in check for different return windows, plus an AI review when AI checking is on. Every conflict it reports quotes both pages word for word (quotes it can&apos;t find in the pages are discarded) and shows in <em>Knowledge base</em>, where you can mark it <em>Not a conflict</em>. An answer that follows one page but not the other is marked &quot;Your pages conflict&quot; instead of &quot;Made up&quot;, and the fix list groups it under both pages.</p>
       <p>The result shows under the article. You can also click <em>Re-check answers</em> on any article after editing it yourself. Earlier results are kept as they were: each answer records the article version it was checked against.</p>
 
       <h2 id="crm">🗂️ CRM monitoring</h2>
