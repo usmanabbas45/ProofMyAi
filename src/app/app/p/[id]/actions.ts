@@ -45,6 +45,7 @@ import { acceptPolicyChange, dismissPolicyChange, policyDiff } from "@/lib/polic
 import { reportError } from "@/lib/monitoring";
 import { addTestRecord, sendTestRecord, type TestRecord } from "@/lib/testrecords";
 import { runRecheck, startRecheck } from "@/lib/policyrecheck";
+import { checkDocConflicts, dismissConflict } from "@/lib/docconflicts";
 
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 
@@ -119,6 +120,7 @@ export async function addKbDocAction(form: FormData) {
     added++;
   }
   if (added === 0) done(path, { error: "Add a title and content, or upload .txt/.md files." });
+  conflictCheckInBackground(p.id);
   done(path, { ok: `Added ${added} help article${added > 1 ? "s" : ""} to the knowledge base.` });
 }
 
@@ -141,6 +143,7 @@ export async function importKbUrlAction(form: FormData) {
     for (const d of fresh) run("INSERT INTO kb_docs (project_id, title, content, source_url, checked_at) VALUES (?, ?, ?, ?, ?)", p.id, d.title, `${d.content}\n\nSource: ${d.url}`, d.url, new Date().toISOString());
   });
   const host = new URL(docs[0].url).hostname.replace(/^www\./, "");
+  if (fresh.length) conflictCheckInBackground(p.id);
   done(path, fresh.length
     ? { ok: `Imported ${fresh.length} page${fresh.length > 1 ? "s" : ""} from ${host}. Check the list below and remove anything that isn't a help or policy page.` }
     : { ok: `Those pages from ${host} are already in your knowledge base.` });
@@ -157,6 +160,7 @@ export async function policyChangeAction(form: FormData) {
   if (ok && accept && before?.pending_content) {
     const diff = policyDiff(before.content, before.pending_content);
     startRecheckInBackground(p.id, docId, diff);
+    conflictCheckInBackground(p.id);
   }
   done(path, ok
     ? { ok: accept ? "Article updated to the new version. Re-checking the last 7 days of answers and re-running your chatbot tests now. Update your bot's knowledge too." : "Kept the current version. This change won't be alerted again." }
@@ -182,7 +186,27 @@ export async function recheckArticleAction(form: FormData) {
 export async function deleteKbDocAction(form: FormData) {
   const p = await project(form);
   run("DELETE FROM kb_docs WHERE id = ? AND project_id = ?", Number(form.get("docId")), p.id);
+  conflictCheckInBackground(p.id);
   done(`/app/p/${p.id}/chatbot`, { ok: "Article removed." });
+}
+
+/** Compares the help pages with each other after they change, without blocking the page (see lib/docconflicts.ts). */
+function conflictCheckInBackground(projectId: number, force = false) {
+  void checkDocConflicts(projectId, { force }).catch((err) => reportError("doc-conflicts", err));
+}
+
+export async function checkConflictsAction(form: FormData) {
+  const p = await project(form);
+  const path = `/app/p/${p.id}/chatbot`;
+  if (!rateLimit(`conflicts:${p.id}`, 5, 3600000)) done(path, { error: "Please wait a little before checking again." });
+  const open = await checkDocConflicts(p.id, { force: true });
+  done(path, { ok: open?.length ? `Found ${open.length} place${open.length === 1 ? "" : "s"} where your help pages disagree.` : "Your help pages don't contradict each other." });
+}
+
+export async function dismissConflictAction(form: FormData) {
+  const p = await project(form);
+  const ok = await dismissConflict(p.id, Number(form.get("conflictId")));
+  done(`/app/p/${p.id}/chatbot`, ok ? { ok: "Marked as not a conflict. It won't be flagged again." } : { error: "Already handled." });
 }
 
 // ---------- Chatbot audits ----------

@@ -20,6 +20,7 @@ import { runDueSheets } from "@/lib/sheets";
 import { expireApprovals } from "@/lib/approvals";
 import { checkHeartbeats } from "@/lib/heartbeats";
 import { runDueTestRecords } from "@/lib/testrecords";
+import { checkDocConflicts } from "@/lib/docconflicts";
 import { qualityChecks } from "@/lib/drift";
 import { pollAllCrms } from "@/lib/crm/monitor";
 import { purgeOldErrors } from "@/lib/monitoring";
@@ -64,6 +65,7 @@ async function runAll(started: number) {
     await overduePromises(p.id);
     await retryChecks(p.id);
     await checkPolicyPages(p.id).catch((err) => console.error("[policy] check failed:", err));
+    await checkDocConflicts(p.id).catch((err) => console.error("[doc-conflicts] check failed:", err));
     await qualityChecks(p.id);
   }
   expireApprovals();

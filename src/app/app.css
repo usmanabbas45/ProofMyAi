@@ -136,3 +136,7 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px color-mix(in s
   --orb-a: transparent; --orb-b: transparent; --orb-c: transparent; --grid-dot: transparent; --grid-line: transparent; --band: transparent;
   --hover-glow: none; --heading-grad: none;
 }
+
+/* Evidence quotes in the app: the same mono label and accent rule as on the website */
+.evidence { border-left: 2px solid var(--brand); background: var(--surface-2); border-radius: 0 6px 6px 0; color: var(--text); }
+.evidence-label { display: block; font: 500 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--brand); margin-bottom: 2px; }

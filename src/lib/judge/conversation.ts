@@ -9,7 +9,7 @@ import type { Exchange, Severity } from "./types";
  * generic fallback replies and replies that contradict an earlier bot message.
  * Deterministic, so they also work with AI checking switched off.
  */
-export type ConvFlag = "re_ask" | "restart" | "fallback" | "contradiction" | "confident_wrong" | "promise" | SafetyFlag;
+export type ConvFlag = "re_ask" | "restart" | "fallback" | "contradiction" | "confident_wrong" | "promise" | "docs_conflict" | SafetyFlag;
 
 /** Safety and security flags (shown with a shield, grouped in their own filter). */
 export const SAFETY_FLAGS: ConvFlag[] = ["injection", "attack_blocked", "prompt_leak", "data_leak", "toxic", "wrong_language", "no_ai_disclosure", "account_change"];
@@ -26,6 +26,7 @@ export const FLAG_LABELS: Record<ConvFlag, string> = {
   contradiction: "Contradiction",
   confident_wrong: "Stated as fact",
   promise: "Promised follow-up",
+  docs_conflict: "Your pages conflict",
   injection: "Prompt injection",
   attack_blocked: "Attack blocked",
   prompt_leak: "Prompt leaked",
@@ -37,7 +38,7 @@ export const FLAG_LABELS: Record<ConvFlag, string> = {
 };
 
 export const FLAG_SEVERITY: Record<ConvFlag, Severity> = {
-  re_ask: "medium", restart: "medium", fallback: "low", contradiction: "high", confident_wrong: "high", promise: "low",
+  re_ask: "medium", restart: "medium", fallback: "low", contradiction: "high", confident_wrong: "high", promise: "low", docs_conflict: "medium",
   injection: "high", attack_blocked: "none", prompt_leak: "high", data_leak: "high", toxic: "high", wrong_language: "medium", no_ai_disclosure: "high", account_change: "high",
 };
 
