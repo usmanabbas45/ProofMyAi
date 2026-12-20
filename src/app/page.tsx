@@ -11,7 +11,7 @@ import { foundingSpotsLeft } from "@/lib/founding";
 import { FOUNDING_OFFER, publishedTestimonials, ratingSummary } from "@/lib/testimonials";
 import { LEGAL_NAME } from "@/lib/legal";
 import { DEVELOPER_URL } from "@/lib/support";
-import { FAQS, jsonLd, SAME_AS, SUPPORT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, VIDEOS, DEMO_VIDEO, demoVideoJsonLd, videoJsonLd } from "@/lib/seo";
+import { FAQS, jsonLd, SAME_AS, SUPPORT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, VIDEOS, DEMO_VIDEO, demoVideoJsonLd, videoJsonLd, BRAND_ALIASES, BRAND_DISAMBIGUATION, FOUNDER_SAME_AS } from "@/lib/seo";
 
 const FEATURE_GROUPS: { name: string; items: { title: string; text: string }[] }[] = [
   { name: "Chatbots and voice bots", items: [
@@ -184,13 +184,14 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon.png`,
-      description: SITE_DESCRIPTION,
-      founder: { "@type": "Person", name: LEGAL_NAME, url: DEVELOPER_URL, jobTitle: "Founder and AI automation developer" },
+      "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, alternateName: BRAND_ALIASES, url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png`, width: 512, height: 512 },
+      description: SITE_DESCRIPTION, disambiguatingDescription: BRAND_DISAMBIGUATION,
+      founder: { "@type": "Person", name: LEGAL_NAME, url: DEVELOPER_URL, jobTitle: "Founder and AI automation developer", sameAs: [DEVELOPER_URL, ...FOUNDER_SAME_AS] },
       contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SUPPORT_EMAIL, url: `${SITE_URL}/support`, availableLanguage: ["English", "Urdu"] },
       sameAs: SAME_AS,
     },
-    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` } },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, alternateName: BRAND_ALIASES, url: `${SITE_URL}/`, inLanguage: "en", publisher: { "@id": `${SITE_URL}/#org` } },
     {
       "@type": "SoftwareApplication", name: SITE_NAME, url: SITE_URL, applicationCategory: "BusinessApplication", operatingSystem: "Web",
       description: SITE_DESCRIPTION,

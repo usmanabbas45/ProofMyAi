@@ -13,6 +13,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <PublicPage title="About ProofMyAI">
+      <p><strong>ProofMyAI</strong> (proofmyai.com, sometimes written Proof My AI) checks what AI chatbots, AI agents and n8n/Make automations tell and do for customers. It is not related to ProofAI or Proof AI, the AI-text detectors.</p>
       <p>ProofMyAI is built by <strong>{LEGAL_NAME}</strong>, an independent developer in {LEGAL_COUNTRY} who builds AI chatbots and n8n automations for businesses.</p>
       <h2>💡 Why it exists</h2>
       <p>Businesses now let AI talk to their customers and run their operations, but almost nobody checks what it actually says and does. Chatbots make up prices and policies, agents loop and burn money, automations report &quot;success&quot; while doing nothing, and leads quietly stop reaching the CRM. The business usually finds out from an angry customer. ProofMyAI is the independent check that catches these problems first and shows exactly what to fix.</p>
