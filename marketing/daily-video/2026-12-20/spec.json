@@ -1,0 +1,22 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "chat", "title": "Your chatbot answers return questions all day",
+     "chat": [["customer", "Can I return this after 3 weeks?"], ["bot", "Yes! You have 30 days to return any item."]],
+     "say": "Your chatbot answers return questions all day."},
+    {"kind": "versus", "title": "But your own pages disagree",
+     "quotes": [["Returns page", "Return any item within 30 days."], ["FAQ", "You have 14 days to return your order."]],
+     "say": "But what if your own pages disagree? Your returns page says 30 days. Your FAQ says 14.",
+     "speak": "But what if your own pages disagree? Your returns page says thirty days. Your F.A.Q. says fourteen."},
+    {"kind": "statement", "title": "Your bot can't be right.", "sub": "Whichever page it reads, some customers get the wrong answer.",
+     "say": "Your bot reads both. It can't be right."},
+    {"kind": "shot", "title": "ProofMyAI flags pages that contradict each other", "image": "conflict.png",
+     "say": "ProofMyAI compares your help pages every time they change, and shows you both quotes side by side.",
+     "speak": "Proof My A.I. compares your help pages every time they change, and shows you both quotes side by side."},
+    {"kind": "shot", "title": "Then it checks every answer your bot gives", "image": "wrong.png",
+     "say": "Then it checks every answer your bot gives against them, and tells you exactly what to fix."},
+    {"kind": "cta", "title": "Free for 50 conversations a month. No card needed.",
+     "say": "Free for 50 conversations a month. proofmyai.com",
+     "speak": "Free for fifty conversations a month. Proof My A.I. dot com."}
+  ]
+}
