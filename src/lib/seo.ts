@@ -5,11 +5,22 @@ export const SITE_NAME = "ProofMyAI";
 export const SAME_AS = [
   ...(process.env.ORG_SAME_AS ?? "").split(",").map((s) => s.trim()).filter((s) => /^https:\/\//.test(s)),
 ];
+/**
+ * Other ways people write the brand. Google treats "proofmyai" as a typo for "proof ai" until it knows the name;
+ * WebSite and Organization alternateName tell it these are all this site (https://developers.google.com/search/docs/appearance/site-names).
+ */
+export const BRAND_ALIASES = ["Proof My AI", "ProofMyAI.com", "proofmyai"];
+/** Not to be confused with: products with similar names that search engines and AI assistants mix us up with. */
+export const BRAND_DISAMBIGUATION =
+  "ProofMyAI (proofmyai.com, also written Proof My AI) is not ProofAI or Proof AI, the AI-text detectors and rewriters, and not Proof Analytics or Proof.com. ProofMyAI checks what AI chatbots, AI agents and n8n/Make automations tell and do for customers.";
+/** The founder's public profiles, for the Person in structured data. */
+export const FOUNDER_SAME_AS = ["https://www.linkedin.com/in/usman-abbas-automation-developer/"];
 export const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || "contact@usmanabbas.dev";
 export const SITE_DESCRIPTION =
   "ProofMyAI tests and monitors AI chatbots, AI agents, voice bots, n8n/Make workflows, Google Sheets and CRMs, catches hallucinations and silent failures, and shows what to fix.";
 
 export const FAQS: { q: string; a: string }[] = [
+  { q: "Is ProofMyAI the same as Proof AI?", a: "No. ProofMyAI (proofmyai.com, also written Proof My AI) is a separate product. Tools called ProofAI or Proof AI detect or rewrite AI-written text. ProofMyAI does something different: it checks the answers your AI chatbot gives customers against your own policies, and monitors AI agents and n8n/Make workflows for errors and silent failures." },
   { q: "What does ProofMyAI do?", a: "ProofMyAI is a quality monitor for AI and automations. It checks every answer your AI chatbot gives against your own help docs, watches AI agents for loops, errors and runaway costs, lets you approve risky agent actions with one click, and monitors n8n and Make workflows, Google Sheets and CRMs like HubSpot and Salesforce for failures and silent failures. A trust report shows where your AI can decide alone, and when something breaks you get an alert and a clear fix list." },
   { q: "Which chatbots and tools does it work with?", a: "Any of them, on any AI model: Grok, ChatGPT, Claude, Gemini, Llama and others. Connect Intercom Fin directly, WhatsApp bots through WAHA or Twilio, or upload chat exports from Zendesk, Tidio, Crisp, Chatbase or your own bot. Send AI agent runs from LangChain, OpenAI Agents, Claude or CrewAI with one API call, connect n8n or Make with an API key, watch Google Sheets with a link, and connect HubSpot, Salesforce, Pipedrive, Zoho, GoHighLevel and other CRMs read-only." },
   { q: "How does it detect AI hallucinations?", a: "An AI judge (Claude or Google Gemini) compares each answer with your knowledge base and labels it correct, not in the docs, made up, should escalate to a human, off policy or unclear. Rule-based checks catch invented prices, missed escalations and over-promises even without an AI key." },
