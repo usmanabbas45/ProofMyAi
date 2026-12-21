@@ -1,11 +1,11 @@
 # Daily video topics
 
-One 30-40 second vertical short per day. Each topic must show a real screen from the app (demo project) and only claim what the product really does. Narrator is an AI voice, always labelled "AI voice" on screen; no AI face pretending to be a real person.
+One 30-40 second vertical short per day. Each topic must show a real screen (use "width": 520 in shots.json for dense cards, and "crop" in spec.json to zoom into wide ones) from the app (demo project) and only claim what the product really does. Narrator is an AI voice, always labelled "AI voice" on screen; no AI face pretending to be a real person.
 
 Mark a topic `[x] YYYY-MM-DD` when its video is made. Pick the first unchecked one.
 
 - [x] 2026-12-20 Your own help pages disagree (30 vs 14 days), so your bot can't be right. Screens: conflict box, fix list.
-- [ ] n8n says "success" but processed zero orders. Same-time-last-week check: a quiet Sunday is fine, an empty Tuesday noon is not. Screens: /workflows, an incident.
+- [x] 2026-12-21 n8n says "success" but processed zero orders. Same-time-last-week check: a quiet Sunday is fine, an empty Tuesday noon is not. Screens: /workflows, an incident.
 - [ ] Test records: send one known record through the workflow, alert if it never comes out. Screens: /workflows#test-records card.
 - [ ] Your bot invented a discount code (STUDENT15) that doesn't exist. Screens: audit answer "made up", evidence quote.
 - [ ] "Stated as fact": a wrong answer said with total confidence is the dangerous kind. Screens: audit filter "Stated as fact".

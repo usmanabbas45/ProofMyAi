@@ -1,0 +1,66 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "scenes": [
+  {
+   "kind": "statement",
+   "title": "Your n8n workflow says \"success\".",
+   "sub": "It processed zero orders.",
+   "say": "Your n8n workflow says success. It processed zero orders.",
+   "speak": "Your n8n workflow says success. It processed zero orders."
+  },
+  {
+   "kind": "versus",
+   "title": "No error. No alert. Nothing happened.",
+   "quotes": [
+    [
+     "n8n",
+     "Status: success \u00b7 0 items"
+    ],
+    [
+     "Your sheet",
+     "No new orders since this morning."
+    ]
+   ],
+   "say": "No error, no alert. An upstream API changed, and every run comes back empty.",
+   "speak": "No error. No alert. An upstream A.P.I. changed, and every run comes back empty."
+  },
+  {
+   "kind": "statement",
+   "title": "A quiet Sunday is normal. An empty Tuesday noon is not.",
+   "sub": "ProofMyAI compares each empty run with the same hour on the same weekday over the last 5 weeks.",
+   "say": "ProofMyAI compares each empty run with the same hour, on the same weekday, over the last five weeks.",
+   "speak": "Proof My A.I. compares each empty run with the same hour, on the same weekday, over the last five weeks."
+  },
+  {
+   "kind": "shot",
+   "title": "So \"success\" with nothing in it becomes an alert",
+   "image": "incident.png",
+   "say": "A quiet Sunday stays quiet. An empty weekday becomes an alert.",
+   "crop": [
+    14,
+    8,
+    790,
+    124
+   ]
+  },
+  {
+   "kind": "shot",
+   "title": "Or send a test record through it",
+   "image": "testrecords.png",
+   "say": "Or send one tagged test record through the workflow, and get an alert if it never comes out the other end.",
+   "crop": [
+    0,
+    0,
+    976,
+    610
+   ]
+  },
+  {
+   "kind": "cta",
+   "title": "Connect n8n or Make in about 2 minutes. Free for 50 conversations a month.",
+   "say": "Connect n8n or Make in about two minutes. proofmyai.com",
+   "speak": "Connect n8n or Make in about two minutes. Proof My A.I. dot com."
+  }
+ ]
+}

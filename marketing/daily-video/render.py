@@ -92,9 +92,11 @@ def scene(s):
     elif k == "shot":
         y = text_block(d, s["title"], F("SemiBold", 70), 72, 240, W - 144, INK) + 50
         shot = Image.open(os.path.join(D, s["image"])).convert("RGBA")
+        if s.get("crop"): shot = shot.crop(tuple(s["crop"]))  # [left, top, right, bottom] in screenshot pixels, to zoom into the part that matters
         maxw, maxh = W - 144, H - y - 520
         r = min(maxw / shot.width, maxh / shot.height); shot = shot.resize((int(shot.width * r), int(shot.height * r)), Image.LANCZOS)
         x = (W - shot.width) // 2
+        y += max(0, (maxh - shot.height) // 2)  # centre short screenshots in the free space
         card(img, (x - 4, y - 4, x + shot.width + 4, y + shot.height + 4), 30)
         mask = Image.new("L", shot.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, shot.width, shot.height), 26, fill=255)
         img.paste(shot, (x, y), mask)
