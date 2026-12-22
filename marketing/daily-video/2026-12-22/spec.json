@@ -1,0 +1,18 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "statement", "title": "Some workflows are quiet for hours.", "sub": "Zero orders on a Sunday can be normal. So how do you know it still works?",
+     "say": "Some workflows are quiet for hours. So how do you know they still work?"},
+    {"kind": "statement", "title": "Send it one known test record.", "sub": "Tagged proofmyai_test, so an IF node keeps it away from live data.",
+     "say": "Send it one known test record, tagged so it never touches your live data.",
+     "speak": "Send it one known test record, tagged, so it never touches your live data."},
+    {"kind": "shot", "title": "Three steps in n8n or Make", "image": "records.png", "crop": [0, 1340, 976, 1720],
+     "say": "ProofMyAI posts it to your webhook. At the last step, your workflow calls it back.",
+     "speak": "Proof My A.I. posts it to your webhook. At the last step, your workflow calls it back."},
+    {"kind": "shot", "title": "Goes in, never comes out? You get an alert", "image": "records.png", "crop": [0, 330, 976, 870],
+     "say": "If it goes in but never comes out, you get an alert, even when every run says success."},
+    {"kind": "cta", "title": "Test records for n8n and Make. Free for 50 conversations a month.",
+     "say": "Test records for n8n and Make. proofmyai.com",
+     "speak": "Test records for n8n and Make. Proof My A.I. dot com."}
+  ]
+}
