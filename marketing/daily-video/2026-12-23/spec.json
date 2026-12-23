@@ -1,0 +1,18 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "chat", "title": "A customer asks your chatbot one simple question",
+     "chat": [["customer", "Do you have a student discount?"], ["bot", "Students get 15% off with code STUDENT15."]],
+     "say": "A customer asks your chatbot about a student discount. It answers instantly."},
+    {"kind": "statement", "title": "That code doesn't exist.", "sub": "Nothing in your help pages mentions it. The customer finds out at checkout.",
+     "say": "That code doesn't exist. The customer finds out at checkout."},
+    {"kind": "shot", "title": "ProofMyAI flags it the same day", "image": "answer.png", "crop": [0, 0, 892, 540],
+     "say": "ProofMyAI checks every answer against your own help pages, and marks this one made up, high risk.",
+     "speak": "Proof My A.I. checks every answer against your own help pages, and marks this one made up. High risk."},
+    {"kind": "statement", "title": "Confident and wrong is the dangerous kind.", "sub": "\"Stated as fact\" means the bot didn't hedge, so customers act on it.",
+     "say": "It's also tagged stated as fact. The bot didn't hedge, so customers act on it."},
+    {"kind": "cta", "title": "See what your bot has been telling customers. Free for 50 conversations a month.",
+     "say": "See what your bot has been telling customers. proofmyai.com",
+     "speak": "See what your bot has been telling customers. Proof My A.I. dot com."}
+  ]
+}
