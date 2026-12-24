@@ -1,0 +1,19 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "versus", "title": "Two wrong answers. One is far worse.",
+     "quotes": [["Hedged", "I'm not sure we ship to France. Let me check with the team."], ["Stated as fact", "Yes, we ship across Europe in 5-7 days."]],
+     "say": "Two wrong answers. One hedges. The other states it as fact."},
+    {"kind": "statement", "title": "Customers act on the confident one.", "sub": "They place the order. Then support has to explain why it can't ship.",
+     "say": "Customers act on the confident one. They order, and then support has to explain."},
+    {"kind": "shot", "title": "ProofMyAI tags it \"Stated as fact\"", "image": "answer.png", "crop": [0, 0, 892, 700],
+     "say": "ProofMyAI marks the answer made up, tags it stated as fact, and shows the exact sentence from your help page it contradicts.",
+     "speak": "Proof My A.I. marks the answer made up, tags it stated as fact, and shows the exact sentence from your help page it contradicts."},
+    {"kind": "shot", "title": "One filter shows them all", "image": "tabs.png",
+     "say": "Confident wrong answers get a higher risk score, and one filter shows them all, so you fix those first.",
+     "speak": "Confident wrong answers get a higher risk score. And one filter shows them all, so you fix those first."},
+    {"kind": "cta", "title": "Find the answers your bot was sure about, and wrong. Free for 50 conversations a month.",
+     "say": "Find the answers your bot was sure about, and wrong. proofmyai.com",
+     "speak": "Find the answers your bot was sure about, and wrong. Proof My A.I. dot com."}
+  ]
+}
