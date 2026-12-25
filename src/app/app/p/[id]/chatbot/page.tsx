@@ -158,7 +158,7 @@ export default async function ChatbotPage({ params, searchParams }: { params: Pr
                                 {rc.tests_run ? ` · tests ${rc.tests_run - rc.tests_failed}/${rc.tests_run} passed` : ""}
                                 {stale.length ? ` · ${stale.length} test question${stale.length === 1 ? "" : "s"} still expect the old policy` : ""}
                               </div>
-                              {wrong.slice(0, 3).map((w) => <div key={w.itemId} className="faint" style={{ fontSize: 12.5 }}>&ldquo;{w.question}&rdquo;: {w.reason}</div>)}
+                              {wrong.filter((w, i) => wrong.findIndex((x) => x.question === w.question) === i).slice(0, 3).map((w) => <div key={w.itemId} className="faint" style={{ fontSize: 12.5 }}>&ldquo;{w.question}&rdquo;: {w.reason}</div>)}
                             </div>
                           );
                         })()}
