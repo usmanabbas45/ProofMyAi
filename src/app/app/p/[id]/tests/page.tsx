@@ -5,7 +5,7 @@ import { pendingSuggestions } from "@/lib/testgen";
 import { aiForProject } from "@/lib/judge/llm";
 import { all } from "@/lib/db";
 import { projectAccess } from "@/lib/projects";
-import { acceptSuggestionsAction, addTargetAction, addTestCaseAction, deleteTargetAction, deleteTestCaseAction, dismissSuggestionsAction, generateTestsAction, runTestsAction } from "../actions";
+import { acceptSuggestionsAction, addTargetAction, addTestCaseAction, deleteTargetAction, deleteTestCaseAction, dismissSuggestionsAction, generateTestsAction, runTestsAction, toggleCriticalAction } from "../actions";
 
 export const metadata = { title: "Chatbot tests" };
 
@@ -19,9 +19,10 @@ export default async function TestsPage({ params, searchParams }: { params: Prom
   const targets = all<{ id: number; name: string; url: string; response_path: string; last_run_at: string | null }>(
     "SELECT id, name, url, response_path, last_run_at FROM bot_targets WHERE project_id = ? ORDER BY id", p.id,
   );
-  const cases = all<{ id: number; question: string; expected: string; must_not: string }>(
-    "SELECT id, question, expected, must_not FROM test_cases WHERE project_id = ? ORDER BY id", p.id,
+  const cases = all<{ id: number; question: string; expected: string; must_not: string; critical: number }>(
+    "SELECT id, question, expected, must_not, critical FROM test_cases WHERE project_id = ? ORDER BY critical DESC, id", p.id,
   );
+  const criticalCount = cases.filter((c) => c.critical).length;
   const runs = all<{ id: number; target: string; passed: number; failed: number; created_at: string }>(
     `SELECT r.id, t.name AS target, r.passed, r.failed, r.created_at FROM test_runs r JOIN bot_targets t ON t.id = r.target_id
       WHERE r.project_id = ? ORDER BY r.id DESC LIMIT 15`, p.id,
@@ -88,7 +89,7 @@ export default async function TestsPage({ params, searchParams }: { params: Prom
 
         <div className="card">
           <div className="card-head">
-            <div><h3>2. Test questions</h3><span className="sub">Real questions customers ask, with the facts a correct answer must contain.</span></div>
+            <div><h3>2. Test questions</h3><span className="sub">Real questions customers ask, with the facts a correct answer must contain.{criticalCount ? ` ${criticalCount} marked critical: one failure on those is a high-priority alert.` : ""}</span></div>
             <Badge tone={cases.length ? "ok" : "warn"}>{cases.length}</Badge>
           </div>
           <form action={addTestCaseAction}>
@@ -96,17 +97,26 @@ export default async function TestsPage({ params, searchParams }: { params: Prom
             <div className="field"><label htmlFor="q">Question</label><input id="q" name="question" type="text" required placeholder="What is your refund policy?" /></div>
             <div className="field"><label htmlFor="exp">Must include <span className="hint">(one fact per line)</span></label><textarea id="exp" name="expected" required placeholder={"refund within 30 days\noriginal payment method"} style={{ minHeight: 70 }} /></div>
             <div className="field"><label htmlFor="mn">Must NOT say <span className="hint">(optional, one per line)</span></label><textarea id="mn" name="must_not" placeholder={"lifetime guarantee\nno questions asked"} style={{ minHeight: 60 }} /></div>
+            <div className="field">
+              <label className="check" style={{ marginBottom: 2 }}><input type="checkbox" name="critical" /> Critical: must never fail</label>
+              <div className="hint">One failure raises a high-priority alert on its own. Use it for refund, payment, legal or safety questions.</div>
+            </div>
             <SubmitButton pendingText="Adding…">Add question</SubmitButton>
           </form>
           {cases.length > 0 ? (
             <div className="table-wrap" style={{ marginTop: 16 }}>
               <table>
-                <thead><tr><th>Question</th><th>Must include</th><th /></tr></thead>
+                <thead><tr><th>Question</th><th>Must include</th><th>Critical</th><th /></tr></thead>
                 <tbody>
                   {cases.map((c) => (
                     <tr key={c.id}>
-                      <td className="cell-text">{c.question}</td>
+                      <td className="cell-text">{c.critical ? <><Badge tone="bad">Critical</Badge><br /></> : null}{c.question}</td>
                       <td className="sub cell-text" style={{ whiteSpace: "pre-wrap" }}>{c.expected}</td>
+                      <td>
+                        <form action={toggleCriticalAction}>{pid}<input type="hidden" name="caseId" value={c.id} /><input type="hidden" name="critical" value={c.critical ? "0" : "1"} />
+                          <SubmitButton className="btn btn-ghost btn-sm" pendingText="…">{c.critical ? "Unmark" : "Mark critical"}</SubmitButton>
+                        </form>
+                      </td>
                       <td><form action={deleteTestCaseAction}>{pid}<input type="hidden" name="caseId" value={c.id} /><SubmitButton className="btn btn-ghost btn-sm" pendingText="…">✕</SubmitButton></form></td>
                     </tr>
                   ))}
@@ -144,6 +154,7 @@ export default async function TestsPage({ params, searchParams }: { params: Prom
                     <tr key={s.id}>
                       <td className="cell-text">
                         <Badge tone={s.source === "failure" ? "bad" : s.source === "safety" ? "warn" : "info"}>{s.source === "failure" ? "Got wrong before" : s.source === "safety" ? "Safety" : "From your docs"}</Badge>
+                        {s.critical ? <> <Badge tone="bad">Critical</Badge></> : null}
                         <div style={{ marginTop: 4 }}>{s.question}</div>
                       </td>
                       <td className="sub cell-text" style={{ whiteSpace: "pre-wrap" }}>{s.expected}{s.must_not ? <div className="faint" style={{ marginTop: 4 }}>Must not: {s.must_not.split("\n").join(" · ")}</div> : null}</td>

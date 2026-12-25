@@ -44,10 +44,12 @@ export async function POST(req: Request) {
     const { runId, passed, failed, results } = await runSuite(target.id, { url, ci: true });
     const total = passed + failed;
     const passRate = total ? passed / total : 0;
+    // A critical test ("must never fail") fails the run on its own, whatever the pass rate.
+    const criticalFailed = results.filter((x) => x.critical && !x.pass).length;
     return json({
-      ok: total > 0 && passRate >= min_pass_rate,
-      run_id: runId, bot: target.name, passed, failed, total, pass_rate: Math.round(passRate * 1000) / 1000,
-      failures: results.filter((x) => !x.pass).map((x) => ({ question: x.question, answer: x.answer, reason: x.reason })),
+      ok: total > 0 && passRate >= min_pass_rate && criticalFailed === 0,
+      run_id: runId, bot: target.name, passed, failed, total, pass_rate: Math.round(passRate * 1000) / 1000, critical_failed: criticalFailed,
+      failures: results.filter((x) => !x.pass).map((x) => ({ question: x.question, answer: x.answer, reason: x.reason, critical: Boolean(x.critical) })),
     }, 200);
   } catch (err) {
     return json({ error: err instanceof Error ? err.message : "Test run failed" }, 400);

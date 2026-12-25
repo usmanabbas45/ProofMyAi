@@ -33,7 +33,7 @@ import { pollSource } from "@/lib/workflows/pollers";
 import { revokeValueShare, valueShareToken } from "@/lib/valuereport";
 import { parseRecipients, saveClientReport, sendTestClientReport } from "@/lib/clientreport";
 import { isVerified, VERIFY_FIRST } from "@/lib/verify";
-import { acceptSuggestions, dismissSuggestions, generateTestSuggestions } from "@/lib/testgen";
+import { acceptSuggestions, dismissSuggestions, generateTestSuggestions, suggestCritical } from "@/lib/testgen";
 import { decideApproval } from "@/lib/approvals";
 import { addHeartbeat, HEARTBEAT_EVERY } from "@/lib/heartbeats";
 import { FOLLOWUP_OPTIONS, pollCrm, REQUIRED_OPTIONS, type CrmSource } from "@/lib/crm/monitor";
@@ -267,7 +267,7 @@ export async function addItemToTestsAction(form: FormData) {
   );
   if (!it || !it.evidence || it.question === NOT_STORED) done(`/app/p/${p.id}/chatbot`, { error: "This answer can't be turned into a test." });
   if (!get("SELECT 1 FROM test_cases WHERE project_id = ? AND question = ?", p.id, it.question)) {
-    run("INSERT INTO test_cases (project_id, question, expected, must_not) VALUES (?, ?, ?, '')", p.id, it.question.slice(0, 2000), it.evidence);
+    run("INSERT INTO test_cases (project_id, question, expected, must_not, critical) VALUES (?, ?, ?, '', ?)", p.id, it.question.slice(0, 2000), it.evidence, suggestCritical(it.question, it.evidence) ? 1 : 0);
   }
   done(`/app/p/${p.id}/tests`, { ok: `Added to your chatbot tests: "${it.question.slice(0, 80)}". A right answer must include: ${it.evidence.slice(0, 120)}` });
 }
@@ -433,8 +433,17 @@ export async function addTestCaseAction(form: FormData) {
   const question = str(form, "question", 2000);
   const expected = str(form, "expected", 4000);
   if (!question || !expected) done(`/app/p/${p.id}/tests`, { error: "Question and expected facts are required." });
-  run("INSERT INTO test_cases (project_id, question, expected, must_not) VALUES (?, ?, ?, ?)", p.id, question, expected, str(form, "must_not", 4000));
+  run("INSERT INTO test_cases (project_id, question, expected, must_not, critical) VALUES (?, ?, ?, ?, ?)", p.id, question, expected, str(form, "must_not", 4000), form.get("critical") === "on" ? 1 : 0);
   done(`/app/p/${p.id}/tests`, { ok: "Test question added." });
+}
+
+/** Marks a test question as critical ("must never fail") or back to normal. */
+export async function toggleCriticalAction(form: FormData) {
+  const p = await project(form);
+  const id = Number(form.get("caseId"));
+  const on = form.get("critical") === "1";
+  run("UPDATE test_cases SET critical = ? WHERE id = ? AND project_id = ?", on ? 1 : 0, id, p.id);
+  done(`/app/p/${p.id}/tests`, { ok: on ? "Marked critical: one failure now raises a high-priority alert on its own." : "No longer critical." });
 }
 
 export async function deleteTestCaseAction(form: FormData) {

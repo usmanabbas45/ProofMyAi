@@ -697,6 +697,8 @@ function migrate(db: DatabaseSync): void {
   addColumn(db, "kb_docs", "dismissed_hash", "TEXT");
   addColumn(db, "audit_items", "kb_version", "INTEGER");
   addColumn(db, "audit_items", "conflict_doc", "TEXT");
+  addColumn(db, "test_cases", "critical", "INTEGER NOT NULL DEFAULT 0");
+  addColumn(db, "test_suggestions", "critical", "INTEGER NOT NULL DEFAULT 0");
   addColumn(db, "projects", "kb_conflicts_hash", "TEXT");
   // Pages imported before versioning kept their address at the end of the text ("Source: https://…").
   for (const r of db.prepare("SELECT id, content FROM kb_docs WHERE source_url IS NULL AND content LIKE '%Source: http%'").all() as { id: number; content: string }[]) {

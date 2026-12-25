@@ -20,6 +20,8 @@ export interface TestCase {
   question: string;
   expected: string;
   must_not: string;
+  /** "Must never fail": one failure is a high-priority alert of its own, not averaged in with the rest. */
+  critical?: number;
 }
 
 /** Inserts the question into the JSON body template, escaping it safely. */
@@ -68,7 +70,7 @@ export function basicGradeTest(expected: string, mustNot: string, answer: string
   return { pass: true, reason: "All expected facts are present." };
 }
 
-export interface SuiteResult { question: string; answer: string; pass: boolean; reason: string }
+export interface SuiteResult { question: string; answer: string; pass: boolean; reason: string; critical?: boolean }
 
 /**
  * Asks the bot every test question and grades the answers. `ci` runs come from a deploy pipeline: they can point
@@ -78,7 +80,7 @@ export async function runSuite(targetId: number, opts: { url?: string; ci?: bool
   const stored = get<Target>("SELECT * FROM bot_targets WHERE id = ?", targetId);
   if (!stored) throw new Error("Bot target not found");
   const target = opts.url ? { ...stored, url: opts.url } : stored;
-  const cases = all<TestCase>("SELECT id, question, expected, must_not FROM test_cases WHERE project_id = ? ORDER BY id", target.project_id);
+  const cases = all<TestCase>("SELECT id, question, expected, must_not, critical FROM test_cases WHERE project_id = ? ORDER BY critical DESC, id", target.project_id);
   if (cases.length === 0) throw new Error("Add at least one test question first");
 
   const results: { c: TestCase; answer: string; pass: boolean; reason: string }[] = [];
@@ -110,7 +112,7 @@ export async function runSuite(targetId: number, opts: { url?: string; ci?: bool
     if (!opts.ci) run("UPDATE bot_targets SET last_run_at = datetime('now') WHERE id = ?", targetId);
     return lastInsertRowid;
   });
-  const summary = results.map((r) => ({ question: r.c.question, answer: r.answer, pass: r.pass, reason: r.reason }));
+  const summary = results.map((r) => ({ question: r.c.question, answer: r.answer, pass: r.pass, reason: r.reason, critical: Boolean(r.c.critical) }));
   if (opts.ci) return { runId, passed, failed, results: summary };
 
   const dedupeKey = `tests:${targetId}`;
@@ -123,6 +125,21 @@ export async function runSuite(targetId: number, opts: { url?: string; ci?: bool
     });
   } else {
     resolveIncidents(target.project_id, dedupeKey);
+  }
+  // Critical questions (refunds, payments, legal...) get their own high alert the moment one fails, however many others pass.
+  const criticalKey = `tests-critical:${targetId}`;
+  const criticalFailed = results.filter((r) => r.c.critical && !r.pass);
+  if (criticalFailed.length) {
+    await raiseIncident(target.project_id, {
+      module: "tests", code: "CRITICAL_TEST_FAILED", severity: "high",
+      title: criticalFailed.length === 1
+        ? `Critical test failing on "${target.name}": ${truncate(criticalFailed[0].c.question, 70)}`
+        : `${criticalFailed.length} critical tests failing on "${target.name}"`,
+      detail: criticalFailed.slice(0, 5).map((r) => `• ${truncate(r.c.question, 80)}: ${r.reason}`).join("\n"),
+      dedupeKey: criticalKey,
+    });
+  } else {
+    resolveIncidents(target.project_id, criticalKey);
   }
   return { runId, passed, failed, results: summary };
 }
