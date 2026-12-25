@@ -10,7 +10,14 @@ import { projectRules, RULE_KINDS } from "./rules";
  * click, so a badly worded test never causes false alerts. Runs on demand, and weekly for paid projects
  * whose help articles or failures changed.
  */
-export interface TestSuggestion { id: number; question: string; expected: string; must_not: string; source: "failure" | "docs" | "safety"; why: string; created_at: string }
+export interface TestSuggestion { id: number; question: string; expected: string; must_not: string; source: "failure" | "docs" | "safety"; why: string; created_at: string; critical: number }
+
+/**
+ * Questions where one wrong answer costs money, creates legal exposure or puts someone at risk: suggested as critical
+ * ("must never fail") by default. The owner can change it either way.
+ */
+const HIGH_RISK = /\b(refund\w*|return\w*|money back|charg\w*|payment\w*|pay|billing|invoice\w*|price\w*|pricing|cost\w*|fee\w*|discount\w*|cancel\w*|subscription\w*|warrant\w*|guarantee\w*|legal|lawyer|liabilit\w*|contract\w*|privacy|gdpr|personal data|delete my data|medical|allerg\w*|safety|dangerous|insurance)\b/i;
+export const suggestCritical = (question: string, expected = "", source = "") => source === "safety" || HIGH_RISK.test(`${question} ${expected}`);
 
 export const BATCH = 10;
 const MAX_PENDING = 40;
@@ -57,9 +64,10 @@ export async function generateTestSuggestions(projectId: number, count = BATCH):
   transaction(() => {
     for (const t of keep) {
       run(
-        "INSERT INTO test_suggestions (project_id, question, expected, must_not, source, why) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO test_suggestions (project_id, question, expected, must_not, source, why, critical) VALUES (?, ?, ?, ?, ?, ?, ?)",
         projectId, t.question.trim().slice(0, 2000), t.must_include.map((f) => f.trim()).filter(Boolean).join("\n").slice(0, 4000),
         t.must_not.map((f) => f.trim()).filter(Boolean).join("\n").slice(0, 4000), t.source, t.why.slice(0, 300),
+        suggestCritical(t.question, t.must_include.join(" "), t.source) ? 1 : 0,
       );
     }
     run("UPDATE projects SET tests_generated_at = ? WHERE id = ?", new Date().toISOString(), projectId);
@@ -74,7 +82,7 @@ export function acceptSuggestions(projectId: number, ids: number[] | null): numb
   const rows = pendingSuggestions(projectId).filter((s) => ids === null || ids.includes(s.id));
   transaction(() => {
     for (const s of rows) {
-      run("INSERT INTO test_cases (project_id, question, expected, must_not) VALUES (?, ?, ?, ?)", projectId, s.question, s.expected, s.must_not);
+      run("INSERT INTO test_cases (project_id, question, expected, must_not, critical) VALUES (?, ?, ?, ?, ?)", projectId, s.question, s.expected, s.must_not, s.critical ? 1 : 0);
       run("DELETE FROM test_suggestions WHERE id = ?", s.id);
     }
   });

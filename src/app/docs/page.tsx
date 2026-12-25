@@ -144,15 +144,16 @@ X-API-Key: ap_live_xxxxxxxxxxxxxxxx`}</Code>
       <Fields rows={[
         ["bot", "string or number", "Name or id of the saved bot. Optional when the project has one bot."],
         ["url", "string", "Optional: test this address instead of the saved one (same body template and answer location)."],
-        ["min_pass_rate", "number 0–1", "Share of questions that must pass for ok to be true. Default 1 (all)."],
+        ["min_pass_rate", "number 0–1", "Share of questions that must pass for ok to be true. Default 1 (all). A failing critical question makes ok false whatever this is."],
       ]} />
       <Code>{`curl -X POST ${API}/test-runs \\
   -H "Authorization: Bearer $PROOFMYAI_KEY" -H "Content-Type: application/json" \\
   -d '{"url": "https://preview-42.yourbot.com/chat"}'
 
-{"ok": false, "bot": "Support bot", "passed": 19, "failed": 1, "total": 20, "pass_rate": 0.95,
- "failures": [{"question": "Can I return a sale item?", "answer": "Yes, full refund.",
+{"ok": false, "bot": "Support bot", "passed": 19, "failed": 1, "total": 20, "pass_rate": 0.95, "critical_failed": 1,
+ "failures": [{"question": "Can I return a sale item?", "answer": "Yes, full refund.", "critical": true,
    "reason": "The answer contains a forbidden statement: \\"full refund\\"."}]}`}</Code>
+      <p><strong>Critical questions:</strong> on the <em>Chatbot tests</em> page, mark the questions that must never fail (refunds, payments, legal, safety) as <em>Critical</em>. One failing critical question makes <code>ok</code> false here, and in the nightly run it raises its own high-priority alert, however many other questions pass. Suggested questions about money, legal or safety topics come pre-marked as critical; you can change that.</p>
       <p>GitHub Actions example: fail the build when answers get worse.</p>
       <Code>{`# .github/workflows/bot-tests.yml
 name: Chatbot regression tests
