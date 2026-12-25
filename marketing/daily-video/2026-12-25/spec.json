@@ -1,0 +1,20 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "versus", "title": "Your returns page just changed",
+     "quotes": [["Before", "Return any item within 30 days."], ["Now", "Return any item within 14 days."]],
+     "say": "Your returns window just changed from 30 days to 14.",
+     "speak": "Your returns window just changed, from thirty days to fourteen."},
+    {"kind": "statement", "title": "Your bot has been saying \"30 days\" all week.", "sub": "Those answers were right when it gave them. They're wrong now.",
+     "say": "Your bot has been saying 30 days all week. Right then. Wrong now.",
+     "speak": "Your bot has been saying thirty days all week. Right then. Wrong now."},
+    {"kind": "shot", "title": "ProofMyAI spots the change on your website", "image": "changed.png", "crop": [0, 0, 600, 520],
+     "say": "ProofMyAI re-reads your policy pages every day and shows exactly what changed.",
+     "speak": "Proof My A.I. re-reads your policy pages every day, and shows exactly what changed."},
+    {"kind": "shot", "title": "One click re-checks the last 7 days", "image": "rechecked.png", "crop": [0, 0, 610, 378],
+     "say": "Click update, and it re-checks the last seven days of answers against the new version, so you know who to follow up with."},
+    {"kind": "cta", "title": "Keep your bot in step with your policies. Free for 50 conversations a month.",
+     "say": "Keep your bot in step with your policies. proofmyai.com",
+     "speak": "Keep your bot in step with your policies. Proof My A.I. dot com."}
+  ]
+}

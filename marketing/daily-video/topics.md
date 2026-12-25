@@ -9,7 +9,7 @@ Mark a topic `[x] YYYY-MM-DD` when its video is made. Pick the first unchecked o
 - [x] 2026-12-22 Test records: send one known record through the workflow, alert if it never comes out. Screens: /workflows#test-records card (two sample records added to the demo DB before capture: one "Came through", one "Lost").
 - [x] 2026-12-23 Your bot invented a discount code (STUDENT15) that doesn't exist. Screens: audit answer "made up", evidence quote.
 - [x] 2026-12-24 "Stated as fact": a wrong answer said with total confidence is the dangerous kind. Screens: audit filter "Stated as fact".
-- [ ] Your returns page changed. ProofMyAI re-checks the last 7 days of answers against the new version. Screens: knowledge base article with re-check result.
+- [x] 2026-12-25 Your returns page changed. ProofMyAI re-checks the last 7 days of answers against the new version. Screens: knowledge base article with re-check result (set pending_content on the demo returns article, capture, click "Update to v2", capture again).
 - [ ] An AI agent looped 9 times on the same tool and burned money. Screens: /agents run with loop.
 - [ ] Approve risky agent actions (refunds, emails) with one click. Screens: /approvals.
 - [ ] Customer data is masked before any AI check (emails, phones, cards). Screens: /settings privacy section.

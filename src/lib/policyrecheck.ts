@@ -103,7 +103,8 @@ export async function runRecheck(recheckId: number, opts: { removed?: string[]; 
     const key = `policy-recheck:${r.doc_id}`;
     resolveIncidents(projectId, key);
     if (wrong.length || stale.length) {
-      const examples = wrong.slice(0, 3).map((w) => `“${truncate(w.question, 90)}” → ${truncate(w.reason, 140)}`).join(" · ");
+      // Distinct questions only: the same question often comes up in many conversations.
+      const examples = wrong.filter((w, i) => wrong.findIndex((x) => x.question === w.question) === i).slice(0, 3).map((w) => `“${truncate(w.question, 90)}” → ${truncate(w.reason, 140)}`).join(" · ");
       const staleText = stale.length ? ` ${stale.length} test question${stale.length === 1 ? " still expects" : "s still expect"} the old policy (${[...new Set(stale.flatMap((s) => s.facts))].join(", ")}): update ${stale.length === 1 ? "it" : "them"} on the Chatbot tests page.` : "";
       await raiseIncident(projectId, {
         module: "chatbot", code: "POLICY_ANSWERS_OUTDATED", severity: wrong.length ? "high" : "medium",
