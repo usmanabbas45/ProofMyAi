@@ -1,0 +1,18 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "statement", "title": "Your AI agent says \"success\".", "sub": "It also called the same tool over and over to get there.",
+     "say": "Your AI agent says success. It also called the same tool over and over to get there.",
+     "speak": "Your A.I. agent says success. It also called the same tool, over and over, to get there."},
+    {"kind": "shot", "title": "Same tool. Same input. Again and again.", "image": "run.png", "crop": [0, 0, 892, 530],
+     "say": "This refund agent called get order with the same input again and again, and the run still reported success."},
+    {"kind": "shot", "title": "Every run is checked step by step", "image": "run.png", "crop": [30, 560, 892, 1370],
+     "say": "ProofMyAI checks every agent run for loops, tool errors, runaway cost and empty output.",
+     "speak": "Proof My A.I. checks every agent run for loops, tool errors, runaway cost, and empty output."},
+    {"kind": "shot", "title": "A loop is a high-priority alert", "image": "incident.png", "crop": [0, 0, 890, 306],
+     "say": "A loop raises a high priority alert, so you can stop it before it burns money or keeps a customer waiting."},
+    {"kind": "cta", "title": "Connect an agent with one HTTP call. Free for 50 conversations a month.",
+     "say": "Connect an agent with one HTTP call. proofmyai.com",
+     "speak": "Connect an agent with one H.T.T.P. call. Proof My A.I. dot com."}
+  ]
+}
