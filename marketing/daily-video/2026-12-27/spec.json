@@ -1,0 +1,18 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "statement", "title": "Your AI agent is about to refund £89.", "sub": "Should it ask you first?",
+     "say": "Your AI agent is about to refund 89 pounds. Should it ask you first?",
+     "speak": "Your A.I. agent is about to refund eighty nine pounds. Should it ask you first?"},
+    {"kind": "shot", "title": "It waits before anything that can't be undone", "image": "card.png", "crop": [0, 0, 976, 570],
+     "say": "With ProofMyAI, the agent prepares the action and waits: money, messages to customers, anything that can't be undone.",
+     "speak": "With Proof My A.I., the agent prepares the action and waits. Money, messages to customers, anything that can't be undone."},
+    {"kind": "shot", "title": "Approve, reject, or always allow", "image": "card.png", "crop": [0, 570, 976, 978],
+     "say": "Approve it with one click, reject it, or always allow this kind of action from now on."},
+    {"kind": "shot", "title": "Rejected stays rejected", "image": "approvals.png", "crop": [30, 950, 1010, 1810],
+     "say": "Rejected actions stay blocked even if the agent retries, and every decision is logged."},
+    {"kind": "cta", "title": "Add human approval to your agent with one HTTP call. Free for 50 conversations a month.",
+     "say": "Add human approval to your agent with one HTTP call. proofmyai.com",
+     "speak": "Add human approval to your agent with one H.T.T.P. call. Proof My A.I. dot com."}
+  ]
+}
