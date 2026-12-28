@@ -25,7 +25,7 @@ for (const s of shots) {
     // The live-tracking audit has the most varied answers.
     const href = await p.goto(`http://localhost:3998${base}/chatbot`).then(() => p.locator("a[href*='/chatbot/audit/']").first().getAttribute("href"));
     await p.goto(`http://localhost:3998${href}${s.query ?? ""}`); // "query": e.g. "?v=fact" for a filter
-  } else await p.goto(`http://localhost:3998${base}${s.path}`);
+  } else await p.goto(`http://localhost:3998${s.own ? "/app/p/1" : base}${s.path}`); // "own": the new account's own project (real defaults) instead of the demo
   // "width": capture at a narrower viewport (e.g. 520) so dense cards wrap like on a phone and stay readable in a vertical video.
   await p.setViewportSize({ width: s.width ?? 900, height: 1100 }); await p.waitForTimeout(1200);
   for (const step of s.before ?? []) { await p.locator(step.fill ? step.selector : `text=${step.click}`).first()[step.fill ? "fill" : "click"](step.fill ?? undefined); await p.waitForTimeout(1200); }

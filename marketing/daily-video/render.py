@@ -78,11 +78,13 @@ def scene(s):
     elif k == "versus":
         y = text_block(d, s["title"], F("SemiBold", 76), 72, 250, W - 144, INK) + 70
         for i, (src, quote) in enumerate(s["quotes"]):
-            box = (72, y, W - 72, y + 300); card(img, box, 28)
-            d.rectangle((72, y + 24, 78, y + 276), fill=TEAL)
+            qf = F("Medium", 52 if len(quote) < 90 else 44)
+            h = max(300, 140 + len(wrap(d, quote, qf, W - 260)) * int(qf.size * 1.18) + 30)  # grow to fit long quotes
+            box = (72, y, W - 72, y + h); card(img, box, 28)
+            d.rectangle((72, y + 24, 78, y + h - 24), fill=TEAL)
             d.text((112, y + 40), src, font=MONO(32), fill=TEAL)
-            text_block(d, quote, F("Medium", 52), 112, y + 100, W - 260, INK)
-            y += 300
+            text_block(d, quote, qf, 112, y + 100, W - 260, INK)
+            y += h
             if i == 0:
                 d.text(((W - d.textlength("≠", font=F("SemiBold", 120))) / 2, y + 2), "≠", font=F("SemiBold", 120), fill=RED); y += 150
     elif k == "statement":

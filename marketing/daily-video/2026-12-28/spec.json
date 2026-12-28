@@ -1,0 +1,20 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "statement", "title": "Your support chats are full of personal data.", "sub": "Emails, phone numbers, card numbers, names.",
+     "say": "Your support chats are full of personal data. Emails, phone numbers, card numbers, names."},
+    {"kind": "versus", "title": "Masked before anything is stored or checked",
+     "quotes": [["Customer wrote (sample)", "Hi, my name is Sara Khan. Email sara.khan@gmail.com or call +44 7700 900123. Card 4111 1111 1111 1111."],
+                ["What ProofMyAI keeps", "Hi, my name is [name]. Email [email] or call [phone]. Card [card]."]],
+     "say": "ProofMyAI masks it before anything is stored or sent to an AI check.",
+     "speak": "Proof My A.I. masks it before anything is stored, or sent to an A.I. check."},
+    {"kind": "shot", "title": "On by default, plus your own words", "image": "privacy.png", "crop": [0, 180, 976, 660],
+     "say": "Masking is on by default for every project, and you can add your own words, like customer or account names."},
+    {"kind": "shot", "title": "Or keep only the results", "image": "privacy.png", "crop": [0, 960, 976, 1200],
+     "say": "You can also keep only the results, never the chat text, or switch AI checking off so nothing leaves ProofMyAI.",
+     "speak": "You can also keep only the results, never the chat text. Or switch A.I. checking off, so nothing leaves Proof My A.I."},
+    {"kind": "cta", "title": "Check your chatbot without exposing your customers. Free for 50 conversations a month.",
+     "say": "Check your chatbot without exposing your customers. proofmyai.com",
+     "speak": "Check your chatbot without exposing your customers. Proof My A.I. dot com."}
+  ]
+}
