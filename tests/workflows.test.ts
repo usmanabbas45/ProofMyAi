@@ -153,6 +153,34 @@ describe("same time last week", () => {
   });
 });
 
+describe("partial drops, judged by weekday", () => {
+  const open = (code: string) => all<{ detail: string }>("SELECT detail FROM incidents WHERE project_id = ? AND code = ? AND resolved = 0", projectId, code);
+  const start = Date.parse("2026-11-01T00:00:00Z"); // a Sunday
+  let n = 0;
+  const at = (hours: number) => new Date(start + hours * 3600000).toISOString();
+  const send = (hours: number, output: number) => recordWorkflowRun(projectId, {
+    platform: "n8n", workflow_id: "orders", workflow_name: "Orders", execution_id: `v-${++n}`, status: "success", started_at: at(hours), output_items: output,
+  });
+  // Four weeks of hourly runs: Sundays about 20 orders an hour, every other day about 500.
+  const history = async () => { for (let h = 0; h < 28 * 24; h++) await send(h, new Date(at(h)).getUTCDay() === 0 ? 20 : 500); };
+
+  it("a quiet Sunday is compared with other Sundays, not with busy weekdays", async () => {
+    await history();
+    run("UPDATE incidents SET resolved = 1 WHERE project_id = ?", projectId);
+    await send(28 * 24 + 12, 15); // Sunday 12:00, week 5: normal for a Sunday
+    expect(open("VOLUME_DROP")).toEqual([]);
+  });
+
+  it("a weekday that drops from about 500 to 2 alerts, and says what's usual for that slot", async () => {
+    await history();
+    run("UPDATE incidents SET resolved = 1 WHERE project_id = ?", projectId);
+    await send(28 * 24 + 2 * 24 + 12, 2); // Tuesday 12:00, week 5
+    expect(open("VOLUME_DROP")[0].detail).toContain("at this time on Tuesdays it usually produces about 500");
+    await send(28 * 24 + 2 * 24 + 13, 480); // back to normal
+    expect(open("VOLUME_DROP")).toEqual([]);
+  });
+});
+
 describe("catching every workflow failure", () => {
   const codes = () => all<{ code: string }>("SELECT code FROM incidents WHERE project_id = ? AND resolved = 0 ORDER BY id", projectId).map((r) => r.code);
   const T0 = Date.parse("2026-10-01T00:00:00Z");
