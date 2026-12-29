@@ -245,19 +245,25 @@ async function checkVolume(projectId: number, r: WorkflowRunInput & { output_ite
        AND output_items > 0 AND execution_id <> ? AND started_at <= ? ORDER BY started_at DESC LIMIT 20`,
     projectId, r.platform, r.workflow_id, r.execution_id, r.started_at,
   ).map((h) => h.output_items);
-  const typical = median(history);
-  if (history.length >= 10 && typical >= 10 && out < typical * 0.25 && r.input_items == null) {
+  // Same hour, same weekday when there are 3+ earlier weeks: a quiet Sunday is compared with other Sundays, not with a
+  // busy Tuesday. Until then, the last 20 runs with output.
+  const week = weeklySlot(projectId, r);
+  const weekly = week && week.withOutput >= 2 && week.typical > 0 ? week : null;
+  const enough = weekly ? true : history.length >= 10;
+  const typical = weekly ? weekly.typical : median(history);
+  const usual = weekly ? `at this time on ${weekly.day}s it usually produces about ${typical}` : `it usually produces about ${typical}`;
+  if (enough && typical >= 10 && out < typical * 0.25 && r.input_items == null) {
     await raiseIncident(projectId, {
       module: "workflows", code: "VOLUME_DROP", severity: "medium",
       title: `${label} produced far less than usual`,
-      detail: `Execution ${r.execution_id} produced ${out} items; it usually produces about ${typical}. An upstream API may be returning partial data or a step is filtering too much.`,
+      detail: `Execution ${r.execution_id} produced ${out} items; ${usual}. An upstream API may be returning partial data or a step is filtering too much.`,
       dedupeKey,
     });
-  } else if (history.length >= 10 && out > typical * 5 && out - typical >= 50) {
+  } else if (enough && out > typical * 5 && out - typical >= 50) {
     await raiseIncident(projectId, {
       module: "workflows", code: "VOLUME_SPIKE", severity: "medium",
       title: `${label} produced ${Math.round(out / typical)}× more than usual`,
-      detail: `Execution ${r.execution_id} produced ${out} items; it usually produces about ${typical}. Check for a loop, a re-run of old data or duplicates being written.`,
+      detail: `Execution ${r.execution_id} produced ${out} items; ${usual}. Check for a loop, a re-run of old data or duplicates being written.`,
       dedupeKey,
     });
   } else {
