@@ -23,6 +23,98 @@ export interface Post {
 
 export const POSTS: Post[] = [
   {
+    slug: "n8n-error-handling",
+    title: "n8n Error Handling: Error Trigger, Retries and Alerts Without the Noise",
+    seoTitle: "n8n Error Handling: Error Trigger, Retries & Alerts",
+    description: "How to handle errors in n8n: set up an Error Trigger workflow, retry only transient failures, stop cleanly on permanent ones, and send alerts people won't learn to ignore.",
+    date: "2026-12-29",
+    readMins: 8,
+    tags: ["n8n", "Automation", "Error handling"],
+    answer: "Good n8n error handling has three parts: an Error Trigger workflow so every failed execution sends an alert, retries only for transient failures (timeouts, rate limits, 5xx errors) while permanent failures (bad credentials, invalid data) stop and get logged, and alerts that are grouped and routed by severity so nobody learns to ignore them. Add a check for runs that succeed with nothing in them, because error handling never sees those.",
+    body: `
+## 1. One Error Trigger workflow for everything
+
+n8n can run a separate workflow whenever another one fails. Set it up once and point every production workflow at it:
+
+1. Create a new workflow that starts with the **Error Trigger** node.
+2. Add a notification step: Slack, email, Telegram, or an HTTP Request to your own alerting.
+3. In each production workflow, open **Workflow settings → Error workflow** and pick the workflow from step 1.
+
+The Error Trigger receives the workflow name, the error message, the last node that ran and a link to the failed execution. Put all four in the alert: "Order sync failed at 'Get orders': 401 Unauthorized" plus the link is enough to start fixing without opening n8n first.
+
+Two things to know: the error workflow only runs for automatic (production) executions, not when you click "Test workflow", and it only fires when an execution actually fails, so it can't see a run that finished "successfully" with nothing in it (more on that below).
+
+## 2. Retry transient failures, not permanent ones
+
+Some failures go away if you wait a moment. Others never will, and retrying them only delays the alert and can repeat side effects.
+
+| Failure | Example | What to do |
+| Timeout or connection reset | The API didn't answer in time | Retry |
+| Rate limit | HTTP 429, often with a Retry-After header | Retry after waiting |
+| Server error | HTTP 500, 502, 503, 504 | Retry |
+| Bad credentials | HTTP 401 or 403 | Stop and alert: retrying won't fix an expired key |
+| Invalid request or data | HTTP 400, 404, 422 | Stop, log the item, alert |
+
+**Built-in retries:** on HTTP Request, AI and other API nodes, open the node's **Settings** and turn on **Retry On Fail**. Use 3 tries and a wait of a few seconds between them. n8n waits the same time between each try.
+
+**Real backoff:** for APIs that rate-limit hard, build the wait yourself: route failures to a **Wait** node, double the wait each round (2s, 4s, 8s), and stop after a set number of attempts. If the API sends a Retry-After header, wait that long instead.
+
+**Make retries safe:** a retried step can run twice. Anything that creates something (an order, an invoice, a contact, a payment) needs an idempotency key, such as the order ID or event ID, so a second run is skipped instead of duplicated.
+
+## 3. Decide what happens to the other items
+
+By default, one failing item stops the whole execution. That's right for an all-or-nothing job, wrong for a batch where one bad record shouldn't block 499 good ones.
+
+- **Stop Workflow** (default): one failure stops the run and the Error Trigger fires. Use it when partial results are worse than none.
+- **Continue (using error output):** the failing items go to a separate error branch. Log them (a sheet, a table, a Slack message with the item ID) and let the rest finish. Then send one summary: "3 of 500 orders failed, here are the IDs", not 3 separate alerts.
+- **Stop and Error node:** fail on purpose when the data is wrong even though no node errored, for example when a required field is empty. This sends the problem through the same Error Trigger alerts.
+
+## 4. Alerts people won't learn to ignore
+
+An alert channel that fires 40 times a day gets muted, and then the one alert that matters is missed.
+
+- **Group repeats:** one alert per workflow and error message per hour, with a count ("failed 12 times since 10:05"), not one per execution.
+- **Route by severity:** failures that cost money or reach customers (orders, payments, customer messages) go to WhatsApp, SMS or a paging channel. Internal syncs go to Slack or email. Low-priority issues go into a daily summary.
+- **Say what to do:** the error message, the node, the execution link and the first thing to check.
+- **Alert on recovery too:** "Order sync is working again" closes the loop, so nobody has to check.
+- **Keep the error workflow simple:** if it calls flaky APIs itself, it can fail silently exactly when you need it.
+
+## 5. The failures error handling can't see
+
+Everything above only reacts to executions that fail. Two expensive cases never fail:
+
+- **Runs that succeed with nothing in them:** an upstream API changes a field name or filter format, the workflow returns zero orders and reports success. Check the output count, and compare it with what's normal for that hour and weekday, so a quiet Sunday doesn't alert but an empty Tuesday noon does.
+- **Workflows that stop running:** a broken trigger, a deactivated workflow or a stopped server produces no failed execution at all. Add a heartbeat: the workflow calls a URL when it finishes, and you get an alert if the call doesn't arrive on time.
+
+For workflows whose real volume is too uneven to judge, send one tagged test record through the whole workflow on a schedule and check that it comes out the other end.
+
+## A short checklist
+
+- Error Trigger workflow connected to every production workflow
+- Retry On Fail on API and AI nodes, with backoff for APIs that rate-limit
+- No retries on 401, 403, 400 and 422: stop and alert
+- Idempotency keys on every step that creates something
+- Error output branch and one summary alert for batch jobs
+- Grouped alerts, routed by severity, with a recovery message
+- Output-count, heartbeat or test-record checks for silent failures
+
+[ProofMyAI](/solutions/n8n-workflow-monitoring) adds the checks the Error Trigger can't: failed runs, runs that succeed with zero output compared with the same time last week, workflows that stop running, error-rate spikes and test records, with grouped alerts in Slack, email or WhatsApp. See also [what we found in 375 public n8n workflows](/blog/n8n-workflow-risks-study).
+`,
+    takeaways: [
+      "Point every production workflow at one Error Trigger workflow, and put the node, error and execution link in the alert.",
+      "Retry timeouts, rate limits and 5xx errors; stop and alert on 401, 403, 400 and 422.",
+      "Give every step that creates something an idempotency key, so a retry can't duplicate it.",
+      "Group and route alerts by severity, and add checks for runs that succeed with nothing in them.",
+    ],
+    faqs: [
+      { q: "How do I get alerts when an n8n workflow fails?", a: "Create a workflow that starts with the Error Trigger node and sends a Slack, email or Telegram message, then select it under Workflow settings → Error workflow in each production workflow. It runs for automatic executions only, not manual test runs." },
+      { q: "Does Retry On Fail in n8n use exponential backoff?", a: "No. Retry On Fail retries with the same wait between tries. For exponential backoff, route failures to a Wait node, double the wait each round and stop after a set number of attempts." },
+      { q: "Which errors should an n8n workflow retry?", a: "Retry transient failures: timeouts, connection resets, rate limits (HTTP 429) and server errors (HTTP 5xx). Don't retry 401, 403, 400, 404 or 422: they won't fix themselves, so stop, log the item and alert." },
+      { q: "Can the Error Trigger catch a workflow that returns zero results?", a: "No. A run that finishes successfully with zero items isn't an error, so the Error Trigger never fires. Check the output count against what's normal for that time, or send a test record through the workflow." },
+    ],
+    cta: { text: "Catch the failures your error workflow can't see", href: "/signup" },
+  },
+  {
     slug: "n8n-workflow-risks-study",
     title: "We Scanned 375 Public n8n Workflows: 29% Have Open Webhooks, 96% Have No Retries",
     seoTitle: "375 n8n Workflows Scanned: The Most Common Silent Failure Risks",
