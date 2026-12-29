@@ -13,7 +13,7 @@ Mark a topic `[x] YYYY-MM-DD` when its video is made. Pick the first unchecked o
 - [x] 2026-12-26 An AI agent stuck in a loop on the same tool while reporting "success". Screens: /agents run demo-run-4 opened (before: click "demo-run-4"), loop incident.
 - [x] 2026-12-27 Approve risky agent actions (refunds, emails) with one click. Screens: /approvals.
 - [x] 2026-12-28 Customer data is masked before any AI check (emails, phones, cards). Screens: /settings #privacy of the new account's own project ("own": true, the demo has masking off), plus a sample message run through the real redactPII.
-- [ ] Agencies: a monthly accuracy report under your own agency's name. Screens: /value or client report.
+- [x] 2026-12-29 Agencies: a monthly accuracy report under your own agency's name. Screens: /value full page (set report_brand = 'Your Agency' on the demo project first; label the numbers as sample data).
 - [ ] The angry customer your bot never handed to a human. Screens: audit "should escalate".
 - [ ] Google Sheet broke with #REF! and nobody noticed. Screens: /sheets.
 - [ ] Your chatbot was down for 20 minutes at night. Screens: /uptime.
