@@ -1,0 +1,17 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "statement", "title": "Your client pays for their chatbot every month.", "sub": "Can you show them what it actually did?",
+     "say": "Your client pays for their chatbot every month. Can you show them what it actually did?"},
+    {"kind": "shot", "title": "A monthly report in your client's own numbers (sample data)", "image": "value-full.png", "crop": [30, 1770, 1010, 2540],
+     "say": "ProofMyAI turns the month into a report: wrong replies stopped, silent failures caught, problems fixed.",
+     "speak": "Proof My A.I. turns the month into a report. Wrong replies stopped, silent failures caught, problems fixed."},
+    {"kind": "shot", "title": "With your agency's name on it", "image": "value-full.png", "crop": [30, 980, 1010, 1660],
+     "say": "It carries your agency's name, as a read-only link, a PDF, or an email sent to your client automatically."},
+    {"kind": "statement", "title": "Proof, not a quiet invoice.", "sub": "The work you do between launches finally shows up where the client looks.",
+     "say": "Proof, not a quiet invoice. The work you do between launches finally shows up where the client looks."},
+    {"kind": "cta", "title": "For agencies running client chatbots, agents and n8n workflows. Free for 50 conversations a month.",
+     "say": "For agencies running client chatbots, agents and workflows. proofmyai.com",
+     "speak": "For agencies running client chatbots, agents and workflows. Proof My A.I. dot com."}
+  ]
+}
