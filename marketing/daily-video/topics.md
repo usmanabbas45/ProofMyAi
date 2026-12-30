@@ -14,7 +14,7 @@ Mark a topic `[x] YYYY-MM-DD` when its video is made. Pick the first unchecked o
 - [x] 2026-12-27 Approve risky agent actions (refunds, emails) with one click. Screens: /approvals.
 - [x] 2026-12-28 Customer data is masked before any AI check (emails, phones, cards). Screens: /settings #privacy of the new account's own project ("own": true, the demo has masking off), plus a sample message run through the real redactPII.
 - [x] 2026-12-29 Agencies: a monthly accuracy report under your own agency's name. Screens: /value full page (set report_brand = 'Your Agency' on the demo project first; label the numbers as sample data).
-- [ ] The angry customer your bot never handed to a human. Screens: audit "should escalate".
+- [x] 2026-12-30 The angry customer your bot never handed to a human. Screens: audit with "query": "?v=should_escalate", text "clearing your browser cache"; filter tabs.
 - [ ] Google Sheet broke with #REF! and nobody noticed. Screens: /sheets.
 - [ ] Your chatbot was down for 20 minutes at night. Screens: /uptime.
 - [ ] Free n8n workflow checker, no signup. Screens: /tools/n8n-workflow-checker.

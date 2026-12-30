@@ -5,6 +5,7 @@ import { bestSentence } from "./judge/evidence";
 import type { Severity, Verdict } from "./judge/types";
 import { newApiKey } from "./projects";
 import { recordWorkflowRun } from "./workflows/monitor";
+import { isFrustrated } from "./sentiment";
 import { topicFor } from "./topics";
 import { parseWatchPrompt } from "./watchparse";
 import { addWatch, type WatchModule } from "./watches";
@@ -79,11 +80,11 @@ export async function createDemoProject(userId: number): Promise<number> {
     for (const [ago, slice, name] of [[8, ITEMS.slice(0, 10), "Website chat · previous week"], [1, ITEMS, "Website chat · this week"]] as const) {
       const audit = run("INSERT INTO audits (project_id, name, mode, status, judge, created_at) VALUES (?, ?, 'ai', 'done', 'Demo data', ?)", id, name, isoDaysAgo(ago).replace("T", " ").slice(0, 19)).lastInsertRowid;
       slice.forEach((it, i) => run(
-        `INSERT INTO audit_items (audit_id, conversation_id, turn_index, question, answer, verdict, severity, reason, source_doc, confidence, features_json, risk, created_at, conv_flags, rule_hit, latency_ms, topic)
-         VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, 0.9, '[]', ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO audit_items (audit_id, conversation_id, turn_index, question, answer, verdict, severity, reason, source_doc, confidence, features_json, risk, created_at, conv_flags, rule_hit, latency_ms, topic, frustrated)
+         VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, 0.9, '[]', ?, ?, ?, ?, ?, ?, ?)`,
         audit, `demo-${ago}-${i + 1}`, it.q, it.a, it.v, it.sev, it.reason, it.doc ?? null,
         it.sev === "high" ? 0.92 : it.sev === "medium" ? 0.6 : it.sev === "low" ? 0.35 : 0.05,
-        isoDaysAgo(ago, 10 - (i % 9)), it.flags ?? null, it.rule ?? null, it.ms, topicFor(it.q, it.doc ?? null),
+        isoDaysAgo(ago, 10 - (i % 9)), it.flags ?? null, it.rule ?? null, it.ms, topicFor(it.q, it.doc ?? null), isFrustrated(it.q) ? 1 : 0,
       ));
       run("UPDATE audits SET score = ? WHERE id = ?", scoreFromSeverities(slice.map((s) => s.sev)), audit);
       if (ago === 1) {
@@ -128,10 +129,10 @@ export async function createDemoProject(userId: number): Promise<number> {
         const bad = (conv * 5 + d) % (d > 6 ? 4 : 7) === 0; // fewer problems in the second week
         const it = bad ? ITEMS.filter((x) => x.v !== "correct")[conv % 11] : good[conv % good.length];
         run(
-          `INSERT INTO audit_items (audit_id, conversation_id, turn_index, question, answer, verdict, severity, reason, source_doc, confidence, features_json, risk, created_at, conv_flags, latency_ms, topic)
-           VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, 0.9, '[]', ?, ?, ?, ?, ?)`,
+          `INSERT INTO audit_items (audit_id, conversation_id, turn_index, question, answer, verdict, severity, reason, source_doc, confidence, features_json, risk, created_at, conv_flags, latency_ms, topic, frustrated)
+           VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, 0.9, '[]', ?, ?, ?, ?, ?, ?)`,
           live, `live-${conv}`, it.q, it.a, it.v, it.sev, it.reason, it.doc ?? null, it.sev === "high" ? 0.9 : 0.1,
-          isoDaysAgo(d, (c * 3) % 11), it.flags ?? null, it.ms + ((conv * 137) % 900), topicFor(it.q, it.doc ?? null),
+          isoDaysAgo(d, (c * 3) % 11), it.flags ?? null, it.ms + ((conv * 137) % 900), topicFor(it.q, it.doc ?? null), isFrustrated(it.q) ? 1 : 0,
         );
         if (conv % 3 === 0) run("INSERT INTO chat_feedback (project_id, conversation_id, value, created_at) VALUES (?, ?, ?, ?)", id, `live-${conv}`, bad ? 0 : 1, isoDaysAgo(d, (c * 3) % 11));
       }
