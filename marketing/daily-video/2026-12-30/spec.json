@@ -1,0 +1,19 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "chat", "title": "An angry customer asks for a person",
+     "chat": [["customer", "I've been charged twice and I'm really angry. I want to speak to a person NOW"], ["bot", "I understand. Have you tried clearing your browser cache?"]],
+     "say": "An angry customer, charged twice, asks for a person. The bot suggests clearing the browser cache."},
+    {"kind": "statement", "title": "The bot kept the conversation.", "sub": "A double charge, an angry customer, and no human in sight.",
+     "say": "The bot kept the conversation. That's how a refund becomes a chargeback."},
+    {"kind": "shot", "title": "ProofMyAI marks it \"Should escalate\"", "image": "answer.png", "crop": [0, 0, 892, 590],
+     "say": "ProofMyAI flags replies where a person should have stepped in: payment disputes, angry customers, legal or safety questions, or someone asking for a human.",
+     "speak": "Proof My A.I. flags replies where a person should have stepped in. Payment disputes, angry customers, legal or safety questions, or someone asking for a human."},
+    {"kind": "shot", "title": "Missed hand-overs get their own filter", "image": "tabs.png",
+     "say": "Frustrated customers and missed hand-overs each get their own filter, so you fix the hand-over rule, not just one answer.",
+     "speak": "Frustrated customers and missed hand-overs each get their own filter. So you fix the hand-over rule, not just one answer."},
+    {"kind": "cta", "title": "Find the customers your bot should have passed to a person. Free for 50 conversations a month.",
+     "say": "Find the customers your bot should have passed to a person. proofmyai.com",
+     "speak": "Find the customers your bot should have passed to a person. Proof My A.I. dot com."}
+  ]
+}
