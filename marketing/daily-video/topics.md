@@ -15,6 +15,16 @@ Mark a topic `[x] YYYY-MM-DD` when its video is made. Pick the first unchecked o
 - [x] 2026-12-28 Customer data is masked before any AI check (emails, phones, cards). Screens: /settings #privacy of the new account's own project ("own": true, the demo has masking off), plus a sample message run through the real redactPII.
 - [x] 2026-12-29 Agencies: a monthly accuracy report under your own agency's name. Screens: /value full page (set report_brand = 'Your Agency' on the demo project first; label the numbers as sample data).
 - [x] 2026-12-30 The angry customer your bot never handed to a human. Screens: audit with "query": "?v=should_escalate", text "clearing your browser cache"; filter tabs.
-- [ ] Google Sheet broke with #REF! and nobody noticed. Screens: /sheets.
+- [x] 2026-12-31 Google Sheet broke with #REF! and nobody noticed. Screens: /sheets full page, incident "error cells".
 - [ ] Your chatbot was down for 20 minutes at night. Screens: /uptime.
 - [ ] Free n8n workflow checker, no signup. Screens: /tools/n8n-workflow-checker.
+- [ ] Critical test questions: one failing refund or legal question is a high alert on its own, even at a 99% pass rate. Screens: /tests (add sample test cases with critical = 1 to the demo DB first).
+- [ ] The pre-send check: allow, review or block a reply before the customer sees it. Screens: /docs#check example, /trust "Decisions your AI can be trusted with".
+- [ ] The trust report: which topics your AI can decide alone, and which need a person. Screens: /trust table.
+- [ ] Fix with AI: rewrite the help article that caused the wrong answers. Screens: chatbot fix list, Fix with AI result.
+- [ ] Must-say rules: "Prices include VAT" must appear whenever prices come up. Screens: chatbot rules card, an answer that broke a rule.
+- [ ] Heartbeats: the scheduled job that never ran. Screens: /workflows#heartbeats (add a late heartbeat to the demo DB first).
+- [ ] Duplicate leads in the CRM: the form and the n8n flow both create the contact. Screens: /crm, incident "duplicate records".
+- [ ] Alerts where you'll see them: WhatsApp, Slack, Teams, email. Screens: /alerts picker.
+- [ ] Nightly test questions written from your own help docs and past mistakes. Screens: /tests suggestions.
+- [ ] A drop from 500 to 2 on a Tuesday, but a quiet Sunday stays quiet (weekday-aware drop check). Screens: /workflows, a VOLUME_DROP incident (add runs to the demo DB first).

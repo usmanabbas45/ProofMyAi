@@ -1,0 +1,18 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "statement", "title": "Your automations fill a Google Sheet every day.", "sub": "Then one formula breaks, and every total built on it is wrong.",
+     "say": "Your automations fill a Google Sheet every day. Then one formula breaks, and every total built on it is wrong."},
+    {"kind": "shot", "title": "ProofMyAI finds the broken cells", "image": "incident.png", "crop": [0, 0, 890, 390],
+     "say": "ProofMyAI reads the sheet and flags error cells like #REF! and #N/A, with their exact location.",
+     "speak": "Proof My A.I. reads the sheet and flags error cells, like ref and N.A. errors, with their exact location."},
+    {"kind": "shot", "title": "And notices when it stops updating", "image": "sheets-full.png", "crop": [30, 830, 1010, 1420],
+     "say": "It also alerts when a sheet hasn't changed for longer than it should."},
+    {"kind": "shot", "title": "Or when a column comes back empty", "image": "sheets-full.png", "crop": [30, 1600, 1010, 1820],
+     "say": "And when a column your workflow should fill is empty, or the newest record is too old.",
+     "speak": "And when a column your workflow should fill is empty, or the newest record is too old."},
+    {"kind": "cta", "title": "Watch the sheets your reports depend on. Free for 50 conversations a month.",
+     "say": "Watch the sheets your reports depend on. proofmyai.com",
+     "speak": "Watch the sheets your reports depend on. Proof My A.I. dot com."}
+  ]
+}
