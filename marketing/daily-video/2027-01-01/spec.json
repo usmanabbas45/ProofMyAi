@@ -1,0 +1,18 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "statement", "title": "Your chatbot goes down at 2 AM.", "sub": "The site loads. The chat widget doesn't. Nobody is awake to notice.",
+     "say": "Your chatbot goes down at 2 AM. The site loads, the chat widget doesn't, and nobody is awake to notice.",
+     "speak": "Your chatbot goes down at two A.M. The site loads, the chat widget doesn't, and nobody is awake to notice."},
+    {"kind": "shot", "title": "ProofMyAI checks it around the clock", "image": "uptime-page.png", "crop": [30, 780, 1010, 1490],
+     "say": "ProofMyAI checks your chatbot, website or API on a schedule, and tracks uptime and response times.",
+     "speak": "Proof My A.I. checks your chatbot, website or A.P.I. on a schedule, and tracks uptime and response times."},
+    {"kind": "shot", "title": "It checks the page really works", "image": "uptime-page.png", "crop": [30, 1530, 1010, 2300],
+     "say": "Add a word that must appear, like your chat widget's name, so a page that loads but is broken still counts as down."},
+    {"kind": "shot", "title": "Alert after 2 failed checks, and when it's back", "image": "incident.png", "crop": [0, 0, 890, 134],
+     "say": "You get an alert after two failed checks in a row, and another when it's back, so one blip doesn't wake you."},
+    {"kind": "cta", "title": "Know before your customers do. Free for 50 conversations a month.",
+     "say": "Know before your customers do. proofmyai.com",
+     "speak": "Know before your customers do. Proof My A.I. dot com."}
+  ]
+}
