@@ -17,7 +17,7 @@ Mark a topic `[x] YYYY-MM-DD` when its video is made. Pick the first unchecked o
 - [x] 2026-12-30 The angry customer your bot never handed to a human. Screens: audit with "query": "?v=should_escalate", text "clearing your browser cache"; filter tabs.
 - [x] 2026-12-31 Google Sheet broke with #REF! and nobody noticed. Screens: /sheets full page, incident "error cells".
 - [x] 2027-01-01 Your chatbot goes down at night. Screens: /uptime full page (monitor card, "Must contain text"), resolved incident "Chat widget API down".
-- [ ] Free n8n workflow checker, no signup. Screens: /tools/n8n-workflow-checker.
+- [x] 2027-01-02 Free n8n workflow checker, no signup. Screens: /tools/n8n-workflow-checker form, then "Try an example" results card (public page, no login).
 - [ ] Critical test questions: one failing refund or legal question is a high alert on its own, even at a 99% pass rate. Screens: /tests (add sample test cases with critical = 1 to the demo DB first).
 - [ ] The pre-send check: allow, review or block a reply before the customer sees it. Screens: /docs#check example, /trust "Decisions your AI can be trusted with".
 - [ ] The trust report: which topics your AI can decide alone, and which need a person. Screens: /trust table.

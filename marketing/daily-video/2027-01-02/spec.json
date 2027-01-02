@@ -1,0 +1,18 @@
+{
+  "voice": "am_michael", "speed": 1.0,
+  "scenes": [
+    {"kind": "statement", "title": "Is your n8n workflow safe to run unattended?", "sub": "Most workflows are only checked after something breaks.",
+     "say": "Is your n8n workflow safe to run unattended? Most are only checked after something breaks."},
+    {"kind": "shot", "title": "Paste it into the free checker", "image": "form.png", "crop": [0, 0, 976, 956],
+     "say": "Paste it into the free workflow checker. It runs in your browser, so the workflow is never uploaded or stored."},
+    {"kind": "shot", "title": "Get a risk score, with fixes", "image": "results.png", "crop": [0, 0, 976, 680],
+     "say": "You get a risk score and every problem it found, like API keys pasted inside nodes, each with how to fix it.",
+     "speak": "You get a risk score, and every problem it found, like A.P.I. keys pasted inside nodes, each with how to fix it."},
+    {"kind": "shot", "title": "The risks that cause silent failures", "image": "results.png", "crop": [0, 700, 976, 1440],
+     "say": "Open webhooks, errors passed on as if the step worked, API calls with no retry, nothing checking for empty results.",
+     "speak": "Open webhooks. Errors passed on as if the step worked. A.P.I. calls with no retry. Nothing checking for empty results."},
+    {"kind": "cta", "title": "Free n8n workflow checker. No signup, nothing uploaded.",
+     "say": "Free, no signup. Find it at proofmyai.com.",
+     "speak": "Free, no signup. Find it at Proof My A.I. dot com."}
+  ]
+}
